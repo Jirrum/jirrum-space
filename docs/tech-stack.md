@@ -10,4 +10,4 @@
 | Git + GitHub | Saves every version | History shows how I built it, step by step |
 | Vercel (planned) | Hosts the site | Detects Astro and deploys on every push |
 
-### These are the things that I'm going to ues , I don't need databsae for this project because this will serve as 
+### These are the tools I'm going to use. I don't need a database for this project, because this will serve as a static portfolio: my content lives in Markdown and data files inside the repo, and Astro turns them into plain HTML when I build the site. Nobody signs up, logs in or saves anything on a server, so there's nothing a database would need to store.
