@@ -101,10 +101,21 @@ The same variables with dark values. When `data-theme="dark"` is on the page, th
 
 ```css
 @layer base {
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  * { scrollbar-width: thin; scrollbar-color: ...; }
-  [data-theme='dark'] { color-scheme: dark; }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: ...;
+  }
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
 }
 ```
 
@@ -119,9 +130,9 @@ Inside the default page, `index.astro` in the `src/pages` folder, I imported `gl
 
 ```astro
 ---
-import '../styles/global.css'
+import '../styles/global.css';
 
-const welcome_message = `Welcome to Jirrum's Space`
+const welcome_message = `Welcome to Jirrum's Space`;
 ---
 
 <h1 class="text-2xl text-purple-500 bg-black text-center p-10">{welcome_message.toLocaleUpperCase()}</h1>
