@@ -1,0 +1,3 @@
+# Lessons and intros use ::: boxes that Prettier's Markdown formatter would rewrap.
+src/content/
+package-lock.json
