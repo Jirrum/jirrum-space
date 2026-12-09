@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Icon } from 'astro-icon/components';
 
 const welcome_message = `Welcome to Jirrum's Space`;
 ---
@@ -15,5 +16,6 @@ const welcome_message = `Welcome to Jirrum's Space`;
   </head>
   <body>
     <h1 class="text-2xl text-purple-500 bg-black text-center p-10">{welcome_message.toLocaleUpperCase()}</h1>
+    <Icon name="heroicons:bars-3" class="h-8 w-8 m-5 text-black" />
   </body>
 </html>
