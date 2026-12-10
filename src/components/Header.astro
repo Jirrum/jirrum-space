@@ -1,0 +1,143 @@
+---
+import { Image } from 'astro:assets';
+import { links } from '../data/nav';
+import socialMedia from '../assets/images/projects/social-media-prototype.jpg';
+import oeeCharge from '../assets/images/projects/oee-charge-system.jpg';
+import drone from '../assets/images/projects/edica-drone.jpg';
+
+import { Icon } from 'astro-icon/components';
+
+const projects = [
+  { name: 'Social Media Prototype', type: 'Project type', text: 'One line about this project.', image: socialMedia },
+  { name: 'OEE Charge System', type: 'Project type', text: 'One line about this project.', image: oeeCharge },
+  { name: 'Edica Project Drone', type: 'Project type', text: 'One line about this project.', image: drone },
+];
+---
+
+<header
+  x-data="{ open: false, menu: false }"
+  x-on:mouseleave="menu = false"
+  x-on:keydown.escape.window="menu = false; open = false"
+  class="font-apple sticky top-0 z-50 border-b border-border bg-surface/80 backdrop-blur-md"
+>
+  <nav class="mx-auto flex h-11 max-w-6xl items-center justify-between px-4 text-xs text-ink sm:px-6 lg:px-8">
+    <a href="/" class="shrink-0 text-[15px] font-semibold tracking-tight">
+      Jirrum
+    </a>
+
+    <ul class="hidden flex-1 items-center justify-center gap-12 md:flex">
+      {links.map((link) => (
+        <li x-on:mouseenter={link.menu ? 'menu = true' : 'menu = false'}>
+          <a
+            href={link.href}
+            x-on:focus={link.menu ? 'menu = true' : 'menu = false'}
+            aria-haspopup={link.menu ? 'true' : undefined}
+            x-bind:aria-expanded={link.menu ? 'menu.toString()' : undefined}
+            class="transition-colors hover:text-muted"
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex shrink-0 items-center gap-5">
+      <button
+        type="button"
+        aria-label="Search"
+        title="Search (Ctrl K)"
+        x-on:click="$dispatch('open-search')"
+        class="rounded-full p-1.5 transition-colors hover:bg-accent-soft hover:text-accent focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+      >
+        <Icon name="heroicons:magnifying-glass" class="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      <a
+        href="/#contact"
+        class="hidden rounded-full bg-ink px-4 py-1.5 text-bg transition-colors hover:bg-ink/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none sm:inline-block"
+      >
+        Get in touch
+      </a>
+
+      <button
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        x-on:click="open = !open"
+        x-bind:aria-expanded="open.toString()"
+        class="focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none md:hidden"
+      >
+        <Icon name="heroicons:bars-3" x-show="!open" class="h-4 w-4" aria-hidden="true" />
+        <Icon name="heroicons:x-mark" x-show="open" x-cloak class="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  </nav>
+
+  <!-- Product dropdown: "Selected work" -->
+  <div class="relative hidden md:block">
+    <div
+      x-show="menu"
+      x-cloak
+      x-transition.opacity.duration.200ms
+      class="absolute inset-x-0 top-0 z-40 border-b border-border bg-bg shadow-[0_28px_48px_-28px_rgba(0,0,0,0.35)]"
+    >
+      <div class="mx-auto max-w-6xl px-4 pt-7 pb-9 sm:px-6 lg:px-8">
+        <div class="flex items-baseline justify-between">
+          <p class="text-[11px] font-semibold tracking-wider text-muted uppercase">Selected work</p>
+          <a
+            href="/#projects"
+            x-on:click="menu = false"
+            class="text-xs font-medium text-accent hover:text-accent-hover"
+          >
+            View all projects ↗
+          </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <a href="/#projects" x-on:click="menu = false" class="group block rounded-2xl">
+              <div class="aspect-16/10 overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition-shadow duration-300 group-hover:shadow-xl">
+                <Image
+                  src={project.image}
+                  alt=""
+                  width={480}
+                  class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                <p class="text-[15px] font-semibold tracking-tight">{project.name}</p>
+                <span class="shrink-0 rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent uppercase">
+                  {project.type}
+                </span>
+              </div>
+              <p class="mt-1 text-xs leading-relaxed text-muted">{project.text}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    x-show="open"
+    x-cloak
+    x-transition:enter="transition duration-200 ease-out"
+    x-transition:enter-start="-translate-y-2 opacity-0"
+    x-transition:enter-end="translate-y-0 opacity-100"
+    x-transition:leave="transition duration-150 ease-in"
+    x-transition:leave-start="translate-y-0 opacity-100"
+    x-transition:leave-end="-translate-y-2 opacity-0"
+    class="border-t border-border bg-surface/95 backdrop-blur-md md:hidden"
+  >
+    <ul class="flex flex-col px-4 py-3">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class="block py-2 text-[13px]">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</header>
