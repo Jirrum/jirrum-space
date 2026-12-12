@@ -61,11 +61,14 @@ I built the header in small steps and checked the page after each one, instead o
 
 In `src/components/Header.astro` I imported everything the header needs at the top:
 
-```astro
-import {Image} from 'astro:assets'; import {links} from '../data/nav'; import socialMedia from
-'../assets/images/projects/social-media-prototype.jpg'; import oeeCharge from
-'../assets/images/projects/oee-charge-system.jpg'; import drone from '../assets/images/projects/edica-drone.jpg'; import{' '}
-{Icon} from 'astro-icon/components';
+```js
+import { Image } from 'astro:assets';
+import { links } from '../data/nav';
+import socialMedia from '../assets/images/projects/social-media-prototype.jpg';
+import oeeCharge from '../assets/images/projects/oee-charge-system.jpg';
+import drone from '../assets/images/projects/edica-drone.jpg';
+
+import { Icon } from 'astro-icon/components';
 ```
 
 I start with the links. I use the icons and the pictures later, in steps 4 and 5.
@@ -150,7 +153,7 @@ This is where the pictures come in. When I move the mouse over "Product", I want
 
 First I made a list of my three projects:
 
-```astro
+```js
 const projects = [
   { name: 'Social Media Prototype', type: 'Project type', text: 'One line about this project.', image: socialMedia },
   { name: 'OEE Charge System', type: 'Project type', text: 'One line about this project.', image: oeeCharge },
@@ -202,8 +205,8 @@ This is a good part of the project for learning how a layout responds to differe
 
 In step 2, the first time, I imported the header with curly braces:
 
-```astro
-import {Header} from '../components/Header.astro';
+```js
+import { Header } from '../components/Header.astro';
 ```
 
 The page showed this error:
@@ -215,7 +218,7 @@ Did you forget to import the component or is it possible there is a typo?
 
 The right way is without the curly braces:
 
-```astro
+```js
 import Header from '../components/Header.astro';
 ```
 
