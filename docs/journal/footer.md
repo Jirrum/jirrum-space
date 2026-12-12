@@ -82,3 +82,26 @@ The `<footer>` itself has `mt-auto`. It will push the footer to the bottom of th
 ## How I checked
 
 I ran `npm run build` and it built with no errors.
+
+Then I put the footer under the header on my default page, `src/pages/index.astro`, the same way I tested the header:
+
+```js
+import Footer from '../components/Footer.astro';
+```
+
+```astro
+<body>
+  <Header />
+  <Footer />
+</body>
+```
+
+On a narrow window, the footer shows under the phone menu.
+
+On a wide window, I couldn't see it at first. The footer was there, but the project dropdown was covering it:
+
+- The dropdown uses `absolute`, so it floats on top of what comes after the header instead of pushing it down.
+- My page has nothing between the header and the footer yet, so the footer sits right where the dropdown is.
+- The dropdown stays open because I haven't added Alpine.js yet.
+
+So nothing is wrong with the footer. It will show properly once Alpine closes the dropdown and my page has real content.
