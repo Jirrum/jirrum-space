@@ -148,3 +148,28 @@ It is a suggestion, not a rule. It helps anyone who works on the project use the
 ## How I checked
 
 `npm run format` formatted my files, and `npm run check` said 0 errors.
+
+## Something I found out later
+
+At the header step I learned that Prettier also formats the code blocks inside my Markdown docs, and it uses the label after the three backticks to decide how.
+
+In `header.md` I had my imports in a block labelled `astro`. They were only the import lines, without the `---` around them, so Prettier read them as page text and joined them together:
+
+```
+import {Image} from 'astro:assets'; import {links} from '../data/nav'; import socialMedia from
+'../assets/images/projects/social-media-prototype.jpg'; import oeeCharge from ...
+```
+
+I fixed it by labelling those blocks `js`. Prettier formats them as JavaScript, so each import stays on its own line:
+
+````md
+```js
+import { Image } from 'astro:assets';
+import { links } from '../data/nav';
+```
+````
+
+My rule for code blocks in my docs:
+
+- Code from between the `---` lines (imports, `const ...`): label it `js`.
+- HTML-like parts (`<header>`, `<Footer />`): label it `astro`.
