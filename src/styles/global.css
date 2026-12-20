@@ -28,6 +28,10 @@
   --color-accent-soft: oklch(28% 0.07 254);
 }
 
+[x-cloak] {
+  display: none !important;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

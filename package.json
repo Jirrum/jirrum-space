@@ -15,8 +15,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/alpinejs": "^1.0.0",
     "@iconify-json/heroicons": "^1.2.3",
     "@tailwindcss/vite": "^4.3.5",
+    "alpinejs": "^3.17.6",
     "astro": "^7.4.14",
     "astro-icon": "^1.2.0",
     "tailwindcss": "^4.3.5"
