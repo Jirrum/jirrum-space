@@ -64,6 +64,26 @@ Under the links I wrote one sentence about me, and two links:
 - `` `mailto:${email}` `` puts my `email` value into the link. The backticks and `${...}` let me mix text and a value.
 - The other link, "see my work", goes to `/#projects`.
 
+The text and the two links are on separate lines in my code:
+
+```astro
+More ways to connect:{' '}
+<a href={`mailto:${email}`} class="...">
+  send an email
+</a>{' '}
+or{' '}
+<a href="/#projects" class="...">
+  see my work
+</a>
+.
+```
+
+When Astro builds my site, it removes the line breaks between them to make the page smaller. A line break was the only space there, so at first my footer said "connect:send an emailorsee my work". `{' '}` puts in one space that Astro keeps.
+
+Now the footer shows a space before and after each link:
+
+![The footer with spaces around the links](images/footer-link-spacing.png)
+
 ### Step 4: The bottom line
 
 At the very bottom are my copyright line and my location:
