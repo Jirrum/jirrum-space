@@ -45,6 +45,8 @@ In `src/styles/global.css` I added:
 
 My menus have `x-cloak` on them. This rule hides them until Alpine has started. When Alpine starts, it removes `x-cloak` and takes over showing and hiding them. Without this, the menus would flash open for a moment every time the page loads.
 
+`!important` gives this rule priority over any other rule that sets the same thing. Tailwind classes like `flex` or `block` also set `display`. If an element with `x-cloak` had one of them, that class could take priority without `!important` and show the menu before Alpine starts. With `!important`, `x-cloak` always hides it.
+
 ## How I checked
 
 I ran `npm run build` and it built with no errors. Then I ran `npm run dev`:
