@@ -22,15 +22,13 @@ Next I added the year, my email and my location:
 
 ```js
 const year = new Date().getFullYear();
-const email = 'you@example.com';
-const location = 'City, Country';
+const email = 'edicascietech@gmail.com';
+const location = 'Metro Manila, Philippines';
 ```
 
 - `year` is for my copyright line. `new Date().getFullYear()` gets the current year, so I don't have to update it by hand every year. It is the year when the site is built, so a new build each year keeps it right.
 - `email` is so visitors can send me a message.
 - `location` is the last piece of data I need for now.
-
-`email` and `location` are placeholders for now. I will put my real ones in later, because I'm still not sure which email to use or how to write my location. I'm currently living in the Philippines, so it will probably be that.
 
 ### Step 2: The footer menu
 
