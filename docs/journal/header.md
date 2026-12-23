@@ -30,14 +30,14 @@ In `src/data/nav.ts` I wrote the list of links for my menu:
 export const links = [
   { href: '/#about', label: 'About' },
   { href: '/#projects', label: 'Product', menu: true },
-  { href: '/#courses', label: 'Courses' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#blog', label: 'Blog' },
+  { href: '/courses', label: 'Courses' },
+  { href: '/skills', label: 'Skills' },
+  { href: '/experience', label: 'Experience' },
+  { href: '/blog', label: 'Blog' },
 ];
 ```
 
-- `href` is where the link goes. `/#about` means the home page, scrolled to the part with `id="about"`.
+- `href` is where the link goes. `/#about` means the home page, scrolled to the part with `id="about"`. `/skills` means my Skills page, the page Astro makes from `src/pages/skills.astro`.
 - `label` is the text people see.
 - `menu: true` marks the one link that opens the dropdown with my projects.
 
