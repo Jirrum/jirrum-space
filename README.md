@@ -10,4 +10,4 @@ My strategy for learning is to document what I do and reflect on it. I use AI to
 
 So in the race of AI, let's keep thinking. Actual intelligence is really impressive, so let's not rely on artificial intelligence for everything.
 
-Everyone has the freedom to learn anything 
+Everyone has the freedom to learn anything
