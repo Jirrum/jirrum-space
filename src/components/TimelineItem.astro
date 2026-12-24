@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import type { Entry } from '../data/experience';
 
 interface Props {
@@ -40,6 +42,45 @@ const ageText =
         </li>
       ))}
     </ul>
+    {entry.image === 'pending' ? (
+      <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
+        <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
+        <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
+      </div>
+    ) : (
+      entry.image && (
+        <div x-data class="mt-5">
+          <button
+            type="button"
+            x-on:click="$refs.dialog.showModal()"
+            class="block cursor-zoom-in rounded-lg transition-opacity hover:opacity-80"
+          >
+            <Image
+              src={entry.image.src}
+              alt={entry.image.alt}
+              height={320}
+              class="h-40 w-auto rounded-lg ring-1 ring-border"
+            />
+            <span class="sr-only">Open the photo</span>
+          </button>
+          <dialog
+            x-ref="dialog"
+            x-on:click="if ($event.target === $el) $el.close()"
+            class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+          >
+            <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw] rounded-lg" />
+            <button
+              type="button"
+              x-on:click="$refs.dialog.close()"
+              class="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-black/80"
+            >
+              <Icon name="heroicons:x-mark" class="h-5 w-5" aria-hidden="true" />
+              <span class="sr-only">Close the photo</span>
+            </button>
+          </dialog>
+        </div>
+      )
+    )}
     {entry.scores && (
       <>
         <h3 class="mt-6 text-sm font-semibold text-ink">Academic Excellence</h3>

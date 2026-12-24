@@ -1,3 +1,6 @@
+import type { ImageMetadata } from 'astro';
+import certificate2016 from '../assets/images/experience/2016-2021.png';
+
 export type Item = {
   title: string;
   detail?: string;
@@ -14,6 +17,7 @@ export type Entry = {
   items: Item[];
   scores?: { subject: string; percent: number }[];
   recognition?: { prefix: string; highlight: string }[];
+  image?: { src: ImageMetadata; alt: string } | 'pending';
 };
 
 export const overview = {
@@ -32,6 +36,7 @@ export const experience: Entry[] = [
     label: '2016 – 2021',
     year: '2016 – 2021',
     age: [12, 17],
+    image: { src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' },
     items: [
       { title: '5 Years of Corporate Experience' },
       { title: 'Youngest Voluntary Employee' },
@@ -55,6 +60,7 @@ export const experience: Entry[] = [
     label: '2017',
     year: '2017',
     age: 13,
+    image: 'pending',
     items: [
       { title: 'Joined Basketball Club' },
       { title: 'Junior High PBA All-Star League', detail: 'Player of the game' },
@@ -89,6 +95,7 @@ export const experience: Entry[] = [
     label: '2020',
     year: '2020',
     age: 16,
+    image: 'pending',
     items: [
       { title: 'Game Developer', detail: 'Built a simple game from scratch.' },
       { title: 'Front-End Developer', detail: 'Started my first Web Development career.' },
@@ -154,6 +161,7 @@ export const experience: Entry[] = [
     label: '2024',
     year: '2024',
     age: 20,
+    image: 'pending',
     items: [
       { title: 'Messenger Platform Creator', detail: 'Created my own messaging app.' },
       { title: 'Science Tech Competitor', detail: 'Returned to National Science & Technology Fair.' },
@@ -204,6 +212,7 @@ export const experience: Entry[] = [
     label: '2025',
     year: '2025',
     age: 21,
+    image: 'pending',
     items: [
       { title: 'First Formal International Work', detail: 'Started professional journey as Remote Int. W.' },
       { title: 'Data Analyst Student', detail: 'Diving into the world of data.' },
@@ -222,6 +231,7 @@ export const experience: Entry[] = [
     year: '2025',
     age: 21,
     part: 'Part II',
+    image: 'pending',
     items: [
       { title: 'Passed', detail: 'Initial and Final Interview.' },
       { title: 'Completed', detail: 'Training in Administration and Accounting.' },
@@ -252,6 +262,7 @@ export const experience: Entry[] = [
     year: '2025 – 2026',
     age: [21, 22],
     part: 'Part III',
+    image: 'pending',
     items: [
       { title: 'Passed the Final Interview with the CEO and Vice President' },
       {

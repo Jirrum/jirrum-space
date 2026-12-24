@@ -8,7 +8,7 @@ This page uses the same pattern as my Skills page:
 - **Markup** in two components: `TimelineOverview.astro` is the summary card at the top, and `TimelineItem.astro` is the card for one chapter of my timeline. The page shows one of these cards for each chapter, usually one per year.
 - **A page** in `src/pages/experience.astro`: it joins them, with a sidebar that follows my scrolling.
 
-New on this page: data with many optional parts, two components on one page, and my first Alpine component, `scrollSpy`.
+New on this page: data with many optional parts, two components on one page, my first Alpine component, `scrollSpy`, and photos that open in a pop-up.
 
 ## What I did
 
@@ -33,6 +33,7 @@ export type Entry = {
   items: Item[];
   scores?: { subject: string; percent: number }[];
   recognition?: { prefix: string; highlight: string }[];
+  image?: { src: ImageMetadata; alt: string } | 'pending';
 };
 ```
 
@@ -47,6 +48,7 @@ An **entry** is one chapter on my timeline, usually one year:
 - `items`: what happened that year. Each **item** has a `title`, and can have a `detail` and `tags`.
 - `scores`: subjects with a percentage, shown as bars.
 - `recognition`: awards, each in two parts: a `prefix` like "Awarded" and a `highlight` like "Best Speaker".
+- `image`: a photo for the chapter, or `'pending'` when the photo isn't ready yet. The `|` means it can be either one. Step 6 explains it.
 
 The fields with `?` are optional, so a simple year only needs `id`, `label`, `year`, `age` and `items`:
 
@@ -379,6 +381,108 @@ select(id) {
 
 Without that, the highlight would jump through every year the page scrolls past on its way there. The pin stays until I scroll by hand: the wheel, a touch, or a key (`wheel`, `touchmove`, `keydown`) clears it.
 
+### Step 6: Photos on the cards
+
+A chapter can have one photo, like a certificate, shown as a small thumbnail under its items. Clicking it opens the photo big in a pop-up.
+
+**The files.** My photos go in their own folder:
+
+```bash
+mkdir -p src/assets/images/experience
+```
+
+Each file is named after its chapter, like `2016-2021.png`. Before adding a photo, I blur anything private on it. On my certificate I blurred the signatures and the CEO's full name, and kept the rest readable.
+
+Photos in `src/assets` (not `public`) go through Astro, so it can resize and compress them.
+
+**The data.** Each photo is imported at the top of `experience.ts`, and the chapter points to it:
+
+```ts
+import type { ImageMetadata } from 'astro';
+import certificate2016 from '../assets/images/experience/2016-2021.png';
+```
+
+```ts
+image: { src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' },
+```
+
+- Importing a photo gives an `ImageMetadata`: its path, width and height. That's why `src` has this type.
+- `alt` describes the photo for screen readers.
+- A chapter whose photo isn't ready has `image: 'pending'` instead.
+
+**The card.** `TimelineItem.astro` imports two new things at the top:
+
+```js
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+```
+
+The photo goes after the list of items and above the scores. The card checks which kind of `image` the chapter has:
+
+```astro
+{entry.image === 'pending' ? (
+  <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
+    <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
+    <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
+  </div>
+) : (
+  entry.image && (
+    <div x-data class="mt-5">
+      ...
+    </div>
+  )
+)}
+```
+
+- `condition ? A : B` means "if the condition is true, show A, otherwise B".
+- `'pending'` shows a dashed box with a Heroicon and a short note, the same size as a photo (`h-40 w-28`).
+- Otherwise, `entry.image &&` shows the photo only when the chapter has one. Chapters with no `image` show nothing.
+
+**The thumbnail** is a button, so I can click it to see the photo bigger:
+
+```astro
+<button
+  type="button"
+  x-on:click="$refs.dialog.showModal()"
+  class="block cursor-zoom-in rounded-lg transition-opacity hover:opacity-80"
+>
+  <Image src={entry.image.src} alt={entry.image.alt} height={320} class="h-40 w-auto rounded-lg ring-1 ring-border" />
+  <span class="sr-only">Open the photo</span>
+</button>
+```
+
+- `<Image />` comes from `astro:assets`. Astro resizes and compresses the photo when it builds the site, and the browser only loads it when I scroll near it.
+- `height={320}` makes the file 320px tall, twice the size it shows on the page (`h-40` is 160px), so it stays sharp on high-resolution screens. `w-auto` keeps its shape.
+- `cursor-zoom-in` shows a magnifying glass cursor, so it's clear the photo opens.
+- `x-data` with no value turns the `<div>` into a small Alpine component, so `$refs` works inside it.
+
+**The pop-up** is a `<dialog>`, an HTML element made for pop-ups. The browser already handles the hard parts, like Escape and keyboard focus, so I don't write that code myself:
+
+```astro
+<dialog
+  x-ref="dialog"
+  x-on:click="if ($event.target === $el) $el.close()"
+  class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+>
+  <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw] rounded-lg" />
+  <button
+    type="button"
+    x-on:click="$refs.dialog.close()"
+    class="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-black/80"
+  >
+    <Icon name="heroicons:x-mark" class="h-5 w-5" aria-hidden="true" />
+    <span class="sr-only">Close the photo</span>
+  </button>
+</dialog>
+```
+
+- `x-ref="dialog"` gives it a name, so the thumbnail can find it with `$refs.dialog`.
+- `showModal()` opens it on top of the whole page. The browser also closes it when I press Escape, and keeps the keyboard focus inside it while it's open.
+- `x-on:click` closes it when I click the dark area around the photo. That area is the `<dialog>` itself (`$el`), so a click on the photo or the button doesn't close it.
+- `backdrop:` styles the area behind the pop-up: dark (`bg-black/80`) and blurred.
+- The big `<Image />` has no `height`, so it keeps the photo's full size. `max-h-[90dvh]` and `max-w-[90vw]` keep it inside the screen.
+- `m-auto` centres the pop-up. Tailwind removes the browser's default margin, so I add it back.
+
 ## How I checked
 
 I ran `npm run build` and `npm run check`, with no errors. Then I ran `npm run dev` and clicked "Experience" in the menu:
@@ -388,6 +492,8 @@ I ran `npm run build` and `npm run check`, with no errors. Then I ran `npm run d
 - My 2024 Senior High card shows its edition, its scores and its recognition list, and my 2025 AI Roboticist item shows its tags as pills.
 - On a wide window, the sidebar highlights the year I'm reading as I scroll, and clicking a year jumps to it.
 - On a phone-sized window, the sidebar is hidden and the cards take the full width.
+- My 2016 – 2021 card shows my certificate as a thumbnail, and the cards with `'pending'`, like 2017, show the dashed box.
+- Clicking the certificate opens it big. The ✕ button, Escape and a click outside the photo all close it.
 - The cards fade in as I scroll down.
 
 The top of the page, with the sidebar on "Overview" and the overview card:
@@ -398,17 +504,27 @@ Further down, while I read my 2024 Senior High chapter. The sidebar highlights i
 
 ![The 2024 Senior High card and the 2025 card on the timeline](images/experience-timeline.png)
 
+The photo on my 2016 – 2021 card, which the sidebar highlights, and the box on my 2017 card while its photo is being prepared:
+
+![The 2016 – 2021 card with a certificate thumbnail and the 2017 card with the dashed box](images/experience-photos.png)
+
+The certificate opened in the pop-up:
+
+![The certificate shown big over the blurred page, with a close button](images/experience-photo-open.png)
+
 ## How it all connects
 
 ### Building the page
 
 ```mermaid
 flowchart TD
+    photos["src/assets/images/experience: my photos"]
     data["experience.ts: overview and my years"]
     page["experience.astro: sidebar and timeline"]
     overview["TimelineOverview.astro: the summary card"]
     item["TimelineItem.astro: one card for each year"]
 
+    photos -->|"import"| data
     data -->|"experience"| page
     page --> overview
     page -->|"entry"| item
