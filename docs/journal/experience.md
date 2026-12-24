@@ -169,13 +169,14 @@ const ageText =
 
 ```astro
 <span
-  class="absolute top-8 -left-[calc(1.5rem+6.5px)] h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:-left-[calc(2rem+6.5px)]"
+  class="absolute top-8.5 -left-[calc(1.5rem+6.5px)] h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:top-10.5 sm:-left-[calc(2rem+6.5px)]"
   aria-hidden="true"
 ></span>
 ```
 
 - The line is the left border of the list on the page (step 4), and the cards sit `1.5rem` to the right of it (`2rem` on bigger screens).
 - `-left-[calc(1.5rem+6.5px)]` moves the dot back by that space, plus half the dot's width, so its middle lands on the line.
+- `top-8.5` (34px) lines the dot up with the year. The card's padding is 24px and the heading line is 32px tall, so the middle of the year is 24 + 16 = 40px down. The dot is 12px tall, so its top goes 6px above that. On bigger screens the padding is 32px, so it's `sm:top-10.5` (42px).
 - `ring-4 ring-bg` draws a ring in the page's background colour around the dot, so the line looks like it stops at the dot.
 
 **The edition** shows under the heading, only when the entry has one:
