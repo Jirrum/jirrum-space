@@ -4,7 +4,7 @@ import alpinejs from '@astrojs/alpinejs';
 import icon from 'astro-icon';
 
 export default defineConfig({
-  site: 'https://jirrum-space.vercel.app', // I will change this later to my updated URL
-  integrations: [alpinejs(), icon()],
+  site: 'https://jirrum-space.vercel.app',
+  integrations: [alpinejs({ entrypoint: '/src/alpine' }), icon()],
   vite: { plugins: [tailwindcss()] },
 });

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import SkillCard from '../components/SkillCard.astro';
+import { skills, totalTools } from '../data/skills';
+
+const width = { full: 12, half: 6, third: 4 };
+let used = 0;
+const delays = skills.map((skill) => {
+  if (used + width[skill.size] > 12) used = 0;
+  const delay = (used / width[skill.size]) * (skill.size === 'half' ? 60 : 80);
+  used += width[skill.size];
+  return delay;
+});
+---
+
+<Base title="Skills" description="The tools I work with, grouped by what I use them for.">
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+      <div data-reveal>
+        <p class="text-xs font-semibold tracking-wider text-accent uppercase">Skills</p>
+        <h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance text-ink sm:text-6xl">
+          Tools and technologies
+        </h1>
+        <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
+          The tools I work with, grouped by what I use them for.
+        </p>
+      </div>
+      <dl data-reveal style="--reveal-delay: 80ms" class="flex gap-10">
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-sm text-muted">Areas</dt>
+          <dd class="text-5xl font-semibold tracking-tight text-ink">{skills.length}</dd>
+        </div>
+        <div class="flex flex-col-reverse">
+          <dt class="mt-1 text-sm text-muted">Tools</dt>
+          <dd class="text-5xl font-semibold tracking-tight text-ink">{totalTools}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="mt-14 grid gap-4 lg:grid-cols-12 lg:gap-5">
+      {skills.map((skill, i) => (
+        <SkillCard skill={skill} delay={delays[i]} />
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,100 @@
+---
+import { Icon } from 'astro-icon/components';
+import { toolCount, type Skill } from '../data/skills';
+
+interface Props {
+  skill: Skill;
+  delay?: number;
+}
+
+const { skill, delay = 0 } = Astro.props;
+const count = toolCount(skill);
+const large = skill.size !== 'third';
+
+const span = { full: 'lg:col-span-12', half: 'lg:col-span-6', third: 'lg:col-span-4' }[skill.size];
+const columns =
+  { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'sm:grid-cols-2 lg:grid-cols-4' }[skill.groups.length] ?? '';
+
+const palette = {
+  blue: { icon: 'group-hover:text-blue-400', glow: 'bg-blue-500/20' },
+  violet: { icon: 'group-hover:text-violet-400', glow: 'bg-violet-500/20' },
+  emerald: { icon: 'group-hover:text-emerald-400', glow: 'bg-emerald-500/20' },
+  amber: { icon: 'group-hover:text-amber-400', glow: 'bg-amber-500/20' },
+  pink: { icon: 'group-hover:text-pink-400', glow: 'bg-pink-500/20' },
+  orange: { icon: 'group-hover:text-orange-400', glow: 'bg-orange-500/20' },
+  red: { icon: 'group-hover:text-red-400', glow: 'bg-red-500/20' },
+  cyan: { icon: 'group-hover:text-cyan-400', glow: 'bg-cyan-500/20' },
+  lime: { icon: 'group-hover:text-lime-400', glow: 'bg-lime-500/20' },
+  sky: { icon: 'group-hover:text-sky-400', glow: 'bg-sky-500/20' },
+}[skill.color];
+
+const groupsClass =
+  skill.size === 'full' ? `mt-8 grid gap-8 ${columns}` : skill.size === 'half' ? 'mt-7 space-y-6' : 'mt-6 space-y-6';
+---
+
+<div data-reveal class={span} style={`--reveal-delay: ${delay}ms`}>
+  <section
+    id={skill.id}
+    class:list={[
+      'group relative h-full scroll-mt-20 overflow-hidden rounded-[1.75rem] bg-surface p-7 ring-1 ring-ink/5 transition duration-500 hover:ring-ink/15 ease-out hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(0,0,0,0.28)] sm:p-9',
+      skill.featured && 'bg-linear-to-br from-accent-soft via-surface to-surface',
+    ]}
+  >
+    {skill.featured && (
+      <div
+        class="pointer-events-none absolute -top-24 -right-16 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
+        aria-hidden="true"
+      ></div>
+    )}
+    <div
+      class:list={[
+        'pointer-events-none absolute -top-20 -left-20 h-56 w-56 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100',
+        palette.glow,
+      ]}
+      aria-hidden="true"
+    ></div>
+    {large && (
+      <span
+        class="pointer-events-none absolute top-5 right-7 text-7xl font-semibold tracking-tighter text-ink/7 select-none"
+        aria-hidden="true"
+      >
+        {count}
+      </span>
+    )}
+
+    <div class="relative">
+      <Icon
+        name={skill.icon}
+        class:list={['h-7 w-7 text-muted transition-colors duration-300', palette.icon]}
+        aria-hidden="true"
+      />
+      <h2 class:list={['mt-5 font-semibold tracking-tight text-ink', large ? 'text-2xl' : 'text-xl']}>{skill.title}</h2>
+      <p class="mt-0.5 text-sm text-muted">
+        {count} {count === 1 ? 'tool' : 'tools'}
+      </p>
+      {skill.description && <p class="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{skill.description}</p>}
+
+      <div class={groupsClass}>
+        {skill.groups.map((group) => (
+          <div>
+            {group.title && (
+              <h3 class="text-[11px] font-semibold tracking-wider text-muted uppercase">{group.title}</h3>
+            )}
+            <ul class:list={['flex flex-wrap gap-2', group.title && 'mt-3']}>
+              {group.tools.map((tool) => (
+                <li class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/4 transition duration-300 hover:-translate-y-px hover:shadow-md dark:bg-white/10 dark:ring-white/10">
+                  {tool}
+                </li>
+              ))}
+              {group.more && (
+                <li class="rounded-full border border-dashed border-black/15 px-3.5 py-1.5 text-[13px] font-medium text-muted dark:border-white/20">
+                  and more
+                </li>
+              )}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>

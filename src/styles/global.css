@@ -1,6 +1,5 @@
 @import 'tailwindcss';
 
-/* dark: classes follow data-theme="dark" on the page, not the computer setting, so a toggle button can switch it later */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
@@ -18,8 +17,8 @@
 }
 
 [data-theme='dark'] {
-  --color-bg: oklch(14.5% 0 0); /* #0a0a0a, almost black */
-  --color-ink: oklch(97% 0.002 286); /* #f5f5f7, soft white */
+  --color-bg: oklch(14.5% 0 0);
+  --color-ink: oklch(97% 0.002 286);
   --color-muted: oklch(70% 0.015 264);
   --color-border: oklch(32% 0.01 264 / 50%);
   --color-surface: oklch(18% 0.006 264);
@@ -43,12 +42,25 @@
     }
   }
 
-  /* Thin, light scrollbars that don't stand out: a soft grey part to drag, on a see-through background */
   * {
     scrollbar-width: thin;
     scrollbar-color: color-mix(in oklch, var(--color-ink) 18%, transparent) transparent;
   }
   [data-theme='dark'] {
-    color-scheme: dark; /* the browser's own parts, like checkboxes and scrollbars, turn dark too */
+    color-scheme: dark;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    transition:
+      opacity 0.8s cubic-bezier(0.22, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.22, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js-reveal [data-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(18px);
   }
 }
