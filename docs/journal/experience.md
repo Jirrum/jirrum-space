@@ -179,6 +179,10 @@ const ageText =
 - `top-8.5` (34px) lines the dot up with the year. The card's padding is 24px and the heading line is 32px tall, so the middle of the year is 24 + 16 = 40px down. The dot is 12px tall, so its top goes 6px above that. On bigger screens the padding is 32px, so it's `sm:top-10.5` (42px).
 - `ring-4 ring-bg` draws a ring in the page's background colour around the dot, so the line looks like it stops at the dot.
 
+Each dot sits in line with its year:
+
+![Two year cards with their dots in line with the year headings](images/experience-dot-centered.png)
+
 **The edition** shows under the heading, only when the entry has one:
 
 ```astro
