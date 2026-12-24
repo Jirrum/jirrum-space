@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import TimelineOverview from '../components/TimelineOverview.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+import { experience } from '../data/experience';
+---
+
+<Base title="Experience">
+  <div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div x-data="scrollSpy" class="lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
+      <aside class="hidden lg:block">
+        <nav aria-label="Timeline" class="sticky top-18 max-h-[calc(100vh-6rem)] overflow-y-auto py-10 pr-2">
+          <p class="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-ink uppercase">Timeline</p>
+          <ul class="space-y-0.5">
+            <li>
+              <a
+                href="#overview"
+                x-on:click="select('overview')"
+                x-bind:class="active === 'overview' ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'"
+                x-bind:aria-current="active === 'overview' ? 'true' : null"
+                class="block rounded-lg px-3 py-1.5 text-sm transition-colors"
+              >
+                Overview
+              </a>
+            </li>
+            {experience.map((e) => (
+              <li>
+                <a
+                  href={`#${e.id}`}
+                  x-on:click={`select('${e.id}')`}
+                  x-bind:class={`active === '${e.id}' ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'`}
+                  x-bind:aria-current={`active === '${e.id}' ? 'true' : null`}
+                  class="block rounded-lg px-3 py-1.5 text-sm transition-colors"
+                >
+                  {e.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="min-w-0 pb-24">
+        <TimelineOverview />
+        <div class="relative mt-12 ml-2 space-y-8 border-l border-border pl-6 sm:pl-8">
+          {experience.map((e) => (
+            <TimelineItem entry={e} />
+          ))}
+        </div>
+      </article>
+    </div>
+  </div>
+</Base>
