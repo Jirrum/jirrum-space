@@ -44,7 +44,7 @@ export type Entry = {
   items: Item[];
   scores?: { subject: string; percent: number }[];
   recognition?: { prefix: string; highlight: string }[];
-  image?: { src: ImageMetadata; alt: string } | 'pending';
+  images?: { src: ImageMetadata; alt: string }[] | 'pending';
 };
 ```
 
@@ -59,7 +59,7 @@ An **entry** is one chapter on my timeline, usually one year:
 - `items`: what happened that year. Each **item** has a `title`, and can have a `detail` and `tags`.
 - `scores`: subjects with a percentage, shown as bars.
 - `recognition`: awards, each in two parts: a `prefix` like "Awarded" and a `highlight` like "Best Speaker".
-- `image`: a photo for the chapter, or `'pending'` when the photo isn't ready yet. The `|` means it can be either one. Step 6 explains it.
+- `images`: a list of photos for the chapter, or `'pending'` when the photos aren't ready yet. The `[]` means a list, and the `|` means it can be either one. Step 6 explains it.
 
 The fields with `?` are optional, so a simple year only needs `id`, `label`, `year`, `age` and `items`:
 
@@ -397,7 +397,7 @@ Without that, the highlight would jump through every year the page scrolls past 
 
 ### Step 6: Photos on the cards
 
-A chapter can have one photo, like a certificate, shown as a small thumbnail under its items. Clicking it opens the photo big in a pop-up.
+A chapter can have one or more photos, like a certificate, shown as small thumbnails side by side under its items. Clicking one opens that photo big in a pop-up.
 
 **The files.** My photos go in their own folder:
 
@@ -405,11 +405,11 @@ A chapter can have one photo, like a certificate, shown as a small thumbnail und
 mkdir -p src/assets/images/experience
 ```
 
-Each file is named after its chapter, like `2016-2021.png`. Before adding a photo, I blur anything private on it. On my certificate I blurred the signatures and the CEO's full name, and kept the rest readable.
+Each file is named after its chapter, like `2016-2021.png`. A second photo for the same chapter gets a word after it, like `2023-lab.jpg`. Before adding a photo, I blur anything private on it. On my certificate I blurred the signatures and the CEO's full name, and kept the rest readable.
 
 Photos in `src/assets` (not `public`) go through Astro, so it can resize and compress them.
 
-**The data.** Each photo is imported at the top of `experience.ts`, and the chapter points to it:
+**The data.** Each photo is imported at the top of `experience.ts`, and the chapter lists it:
 
 ```ts
 import type { ImageMetadata } from 'astro';
@@ -417,12 +417,22 @@ import certificate2016 from '../assets/images/experience/2016-2021.png';
 ```
 
 ```ts
-image: { src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' },
+images: [{ src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' }],
+```
+
+A chapter with two photos lists both:
+
+```ts
+images: [
+  { src: study2023, alt: 'My study desk at night, with a data science course on the monitor and a physics book' },
+  { src: lab2023, alt: 'My laptop running my code in the school computer lab' },
+],
 ```
 
 - Importing a photo gives an `ImageMetadata`: its path, width and height. That's why `src` has this type.
 - `alt` describes the photo for screen readers.
-- A chapter whose photo isn't ready has `image: 'pending'` instead.
+- The square brackets make a list, even when there's only one photo, so every chapter works the same way.
+- A chapter whose photo isn't ready has `images: 'pending'` instead.
 
 **The card.** `TimelineItem.astro` imports two new things at the top:
 
@@ -431,18 +441,20 @@ import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 ```
 
-The photo goes after the list of items and above the scores. The card checks which kind of `image` the chapter has:
+The photos go after the list of items and above the scores. The card checks which kind of `images` the chapter has:
 
 ```astro
-{entry.image === 'pending' ? (
+{entry.images === 'pending' ? (
   <div class="mt-5 flex h-32 w-56 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-4 text-center">
     <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
     <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
   </div>
 ) : (
-  entry.image && (
-    <div x-data class="mt-5">
-      ...
+  entry.images && (
+    <div class="mt-5 flex flex-wrap gap-3">
+      {entry.images.map((image) => (
+        <div x-data>...</div>
+      ))}
     </div>
   )
 )}
@@ -450,9 +462,12 @@ The photo goes after the list of items and above the scores. The card checks whi
 
 - `condition ? A : B` means "if the condition is true, show A, otherwise B".
 - `'pending'` shows a dashed box with a Heroicon and a short note, the same size as a photo (`h-32 w-56`).
-- Otherwise, `entry.image &&` shows the photo only when the chapter has one. Chapters with no `image` show nothing.
+- Otherwise, `entry.images &&` shows the photos only when the chapter has some. Chapters with no `images` show nothing.
+- `entry.images.map((image) => ...)` makes one thumbnail for each photo in the list, and calls the current one `image`.
+- `flex flex-wrap gap-3` puts the thumbnails side by side with a small gap. When there isn't room, like on a phone, the next one moves to a new line.
+- Each photo gets its own `<div x-data>`, so each thumbnail has its own pop-up.
 
-**The thumbnail** is a button, so I can click it to see the photo bigger:
+**The thumbnail** is a button inside that `<div>`, so I can click it to see the photo bigger:
 
 ```astro
 <button
@@ -460,12 +475,7 @@ The photo goes after the list of items and above the scores. The card checks whi
   x-on:click="$refs.dialog.showModal()"
   class="relative block cursor-zoom-in transition-opacity hover:opacity-80"
 >
-  <Image
-    src={entry.image.src}
-    alt={entry.image.alt}
-    width={448}
-    class="h-32 w-56 object-cover object-top ring-1 ring-border"
-  />
+  <Image src={image.src} alt={image.alt} width={448} class="h-32 w-56 object-cover object-top ring-1 ring-border" />
   <span
     class="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-medium text-white"
     aria-hidden="true"
@@ -483,7 +493,7 @@ The photo goes after the list of items and above the scores. The card checks whi
 - The "View" label tells visitors the photo opens, also on phones, where there's no hover. It sits in the corner with `absolute right-2 bottom-2`, which works because the button is `relative`. Its dark background (`bg-black/70`) keeps the white text readable on a white photo.
 - Screen readers skip "View" (`aria-hidden="true"`) and read "Open the photo" from the `sr-only` text instead, so they don't hear both.
 - `cursor-zoom-in` shows a magnifying glass cursor on a computer.
-- `x-data` with no value turns the `<div>` into a small Alpine component, so `$refs` works inside it.
+- `x-data` with no value turns the `<div>` into a small Alpine component, so `$refs` works inside it. `$refs` only looks inside its own component, so each button opens the pop-up next to it, never another photo's.
 
 **The pop-up** is a `<dialog>`, an HTML element made for pop-ups. The browser already handles the hard parts, like Escape and keyboard focus, so I don't write that code myself:
 
@@ -493,7 +503,7 @@ The photo goes after the list of items and above the scores. The card checks whi
   x-on:click="if ($event.target === $el) $el.close()"
   class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
 >
-  <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw]" />
+  <Image src={image.src} alt={image.alt} class="max-h-[90dvh] w-auto max-w-[90vw]" />
   <button
     type="button"
     x-on:click="$refs.dialog.close()"
@@ -523,6 +533,7 @@ I ran `npm run build` and `npm run check`, with no errors. Then I ran `npm run d
 - On a phone-sized window, the sidebar is hidden and the cards take the full width.
 - My 2016 – 2021 card shows the top of my certificate with a "View" label, and the cards with `'pending'`, like 2017, show the dashed box.
 - Clicking the certificate opens it big. The ✕ button, Escape and a click outside the photo all close it.
+- My 2023 card shows two photos side by side on a wide window and one under the other on a phone. Each "View" opens its own photo.
 - The cards fade in as I scroll down.
 
 The top of the page, with the sidebar on "Overview" and the overview card:
@@ -540,6 +551,10 @@ The photo on my 2016 – 2021 card, which the sidebar highlights, and the box on
 The certificate opened in the pop-up:
 
 ![The certificate shown big over the blurred page, with a close button](images/experience-photo-open.png)
+
+My 2023 card with two photos side by side:
+
+![The 2023 card with two photo thumbnails next to each other](images/experience-two-photos.png)
 
 ## How it all connects
 

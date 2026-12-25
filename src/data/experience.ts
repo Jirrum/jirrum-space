@@ -1,5 +1,25 @@
 import type { ImageMetadata } from 'astro';
 import certificate2016 from '../assets/images/experience/2016-2021.png';
+import trading2019 from '../assets/images/experience/2019.jpg';
+import website2020 from '../assets/images/experience/2020.jpg';
+import game2020 from '../assets/images/experience/2020-game.jpg';
+import honors2021 from '../assets/images/experience/2021.jpg';
+import freelance2021 from '../assets/images/experience/2021-freelance.jpg';
+import os2022 from '../assets/images/experience/2022.jpg';
+import study2023 from '../assets/images/experience/2023.jpg';
+import lab2023 from '../assets/images/experience/2023-lab.jpg';
+import fair2024 from '../assets/images/experience/2024.jpg';
+import friends2024 from '../assets/images/experience/2024-friends.jpg';
+import campus2025 from '../assets/images/experience/2025.jpg';
+import desk2025 from '../assets/images/experience/2025-part-2.jpg';
+import meetingRoom2025 from '../assets/images/experience/2025-part-2-meeting-room.jpg';
+import lobby2025 from '../assets/images/experience/2025-part-2-lobby.jpg';
+import event2026 from '../assets/images/experience/2025-2026.jpg';
+import aiEvent2026 from '../assets/images/experience/2025-2026-ai-event.jpg';
+import meetup2026 from '../assets/images/experience/2025-2026-meetup.jpg';
+import talk2026 from '../assets/images/experience/2025-2026-talk.jpg';
+import jci2026 from '../assets/images/experience/2025-2026-jci.jpg';
+import office2026 from '../assets/images/experience/2025-2026-office.jpg';
 
 export type Item = {
   title: string;
@@ -17,7 +37,7 @@ export type Entry = {
   items: Item[];
   scores?: { subject: string; percent: number }[];
   recognition?: { prefix: string; highlight: string }[];
-  image?: { src: ImageMetadata; alt: string } | 'pending';
+  images?: { src: ImageMetadata; alt: string }[] | 'pending';
 };
 
 export const overview = {
@@ -36,7 +56,7 @@ export const experience: Entry[] = [
     label: '2016 – 2021',
     year: '2016 – 2021',
     age: [12, 17],
-    image: { src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' },
+    images: [{ src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' }],
     items: [
       { title: '5 Years of Corporate Experience' },
       { title: 'Youngest Voluntary Employee' },
@@ -60,7 +80,7 @@ export const experience: Entry[] = [
     label: '2017',
     year: '2017',
     age: 13,
-    image: 'pending',
+    images: 'pending',
     items: [
       { title: 'Joined Basketball Club' },
       { title: 'Junior High PBA All-Star League', detail: 'Player of the game' },
@@ -78,6 +98,7 @@ export const experience: Entry[] = [
     label: '2019',
     year: '2019',
     age: 15,
+    images: [{ src: trading2019, alt: 'A crypto trading dashboard on my laptop, showing my balance and deposits' }],
     items: [
       { title: 'Cybersecurity Analyst', detail: 'Helped protect victims from stolen accounts.' },
       { title: 'Crypto Trader', detail: 'Learned trading using cryptocurrency.' },
@@ -95,7 +116,10 @@ export const experience: Entry[] = [
     label: '2020',
     year: '2020',
     age: 16,
-    image: 'pending',
+    images: [
+      { src: website2020, alt: 'My first website on a monitor and a phone, with its code on a laptop' },
+      { src: game2020, alt: 'The start screen of my cube game, with a score and a Play now button' },
+    ],
     items: [
       { title: 'Game Developer', detail: 'Built a simple game from scratch.' },
       { title: 'Front-End Developer', detail: 'Started my first Web Development career.' },
@@ -112,6 +136,13 @@ export const experience: Entry[] = [
     label: '2021',
     year: '2021',
     age: 17,
+    images: [
+      { src: honors2021, alt: 'Me holding my certificates, with a medal around my neck' },
+      {
+        src: freelance2021,
+        alt: 'My freelance ad offering student prices for essays, design, web development and writing',
+      },
+    ],
     items: [
       { title: 'Freelancer', detail: 'Worked both locally and internationally.' },
       { title: 'Game Developer', detail: 'Continued improving game development.' },
@@ -126,6 +157,12 @@ export const experience: Entry[] = [
     label: '2022',
     year: '2022',
     age: 18,
+    images: [
+      {
+        src: os2022,
+        alt: 'The web-based operating system I built, with open windows, app icons and a control center',
+      },
+    ],
     items: [
       { title: 'System Architect', detail: 'Created my own web-based OS architecture.' },
       { title: 'Social Media Developer', detail: 'Built my own social media platform from scratch.' },
@@ -144,6 +181,10 @@ export const experience: Entry[] = [
     label: '2023',
     year: '2023',
     age: 19,
+    images: [
+      { src: study2023, alt: 'My study desk at night, with a data science course on the monitor and a physics book' },
+      { src: lab2023, alt: 'My laptop running my code in the school computer lab' },
+    ],
     items: [
       { title: 'Psychology Student', detail: 'Studied human behavior to excel across fields.' },
       { title: 'Science Tech Competitor', detail: 'Competed at the National Science & Technology Fair (SHS).' },
@@ -161,7 +202,13 @@ export const experience: Entry[] = [
     label: '2024',
     year: '2024',
     age: 20,
-    image: 'pending',
+    images: [
+      {
+        src: fair2024,
+        alt: 'My research team and me holding certificates on stage at a science and technology fair',
+      },
+      { src: friends2024, alt: 'A selfie with my classmates in our school uniforms and a traffic officer' },
+    ],
     items: [
       { title: 'Messenger Platform Creator', detail: 'Created my own messaging app.' },
       { title: 'Science Tech Competitor', detail: 'Returned to National Science & Technology Fair.' },
@@ -212,7 +259,7 @@ export const experience: Entry[] = [
     label: '2025',
     year: '2025',
     age: 21,
-    image: 'pending',
+    images: [{ src: campus2025, alt: 'Me standing on a lawn between tall glass office buildings' }],
     items: [
       { title: 'First Formal International Work', detail: 'Started professional journey as Remote Int. W.' },
       { title: 'Data Analyst Student', detail: 'Diving into the world of data.' },
@@ -231,7 +278,14 @@ export const experience: Entry[] = [
     year: '2025',
     age: 21,
     part: 'Part II',
-    image: 'pending',
+    images: [
+      {
+        src: desk2025,
+        alt: 'My work desk in 2025, with two monitors and a laptop showing an inventory system I built',
+      },
+      { src: meetingRoom2025, alt: 'A meeting room high up in an office building, with a view of the city' },
+      { src: lobby2025, alt: 'The lobby of a bank building, decorated for Christmas' },
+    ],
     items: [
       { title: 'Passed', detail: 'Initial and Final Interview.' },
       { title: 'Completed', detail: 'Training in Administration and Accounting.' },
@@ -262,7 +316,14 @@ export const experience: Entry[] = [
     year: '2025 – 2026',
     age: [21, 22],
     part: 'Part III',
-    image: 'pending',
+    images: [
+      { src: event2026, alt: 'Me with colleagues at a table during a company event' },
+      { src: aiEvent2026, alt: 'My laptop and name tag at a busy AI event, with stickers from the hosts' },
+      { src: meetup2026, alt: 'The entrance to the Qwen Meetup Manila, with an Alibaba Cloud banner' },
+      { src: talk2026, alt: "A speaker's slide at an event, showing where they have been featured" },
+      { src: jci2026, alt: 'My JCI Manila name tag, notebook, bag, program and a copy of CEO at 22' },
+      { src: office2026, alt: 'A mirror selfie at the office, with coworkers at their desks behind me' },
+    ],
     items: [
       { title: 'Passed the Final Interview with the CEO and Vice President' },
       {
