@@ -18,7 +18,7 @@ import { experience } from '../data/experience';
                 x-on:click="select('overview')"
                 x-bind:class="active === 'overview' ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'"
                 x-bind:aria-current="active === 'overview' ? 'true' : null"
-                class="block rounded-lg px-3 py-1.5 text-sm transition-colors"
+                class="block px-3 py-1.5 text-sm transition-colors"
               >
                 Overview
               </a>
@@ -30,7 +30,7 @@ import { experience } from '../data/experience';
                   x-on:click={`select('${e.id}')`}
                   x-bind:class={`active === '${e.id}' ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'`}
                   x-bind:aria-current={`active === '${e.id}' ? 'true' : null`}
-                  class="block rounded-lg px-3 py-1.5 text-sm transition-colors"
+                  class="block px-3 py-1.5 text-sm transition-colors"
                 >
                   {e.label}
                 </a>

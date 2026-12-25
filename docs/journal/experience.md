@@ -276,7 +276,7 @@ On a small screen, the sidebar is hidden (`hidden lg:block`) and the timeline ta
             x-on:click={`select('${e.id}')`}
             x-bind:class={`active === '${e.id}' ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'`}
             x-bind:aria-current={`active === '${e.id}' ? 'true' : null`}
-            class="block rounded-lg px-3 py-1.5 text-sm transition-colors"
+            class="block px-3 py-1.5 text-sm transition-colors"
           >
             {e.label}
           </a>
@@ -421,7 +421,7 @@ The photo goes after the list of items and above the scores. The card checks whi
 
 ```astro
 {entry.image === 'pending' ? (
-  <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
+  <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
     <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
     <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
   </div>
@@ -444,9 +444,9 @@ The photo goes after the list of items and above the scores. The card checks whi
 <button
   type="button"
   x-on:click="$refs.dialog.showModal()"
-  class="block cursor-zoom-in rounded-lg transition-opacity hover:opacity-80"
+  class="block cursor-zoom-in transition-opacity hover:opacity-80"
 >
-  <Image src={entry.image.src} alt={entry.image.alt} height={320} class="h-40 w-auto rounded-lg ring-1 ring-border" />
+  <Image src={entry.image.src} alt={entry.image.alt} height={320} class="h-40 w-auto ring-1 ring-border" />
   <span class="sr-only">Open the photo</span>
 </button>
 ```
@@ -464,7 +464,7 @@ The photo goes after the list of items and above the scores. The card checks whi
   x-on:click="if ($event.target === $el) $el.close()"
   class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
 >
-  <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw] rounded-lg" />
+  <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw]" />
   <button
     type="button"
     x-on:click="$refs.dialog.close()"

@@ -94,8 +94,8 @@ const projects = [
 
         <div class="mt-5 grid grid-cols-3 gap-6">
           {projects.map((project) => (
-            <a href="/#projects" x-on:click="menu = false" class="group block rounded-2xl">
-              <div class="aspect-16/10 overflow-hidden rounded-2xl bg-surface ring-1 ring-border transition-shadow duration-300 group-hover:shadow-xl">
+            <a href="/#projects" x-on:click="menu = false" class="group block">
+              <div class="aspect-16/10 overflow-hidden bg-surface ring-1 ring-border transition-shadow duration-300 group-hover:shadow-xl">
                 <Image
                   src={project.image}
                   alt=""

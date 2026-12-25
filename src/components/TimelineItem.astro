@@ -17,7 +17,7 @@ const ageText =
     class="absolute top-8.5 -left-[calc(1.5rem+6.5px)] h-3 w-3 rounded-full bg-accent ring-4 ring-bg sm:top-10.5 sm:-left-[calc(2rem+6.5px)]"
     aria-hidden="true"
   ></span>
-  <div data-reveal class="rounded-2xl bg-surface p-6 ring-1 ring-border sm:p-8">
+  <div data-reveal class="bg-surface p-6 ring-1 ring-border sm:p-8">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
       <h2 class="text-2xl font-semibold tracking-tight text-ink">{entry.year}</h2>
       <span class="rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">{ageText}</span>
@@ -43,7 +43,7 @@ const ageText =
       ))}
     </ul>
     {entry.image === 'pending' ? (
-      <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
+      <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
         <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
         <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
       </div>
@@ -53,14 +53,9 @@ const ageText =
           <button
             type="button"
             x-on:click="$refs.dialog.showModal()"
-            class="block cursor-zoom-in rounded-lg transition-opacity hover:opacity-80"
+            class="block cursor-zoom-in transition-opacity hover:opacity-80"
           >
-            <Image
-              src={entry.image.src}
-              alt={entry.image.alt}
-              height={320}
-              class="h-40 w-auto rounded-lg ring-1 ring-border"
-            />
+            <Image src={entry.image.src} alt={entry.image.alt} height={320} class="h-40 w-auto ring-1 ring-border" />
             <span class="sr-only">Open the photo</span>
           </button>
           <dialog
@@ -68,7 +63,7 @@ const ageText =
             x-on:click="if ($event.target === $el) $el.close()"
             class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
           >
-            <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw] rounded-lg" />
+            <Image src={entry.image.src} alt={entry.image.alt} class="max-h-[90dvh] w-auto max-w-[90vw]" />
             <button
               type="button"
               x-on:click="$refs.dialog.close()"
