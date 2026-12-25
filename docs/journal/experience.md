@@ -464,7 +464,7 @@ The photos go after the list of items and above the scores. The card checks whic
 - `'pending'` shows a dashed box with a Heroicon and a short note, the same size as a photo (`h-32 w-56`).
 - Otherwise, `entry.images &&` shows the photos only when the chapter has some. Chapters with no `images` show nothing.
 - `entry.images.map((image) => ...)` makes one thumbnail for each photo in the list, and calls the current one `image`.
-- `flex flex-wrap gap-3` puts the thumbnails side by side with a small gap. When there isn't room, like on a phone, the next one moves to a new line.
+- `flex flex-wrap gap-3` puts the thumbnails side by side with a small gap. When there isn't room, the next one moves to a new line. On a wide window three fit in a row, and on a phone each one gets its own line.
 - Each photo gets its own `<div x-data>`, so each thumbnail has its own pop-up.
 
 **The thumbnail** is a button inside that `<div>`, so I can click it to see the photo bigger:
@@ -534,6 +534,7 @@ I ran `npm run build` and `npm run check`, with no errors. Then I ran `npm run d
 - My 2016 – 2021 card shows the top of my certificate with a "View" label, and the cards with `'pending'`, like 2017, show the dashed box.
 - Clicking the certificate opens it big. The ✕ button, Escape and a click outside the photo all close it.
 - My 2023 card shows two photos side by side on a wide window and one under the other on a phone. Each "View" opens its own photo.
+- My 2025 – 2026 card has six photos, so on a wide window they make two rows of three.
 - The cards fade in as I scroll down.
 
 The top of the page, with the sidebar on "Overview" and the overview card:
