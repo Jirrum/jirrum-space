@@ -35,6 +35,42 @@ export default (Alpine) => {
     },
   }));
 
+  Alpine.data('copyCode', () => ({
+    copied: false,
+    async copy() {
+      await navigator.clipboard.writeText(this.$root.querySelector('code').textContent);
+      this.copied = true;
+      setTimeout(() => (this.copied = false), 1500);
+    },
+  }));
+
+  Alpine.data('ingredients', (lesson) => ({
+    total: 0,
+    count: 0,
+
+    init() {
+      const key = `ingredients:${lesson}`;
+      const boxes = [...this.$el.querySelectorAll('input[type="checkbox"]')];
+      const name = (box) => box.closest('label').textContent.trim();
+      this.total = boxes.length;
+
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(key)) ?? [];
+      } catch {}
+      boxes.forEach((box) => (box.checked = saved.includes(name(box))));
+      this.count = boxes.filter((box) => box.checked).length;
+
+      this.$el.addEventListener('change', () => {
+        const ticked = boxes.filter((box) => box.checked);
+        this.count = ticked.length;
+        try {
+          localStorage.setItem(key, JSON.stringify(ticked.map(name)));
+        } catch {}
+      });
+    },
+  }));
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
