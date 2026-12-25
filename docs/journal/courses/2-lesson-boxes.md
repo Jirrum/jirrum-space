@@ -107,6 +107,7 @@ const boxes = {
 - A bullet list becomes a card, with a small blue tick inside an outlined circle in front of each item. Lessons use it for lists like "What you learned". The circle has no fill, like my pills and timeline dot.
 - A numbered list gets an outlined blue circle with the number, the same style as the lesson numbers on a course page. `node.start ?? 1` means it counts from the list's first number, or from 1.
 - Lists inside a box are left to that box (`ctx.parent(node)?.type === 'root'` checks that the list sits directly in the lesson).
+- Sätteri puts the text of each list item inside a paragraph. `itemContent(item)` takes the text out of that paragraph when an item has only one, so the paragraph's spacing doesn't push the text away from its tick or number. An item with more than one part keeps its parts as they are.
 
 **The tick is a Heroicon.** Every icon on my site comes from Heroicons. In an `.astro` file I use the `Icon` component, but the plugin builds HTML pieces, not Astro components, so it can't use `Icon`. Instead it reads the icon from the same Heroicons package that `Icon` uses:
 
@@ -182,6 +183,7 @@ export const lessonBoxes = defineMdastPlugin({
 
 - Each function is named after the kind of node it handles, and Sätteri calls it for every node of that kind.
 - `ctx.replaceNode(node, newNode)` swaps the node for the new HTML.
+- `inlineCode` handles code inside a sentence, like `x-data`. It becomes a small chip: `rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border`. `text-[0.9em]` makes it a little smaller than the text around it, because code letters look bigger. It keeps `rounded-md`, like the Copy button, because it sits inside a line of text.
 - A `containerDirective` is a `:::` box with text inside. `leafDirective` (`::name`) and `textDirective` (`:name`) are the ones `restore()` turns back into text.
 
 **The lesson text styles.** The plugin's boxes bring their own classes, but plain Markdown (headings, paragraphs, quotes and links) needs styles too. They go at the end of `global.css`:

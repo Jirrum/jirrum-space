@@ -43,10 +43,10 @@ keywords: alpine javascript interaction click button counter toggle x-data begin
 ---
 
 :::analogy
-A pot of adobo sitting on the counter doesn't change. ...
+A pot of adobo sitting on the counter doesn’t change. ...
 :::
 
-## Let's cook
+## Let’s cook
 ```
 
 - Every line in the front matter is `name: value`.

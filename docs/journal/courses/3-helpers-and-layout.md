@@ -148,8 +148,7 @@ The list itself:
 
 ```astro
 <a href="/courses/" class="block px-3 text-sm text-muted transition-colors hover:text-ink">
-  {' '}
-  ← All courses{' '}
+  ← All courses
 </a>
 <div>
   <p class="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-accent uppercase">{course.topic}</p>
