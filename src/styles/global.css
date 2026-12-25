@@ -64,3 +64,22 @@
     transform: translateY(18px);
   }
 }
+
+.lesson-body > h2 {
+  @apply mt-12 text-2xl font-semibold tracking-tight text-ink;
+}
+.lesson-body > h3 {
+  @apply mt-8 text-lg font-semibold text-ink;
+}
+.lesson-body > p {
+  @apply mt-4 text-[17px] leading-8 text-ink/80;
+}
+.lesson-body > blockquote {
+  @apply mt-8 border-l-2 border-accent pl-5 text-xl leading-relaxed font-medium text-ink;
+}
+.lesson-body a {
+  @apply font-medium text-accent hover:underline;
+}
+.lesson-body strong {
+  @apply font-semibold text-ink;
+}
