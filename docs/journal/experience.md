@@ -424,7 +424,7 @@ The photo goes after the list of items and above the scores. The card checks whi
 
 ```astro
 {entry.image === 'pending' ? (
-  <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
+  <div class="mt-5 flex h-32 w-56 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-4 text-center">
     <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
     <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
   </div>
@@ -438,7 +438,7 @@ The photo goes after the list of items and above the scores. The card checks whi
 ```
 
 - `condition ? A : B` means "if the condition is true, show A, otherwise B".
-- `'pending'` shows a dashed box with a Heroicon and a short note, the same size as a photo (`h-40 w-28`).
+- `'pending'` shows a dashed box with a Heroicon and a short note, the same size as a photo (`h-32 w-56`).
 - Otherwise, `entry.image &&` shows the photo only when the chapter has one. Chapters with no `image` show nothing.
 
 **The thumbnail** is a button, so I can click it to see the photo bigger:
@@ -447,16 +447,31 @@ The photo goes after the list of items and above the scores. The card checks whi
 <button
   type="button"
   x-on:click="$refs.dialog.showModal()"
-  class="block cursor-zoom-in transition-opacity hover:opacity-80"
+  class="relative block cursor-zoom-in transition-opacity hover:opacity-80"
 >
-  <Image src={entry.image.src} alt={entry.image.alt} height={320} class="h-40 w-auto ring-1 ring-border" />
+  <Image
+    src={entry.image.src}
+    alt={entry.image.alt}
+    width={448}
+    class="h-32 w-56 object-cover object-top ring-1 ring-border"
+  />
+  <span
+    class="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-medium text-white"
+    aria-hidden="true"
+  >
+    <Icon name="heroicons:magnifying-glass-plus" class="h-3.5 w-3.5" aria-hidden="true" />
+    View
+  </span>
   <span class="sr-only">Open the photo</span>
 </button>
 ```
 
 - `<Image />` comes from `astro:assets`. Astro resizes and compresses the photo when it builds the site, and the browser only loads it when I scroll near it.
-- `height={320}` makes the file 320px tall, twice the size it shows on the page (`h-40` is 160px), so it stays sharp on high-resolution screens. `w-auto` keeps its shape.
-- `cursor-zoom-in` shows a magnifying glass cursor, so it's clear the photo opens.
+- The thumbnail is a wide box, `h-32 w-56` (128 × 224px). `object-cover` fills the box without stretching the photo, and `object-top` keeps its top part. On my certificate that's the logo and the title, which are big enough to read even this small. The pop-up still shows the whole page.
+- `width={448}` makes the file twice the width it shows on the page, so it stays sharp on high-resolution screens.
+- The "View" label tells visitors the photo opens, also on phones, where there's no hover. It sits in the corner with `absolute right-2 bottom-2`, which works because the button is `relative`. Its dark background (`bg-black/70`) keeps the white text readable on a white photo.
+- Screen readers skip "View" (`aria-hidden="true"`) and read "Open the photo" from the `sr-only` text instead, so they don't hear both.
+- `cursor-zoom-in` shows a magnifying glass cursor on a computer.
 - `x-data` with no value turns the `<div>` into a small Alpine component, so `$refs` works inside it.
 
 **The pop-up** is a `<dialog>`, an HTML element made for pop-ups. The browser already handles the hard parts, like Escape and keyboard focus, so I don't write that code myself:
@@ -495,7 +510,7 @@ I ran `npm run build` and `npm run check`, with no errors. Then I ran `npm run d
 - My 2024 Senior High card shows its edition, its scores and its recognition list, and my 2025 AI Roboticist item shows its tags as pills.
 - On a wide window, the sidebar highlights the year I'm reading as I scroll, and clicking a year jumps to it.
 - On a phone-sized window, the sidebar is hidden and the cards take the full width.
-- My 2016 – 2021 card shows my certificate as a thumbnail, and the cards with `'pending'`, like 2017, show the dashed box.
+- My 2016 – 2021 card shows the top of my certificate with a "View" label, and the cards with `'pending'`, like 2017, show the dashed box.
 - Clicking the certificate opens it big. The ✕ button, Escape and a click outside the photo all close it.
 - The cards fade in as I scroll down.
 

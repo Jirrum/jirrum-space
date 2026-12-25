@@ -43,7 +43,7 @@ const ageText =
       ))}
     </ul>
     {entry.image === 'pending' ? (
-      <div class="mt-5 flex h-40 w-28 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-3 text-center">
+      <div class="mt-5 flex h-32 w-56 flex-col items-center justify-center gap-2 border border-dashed border-ink/15 bg-ink/3 px-4 text-center">
         <Icon name="heroicons:photo" class="h-6 w-6 text-muted" aria-hidden="true" />
         <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
       </div>
@@ -53,9 +53,21 @@ const ageText =
           <button
             type="button"
             x-on:click="$refs.dialog.showModal()"
-            class="block cursor-zoom-in transition-opacity hover:opacity-80"
+            class="relative block cursor-zoom-in transition-opacity hover:opacity-80"
           >
-            <Image src={entry.image.src} alt={entry.image.alt} height={320} class="h-40 w-auto ring-1 ring-border" />
+            <Image
+              src={entry.image.src}
+              alt={entry.image.alt}
+              width={448}
+              class="h-32 w-56 object-cover object-top ring-1 ring-border"
+            />
+            <span
+              class="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-medium text-white"
+              aria-hidden="true"
+            >
+              <Icon name="heroicons:magnifying-glass-plus" class="h-3.5 w-3.5" aria-hidden="true" />
+              View
+            </span>
             <span class="sr-only">Open the photo</span>
           </button>
           <dialog
