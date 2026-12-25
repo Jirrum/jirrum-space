@@ -12,6 +12,17 @@ New on this page: data with many optional parts, two components on one page, my 
 
 ## What I did
 
+First I made the files for this page:
+
+```bash
+touch src/data/experience.ts
+touch src/components/TimelineOverview.astro
+touch src/components/TimelineItem.astro
+touch src/pages/experience.astro
+```
+
+`src/alpine.js` already exists from my Skills page, so the scroll spy goes into it.
+
 ### Step 1: The data
 
 `src/data/experience.ts` starts with two types:

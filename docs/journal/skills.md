@@ -12,6 +12,15 @@ To add a skill later, I only add it to the list. I don't touch any HTML.
 
 ## What I did
 
+First I made the files for this page:
+
+```bash
+touch src/data/skills.ts
+touch src/components/SkillCard.astro
+touch src/pages/skills.astro
+touch src/alpine.js
+```
+
 ### Step 1: The data
 
 In `src/data/skills.ts` I first described what one skill looks like, using **types**:
