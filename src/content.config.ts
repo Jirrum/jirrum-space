@@ -16,4 +16,8 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { lessons };
+const courses = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/courses' }),
+});
+
+export const collections = { lessons, courses };

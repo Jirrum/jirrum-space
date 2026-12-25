@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import CourseArt from '../../components/CourseArt.astro';
+import { Content as Intro, frontmatter } from '../../content/courses-home.md';
+import { getCourses, courseUrl, totalTime } from '../../lib/lessons';
+
+const courses = await getCourses();
+---
+
+<Base title="Courses" description={frontmatter.description}>
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 lg:px-8 lg:pt-20">
+    <div class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider text-accent uppercase">Courses</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{frontmatter.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{frontmatter.lead}</p>
+
+      <div class="lesson-body">
+        <Intro />
+      </div>
+    </div>
+
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {courses.map((course, i) => (
+        <li data-reveal style={`--reveal-delay: ${(i % 3) * 80}ms`}>
+          <a
+            href={courseUrl(course.id)}
+            class="group flex h-full flex-col overflow-hidden bg-surface ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-ink/15 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <CourseArt course={course} class="h-32" />
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-medium text-muted">{course.topic}</p>
+              <h2 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink group-hover:text-accent">
+                {course.title}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{course.text}</p>
+              <p class="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-xs text-muted">
+                <span>{course.lessons.length} lessons</span>
+                <span aria-hidden="true">·</span>
+                <span>{totalTime(course.lessons)}</span>
+                <span aria-hidden="true">·</span>
+                <span>{course.level}</span>
+              </p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="lesson-body max-w-3xl">
+      <h2>More recipes</h2>
+      <p>
+        New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.
+      </p>
+    </div>
+  </section>
+</Base>

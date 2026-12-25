@@ -1,0 +1,29 @@
+---
+import { Icon } from 'astro-icon/components';
+import type { Course } from '../lib/lessons';
+
+interface Props {
+  course: Course;
+  class?: string;
+  iconClass?: string;
+}
+
+const { course, class: className, iconClass = 'h-14 w-14' } = Astro.props;
+
+const palette = {
+  sky: { art: 'from-sky-500/25 to-sky-500/5', icon: 'text-sky-500 dark:text-sky-400' },
+  rose: { art: 'from-rose-500/25 to-rose-500/5', icon: 'text-rose-500 dark:text-rose-400' },
+  violet: { art: 'from-violet-500/25 to-violet-500/5', icon: 'text-violet-500 dark:text-violet-400' },
+  amber: { art: 'from-amber-500/25 to-amber-500/5', icon: 'text-amber-500 dark:text-amber-400' },
+  emerald: { art: 'from-emerald-500/25 to-emerald-500/5', icon: 'text-emerald-500 dark:text-emerald-400' },
+};
+const colors = palette[course.color];
+---
+
+<div class:list={['flex items-center justify-center bg-linear-to-br', colors.art, className]}>
+  <Icon
+    name={course.icon}
+    aria-hidden="true"
+    class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
+  />
+</div>
