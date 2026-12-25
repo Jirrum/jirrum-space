@@ -155,13 +155,28 @@ First I made a list of my three projects:
 
 ```js
 const projects = [
-  { name: 'Social Media Prototype', type: 'Project type', text: 'One line about this project.', image: socialMedia },
-  { name: 'OEE Charge System', type: 'Project type', text: 'One line about this project.', image: oeeCharge },
-  { name: 'Edica Project Drone', type: 'Project type', text: 'One line about this project.', image: drone },
+  {
+    name: 'Social Media Prototype',
+    type: 'Web app',
+    text: 'A social media platform I built from scratch.',
+    image: socialMedia,
+  },
+  {
+    name: 'OEE Charge System',
+    type: 'IoT',
+    text: 'Switches devices from a web page, by hand or on a schedule.',
+    image: oeeCharge,
+  },
+  {
+    name: 'Edica Project Drone',
+    type: '3D model',
+    text: 'My first drone design: a five-rotor 3D model.',
+    image: drone,
+  },
 ];
 ```
 
-`type` and `text` are placeholders for now. I will write the real ones later. The dropdown shows each one with `projects.map(...)`, the same way as the links.
+`type` is the kind of project, shown as a small pill, and `text` is one short line about it. The dropdown shows each one with `projects.map(...)`, the same way as the links.
 
 To open and close it, there are two different things called `menu`:
 
