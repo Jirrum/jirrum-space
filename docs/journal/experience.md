@@ -97,7 +97,7 @@ const spanLabel = years === 10 ? 'A decade' : `${years} years`;
 - `lastYear` is the bigger of `endYear` and this year. So when a new year starts, the timeline grows by itself, even if I forget to update `endYear`.
 - `years` is how long the timeline is, and `spanLabel` writes it as "A decade" when it's exactly 10 years.
 
-**The top of the card** has the "Timeline" heading, the years (`{startYear} – {lastYear}`) and `spanLabel` in a small blue pill. Behind them are two blurred circles (`blur-3xl`), a blue one and a pink one, that give the card its soft glow. They have `pointer-events-none` and `aria-hidden="true"`, so they can't be clicked and screen readers skip them.
+**The top of the card** has the "Timeline" heading, the years (`{startYear} – {lastYear}`) and `spanLabel` in a small blue outlined pill. Behind them are two blurred circles (`blur-3xl`), a blue one and a pink one, that give the card its soft glow. They have `pointer-events-none` and `aria-hidden="true"`, so they can't be clicked and screen readers skip them.
 
 **The quote** uses a Heroicon, `heroicons:chat-bubble-bottom-center-text`, and shows the highlighted part in a brighter colour:
 
@@ -201,13 +201,13 @@ Each dot sits in line with its year:
 {item.detail && <span class="text-muted">: {item.detail}</span>}
 ```
 
-If the item has `tags`, they show under it as small blue pills, one `<li>` per tag:
+If the item has `tags`, they show under it as small blue outlined pills, one `<li>` per tag:
 
 ```astro
 {item.tags && (
   <ul class="mt-2 flex flex-wrap gap-1.5">
     {item.tags.map((tag) => (
-      <li class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">{tag}</li>
+      <li class="rounded-full border border-accent px-2.5 py-0.5 text-xs font-medium text-accent">{tag}</li>
     ))}
   </ul>
 )}
