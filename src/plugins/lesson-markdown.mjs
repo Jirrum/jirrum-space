@@ -1,4 +1,5 @@
 import { defineMdastPlugin } from 'satteri';
+import { icons } from '@iconify-json/heroicons';
 
 const inner =
   '*:mt-2 *:text-[15px] *:leading-relaxed *:text-ink/80 [&>ul]:mt-3 [&>ul]:list-disc [&>ul]:space-y-1.5 [&>ul]:pl-5';
@@ -24,34 +25,31 @@ const el = (tag, className, children = []) => ({
 });
 const text = (value) => ({ type: 'text', value });
 
-const tick = () => ({
-  type: 'box',
-  data: {
-    hName: 'svg',
-    hProperties: {
-      className: 'mt-1.5 h-3.5 w-3.5 shrink-0 text-accent',
-      viewBox: '0 0 20 20',
-      fill: 'none',
-      'aria-hidden': 'true',
-    },
-  },
-  children: [
-    {
-      type: 'box',
-      data: {
-        hName: 'path',
-        hProperties: {
-          d: 'M4 10l4 4 8-8',
-          stroke: 'currentColor',
-          'stroke-width': '1.8',
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-        },
+function heroicon(name, className) {
+  const icon = icons.icons[name];
+  const shape = icon?.body.match(/^<(\w+)([^>]*)\/>$/);
+  if (!shape) throw new Error(`Heroicon "${name}" is missing or has more than one shape.`);
+  const attributes = Object.fromEntries(
+    [...shape[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]),
+  );
+  return {
+    type: 'box',
+    data: {
+      hName: 'svg',
+      hProperties: {
+        className,
+        viewBox: `0 0 ${icon.width ?? icons.width} ${icon.height ?? icons.height}`,
+        'aria-hidden': 'true',
       },
-      children: [],
     },
-  ],
-});
+    children: [{ type: 'box', data: { hName: shape[1], hProperties: attributes }, children: [] }],
+  };
+}
+
+const tick = () =>
+  el('span', 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent text-accent', [
+    heroicon('check-16-solid', 'h-3 w-3'),
+  ]);
 
 const itemContent = (item) =>
   item.children.length === 1 && item.children[0].type === 'paragraph' ? item.children[0].children : item.children;
@@ -65,7 +63,7 @@ function lessonList(node) {
         el('li', 'flex items-start gap-3 text-[17px] leading-8 text-ink/80', [
           el(
             'span',
-            'mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white',
+            'mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent text-xs font-semibold text-accent',
             [text(String((node.start ?? 1) + i))],
           ),
           el('span', '', itemContent(item)),

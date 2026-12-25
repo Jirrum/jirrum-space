@@ -31,6 +31,7 @@ Astro has to know every page when it builds the site, so the file tells it the l
 ```astro
 ---
 import { render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import { getCourses, courseUrl, type Course, type Lesson } from '../../../lib/lessons';
 
@@ -181,15 +182,7 @@ Under the card's facts is the list of ingredients, the things to have ready befo
               aria-hidden="true"
               class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-transparent ring-1 ring-muted/60 transition ring-inset group-hover:ring-accent peer-checked:bg-accent peer-checked:text-white peer-checked:ring-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent"
             >
-              <svg class="h-2.5 w-2.5" viewBox="0 0 20 20" fill="none">
-                <path
-                  d="M4 10l4 4 8-8"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
+              <Icon name="heroicons:check-16-solid" class="h-2.5 w-2.5" />
             </span>
             <span class="transition peer-checked:text-muted peer-checked:line-through">{item}</span>
           </label>
@@ -205,7 +198,7 @@ Under the card's facts is the list of ingredients, the things to have ready befo
 - "All set. Let’s cook!" shows with `x-show` only when every box is ticked (`count === total`). `x-cloak` hides it until Alpine loads, so it doesn't flash on the screen at the start.
 - Each ingredient is a real `<input type="checkbox">` inside a `<label>`, so clicking the text ticks the box, and the keyboard works too. The box itself is hidden with `sr-only`: screen readers still find it, but it's not drawn.
 - What's drawn instead is the round `<span>`. It's `aria-hidden="true"`, because the real checkbox already tells screen readers if it's ticked.
-- The tick inside it is a small inline `<svg>` with `stroke="currentColor"`, so it takes the text colour. `text-transparent` hides it, and `peer-checked:text-white` shows it in white once the box is ticked. `mt-1` lines the circle up with the first line of text, and `shrink-0` stops a long ingredient from squeezing it.
+- The tick inside it is the Heroicons `check-16-solid` icon, through the same `Icon` component as my other icons. The `16-solid` version is drawn for small sizes, so it stays sharp at `h-2.5`. It's filled with `currentColor`, so it takes the text colour. `text-transparent` hides it, and `peer-checked:text-white` shows it in white once the box is ticked. `mt-1` lines the circle up with the first line of text, and `shrink-0` stops a long ingredient from squeezing it.
 - `group` on the label and `group-hover:ring-accent` on the circle turn its ring blue when I hover anywhere on the ingredient.
 - `peer` marks the checkbox, and `peer-checked:` styles what comes after it when it's ticked: the circle fills in blue, and the text turns grey with a line through it. This is plain CSS, with no JavaScript.
 - `peer-focus-visible:ring-2` draws a ring around the circle when I reach the box with the Tab key, because the real box is hidden.

@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import { getCourses, courseUrl, type Course, type Lesson } from '../../../lib/lessons';
 
@@ -88,15 +89,7 @@ const card =
                   aria-hidden="true"
                   class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-transparent ring-1 ring-muted/60 transition ring-inset group-hover:ring-accent peer-checked:bg-accent peer-checked:text-white peer-checked:ring-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent"
                 >
-                  <svg class="h-2.5 w-2.5" viewBox="0 0 20 20" fill="none">
-                    <path
-                      d="M4 10l4 4 8-8"
-                      stroke="currentColor"
-                      stroke-width="2.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
+                  <Icon name="heroicons:check-16-solid" class="h-2.5 w-2.5" />
                 </span>
                 <span class="transition peer-checked:text-muted peer-checked:line-through">{item}</span>
               </label>

@@ -104,9 +104,48 @@ const boxes = {
 
 **The lists.** `lessonList(node)` styles the lists that sit directly in the lesson, not inside a box:
 
-- A bullet list becomes a card, with a small blue tick (an SVG) in front of each item. Lessons use it for lists like "What you learned".
-- A numbered list gets a blue circle with the number. `node.start ?? 1` means it counts from the list's first number, or from 1.
+- A bullet list becomes a card, with a small blue tick inside an outlined circle in front of each item. Lessons use it for lists like "What you learned". The circle has no fill, like my pills and timeline dot.
+- A numbered list gets an outlined blue circle with the number, the same style as the lesson numbers on a course page. `node.start ?? 1` means it counts from the list's first number, or from 1.
 - Lists inside a box are left to that box (`ctx.parent(node)?.type === 'root'` checks that the list sits directly in the lesson).
+
+**The tick is a Heroicon.** Every icon on my site comes from Heroicons. In an `.astro` file I use the `Icon` component, but the plugin builds HTML pieces, not Astro components, so it can't use `Icon`. Instead it reads the icon from the same Heroicons package that `Icon` uses:
+
+```js
+import { icons } from '@iconify-json/heroicons';
+
+function heroicon(name, className) {
+  const icon = icons.icons[name];
+  const shape = icon?.body.match(/^<(\w+)([^>]*)\/>$/);
+  if (!shape) throw new Error(`Heroicon "${name}" is missing or has more than one shape.`);
+  const attributes = Object.fromEntries(
+    [...shape[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(([, key, value]) => [key, value]),
+  );
+  return {
+    type: 'box',
+    data: {
+      hName: 'svg',
+      hProperties: {
+        className,
+        viewBox: `0 0 ${icon.width ?? icons.width} ${icon.height ?? icons.height}`,
+        'aria-hidden': 'true',
+      },
+    },
+    children: [{ type: 'box', data: { hName: shape[1], hProperties: attributes }, children: [] }],
+  };
+}
+
+const tick = () =>
+  el('span', 'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-accent text-accent', [
+    heroicon('check-16-solid', 'h-3 w-3'),
+  ]);
+```
+
+- `icons.icons[name]` is one icon from the package. Its `body` is the inside of the SVG as text, like `<path fill="currentColor" d="..."/>`.
+- The first `match()` checks that the body is one shape, and takes its tag name (`path`) and its attributes as text. If the name is wrong or the icon has more than one shape, the build stops and says so.
+- The second `matchAll()` turns the attributes text into an object, like `{ fill: 'currentColor', d: '...' }`, so the plugin can build the `<path>` like any other piece.
+- `viewBox` is the icon's size. `check-16-solid` is 16 by 16. Icons without their own size use the set's size, `icons.width`.
+- `aria-hidden="true"` hides the icon from screen readers. The list item's text already says everything.
+- `tick()` puts the icon in the outlined circle. `check-16-solid` is the version Heroicons draws for small sizes, so it stays sharp at `h-3`.
 
 **The code box.** `codeBlock(node)` builds the dark box:
 
