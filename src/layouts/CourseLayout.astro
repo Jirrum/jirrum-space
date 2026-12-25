@@ -1,0 +1,65 @@
+---
+import { Icon } from 'astro-icon/components';
+import Base from './Base.astro';
+import LessonNav from '../components/LessonNav.astro';
+import type { Course } from '../lib/lessons';
+
+interface Props {
+  title: string;
+  description?: string;
+  course: Course;
+  current: string;
+  currentLabel: string;
+}
+
+const { title, description, course, current, currentLabel } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div x-data="{ navOpen: false }" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="sticky top-11 z-30 -mx-4 border-b border-border bg-bg/90 px-4 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
+      <button
+        type="button"
+        x-on:click="navOpen = !navOpen"
+        aria-controls="doc-nav-mobile"
+        aria-expanded="false"
+        x-bind:aria-expanded="navOpen.toString()"
+        class="flex w-full items-center justify-between py-3 text-sm font-medium text-ink focus-visible:outline-none"
+      >
+        <span>
+          <span class="text-muted">Lessons · </span>
+          {currentLabel}
+        </span>
+        <Icon
+          name="heroicons:chevron-down"
+          class="h-4 w-4 text-muted transition-transform"
+          x-bind:class="navOpen ? 'rotate-180' : ''"
+          aria-hidden="true"
+        />
+      </button>
+      <nav
+        id="doc-nav-mobile"
+        aria-label="Lessons"
+        x-show="navOpen"
+        x-cloak
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="-translate-y-1 opacity-0"
+        x-transition:enter-end="translate-y-0 opacity-100"
+        class="max-h-[60vh] space-y-5 overflow-y-auto pb-5"
+      >
+        <LessonNav course={course} current={current} />
+      </nav>
+    </div>
+
+    <div class="lg:grid lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:gap-16">
+      <aside class="hidden lg:block">
+        <nav aria-label="Lessons" class="sticky top-18 max-h-[calc(100vh-6rem)] space-y-6 overflow-y-auto py-10 pr-2">
+          <LessonNav course={course} current={current} />
+        </nav>
+      </aside>
+      <article class="min-w-0 pb-24">
+        <slot />
+      </article>
+    </div>
+  </div>
+</Base>

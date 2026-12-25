@@ -12,6 +12,13 @@ Markdown alone shows `:::analogy` as plain text, and code blocks as plain grey t
 npm install @astrojs/markdown-satteri@^0.4.10
 ```
 
+Then I made the folder and file for the plugin:
+
+```bash
+mkdir -p src/plugins
+touch src/plugins/lesson-markdown.mjs
+```
+
 **The config.** `astro.config.mjs` gets a `markdown` block:
 
 ```js

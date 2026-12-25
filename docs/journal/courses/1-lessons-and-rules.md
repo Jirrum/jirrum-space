@@ -4,6 +4,14 @@ Step 1 of 5 in [Setting up the Courses](README.md).
 
 ## What I did
 
+First I made the folders and files for this step:
+
+```bash
+mkdir -p src/content/lessons
+touch src/data/courses.ts
+touch src/content.config.ts
+```
+
 **The lesson files.** The lessons live in `src/content/lessons/`, with one folder for each course:
 
 ```text

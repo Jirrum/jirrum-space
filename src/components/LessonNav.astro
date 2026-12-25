@@ -1,0 +1,46 @@
+---
+import { courseUrl, pad, type Course } from '../lib/lessons';
+
+interface Props {
+  course: Course;
+  current: string;
+}
+
+const { course, current } = Astro.props;
+
+const link =
+  'block px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
+const on = 'bg-accent-soft font-medium text-accent';
+const off = 'text-muted hover:text-ink';
+---
+
+<a href="/courses/" class="block px-3 text-sm text-muted transition-colors hover:text-ink">
+  ← All courses
+</a>
+<div>
+  <p class="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-accent uppercase">{course.topic}</p>
+  <p class="px-3 pb-3 text-sm leading-snug font-semibold text-ink">{course.title}</p>
+  <ul class="space-y-0.5">
+    <li>
+      <a
+        href={courseUrl(course.id)}
+        aria-current={current === 'overview' ? 'page' : undefined}
+        class:list={[link, current === 'overview' ? on : off]}
+      >
+        Overview
+      </a>
+    </li>
+    {course.lessons.map((lesson) => (
+      <li>
+        <a
+          href={courseUrl(lesson.id)}
+          aria-current={current === lesson.id ? 'page' : undefined}
+          class:list={[link, current === lesson.id ? on : off]}
+        >
+          <span class="mr-2 font-mono text-xs opacity-60">{pad(lesson.data.order)}</span>
+          {lesson.data.title}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
