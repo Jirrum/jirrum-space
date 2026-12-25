@@ -171,9 +171,6 @@ Under the card's facts is the list of ingredients, the things to have ready befo
       <p x-show="count === total" x-cloak class="text-xs font-medium text-accent">
         All set. Let’s cook!
       </p>
-      <p x-show="count !== total" class="text-xs text-muted">
-        Tick each one as you gather it
-      </p>
     </div>
     <ul class="mt-3 space-y-2.5">
       {ingredients.map((item) => (
@@ -205,7 +202,7 @@ Under the card's facts is the list of ingredients, the things to have ready befo
 
 - `ingredients.length > 0 &&` shows the list only if the lesson has ingredients. The schema gives `[]` when a lesson has none.
 - ``x-data={`ingredients('${lesson.id}')`}`` starts my `ingredients` Alpine component and gives it the lesson's id, like `ingredients('web/bring-it-to-life')`. The id keeps each lesson's ticks apart.
-- The two messages swap with `x-show`. "All set. Let’s cook!" shows when every box is ticked (`count === total`). `x-cloak` hides it until Alpine loads, so it doesn't flash on the screen at the start.
+- "All set. Let’s cook!" shows with `x-show` only when every box is ticked (`count === total`). `x-cloak` hides it until Alpine loads, so it doesn't flash on the screen at the start.
 - Each ingredient is a real `<input type="checkbox">` inside a `<label>`, so clicking the text ticks the box, and the keyboard works too. The box itself is hidden with `sr-only`: screen readers still find it, but it's not drawn.
 - What's drawn instead is the round `<span>`. It's `aria-hidden="true"`, because the real checkbox already tells screen readers if it's ticked.
 - The tick inside it is a small inline `<svg>` with `stroke="currentColor"`, so it takes the text colour. `text-transparent` hides it, and `peer-checked:text-white` shows it in white once the box is ticked. `mt-1` lines the circle up with the first line of text, and `shrink-0` stops a long ingredient from squeezing it.
@@ -244,7 +241,7 @@ Alpine.data('ingredients', (lesson) => ({
 }));
 ```
 
-- `total` is how many ingredients there are, and `count` is how many are ticked. The messages above compare the two.
+- `total` is how many ingredients there are, and `count` is how many are ticked. The "All set" message above compares the two.
 - `init()` runs once, when Alpine starts the component.
 - `key` is the name the ticks are saved under, like `ingredients:web/bring-it-to-life`.
 - `boxes` is every checkbox in the list. `querySelectorAll()` gives a special list, and `[...]` turns it into a normal one, so `filter()` works on it.
