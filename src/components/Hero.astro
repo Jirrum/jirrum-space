@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import portrait from '../assets/images/about/portrait.jpg';
+import { getCourses } from '../lib/lessons';
+
+const courses = await getCourses();
+const lessons = courses.reduce((sum, course) => sum + course.lessons.length, 0);
+
+const stats = [
+  ['7+', 'Years of work experience'],
+  ['8', 'Companies worked with'],
+  [String(lessons), 'Free lessons'],
+];
+
+const card =
+  'bg-white/80 px-4 py-3 shadow-lg ring-1 ring-white/60 backdrop-blur-xl dark:bg-[#1d1d1f]/80 dark:ring-white/10';
+---
+
+<section id="introduction" class="scroll-mt-14">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-20 lg:px-8 lg:py-24">
+    <div>
+      <h1 class="text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl dark:text-white">Jirrum</h1>
+      <p class="mt-2 text-xl font-medium text-muted sm:text-2xl">Lead System Engineer &amp; AI Specialist</p>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        A self-taught engineer who ships production systems across Laravel, robotics, and aerospace, from facial
+        recognition platforms to API gateways.
+      </p>
+      <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+        Below you'll find who I am and the projects I've built. If you're new to building websites, the courses have
+        beginner-friendly lessons that start from zero.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a
+          href="/courses/"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-bg transition-colors hover:bg-ink/80 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
+        >
+          Explore the courses
+        </a>
+        <a
+          href="#projects"
+          class="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:underline focus-visible:outline-none"
+        >
+          View projects
+          <Icon name="heroicons:arrow-up-right-16-solid" class="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+      </div>
+
+      <dl class="mt-10 grid max-w-2xl grid-cols-3 divide-x divide-border bg-surface ring-1 ring-border">
+        {stats.map(([value, label]) => (
+          <div class="flex flex-col-reverse justify-end px-4 py-5 text-center sm:px-6">
+            <dt class="mt-1 text-xs text-muted">{label}</dt>
+            <dd class="text-2xl font-semibold text-ink sm:text-3xl dark:text-white">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <aside class="mt-8 flex max-w-2xl gap-3 bg-accent-soft p-4 text-sm leading-relaxed text-ink dark:text-white">
+        <Icon name="heroicons:information-circle" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+        <p>
+          <strong class="font-semibold">Studying this stuff?</strong> Start with the friendly lessons in the{' '}
+          <a href="/courses/" class="text-accent underline underline-offset-2 hover:text-accent-hover">
+            courses
+          </a>
+          .
+        </p>
+      </aside>
+    </div>
+
+    <figure class="relative mx-auto hidden w-full max-w-sm lg:block">
+      <div
+        class="absolute -inset-5 -z-10 bg-linear-to-br from-accent-soft via-transparent to-accent-soft blur-2xl"
+        aria-hidden="true"
+      ></div>
+      <Image
+        src={portrait}
+        alt="Portrait of Jirrum"
+        width={672}
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-4/5 w-full object-cover shadow-2xl ring-1 ring-black/5 dark:ring-white/10"
+      />
+      <div class:list={['absolute top-10 -left-8', card]}>
+        <p class="text-lg leading-tight font-semibold text-ink dark:text-white">Lifelong learner</p>
+        <p class="mt-0.5 text-[11px] font-medium text-muted">Self-taught</p>
+      </div>
+      <figcaption class:list={['absolute inset-x-4 bottom-4', card]}>
+        <p class="text-sm font-semibold text-ink dark:text-white">Jirrum</p>
+        <p class="text-xs text-muted">AI Specialist &amp; System Architect</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
