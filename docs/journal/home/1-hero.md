@@ -166,7 +166,7 @@ After two short paragraphs, the two buttons:
 ### The portrait
 
 ```astro
-<figure class="relative mx-auto hidden w-full max-w-sm lg:block">
+<figure class="relative mx-auto w-full max-w-xs lg:max-w-sm">
   <div
     class="absolute -inset-5 -z-10 bg-linear-to-br from-accent-soft via-transparent to-accent-soft blur-2xl"
     aria-hidden="true"
@@ -179,7 +179,7 @@ After two short paragraphs, the two buttons:
     fetchpriority="high"
     class="aspect-4/5 w-full object-cover shadow-2xl ring-1 ring-black/5 dark:ring-white/10"
   />
-  <div class:list={['absolute top-10 -left-8', card]}>
+  <div class:list={['absolute top-10 left-3 lg:-left-8', card]}>
     <p class="text-lg leading-tight font-semibold text-ink dark:text-white">Started at 7</p>
     <p class="mt-0.5 text-[11px] font-medium text-muted">When I fell in love with tech</p>
   </div>
@@ -190,7 +190,7 @@ After two short paragraphs, the two buttons:
 </figure>
 ```
 
-- `hidden lg:block` shows the portrait only on wide screens. On a phone it would push the text far down, so the text comes first.
+- On a phone the portrait comes after the text, because the grid has one column there and the `<figure>` is second in the code. That way the text isn't pushed down. `max-w-xs` keeps it smaller on phones, and `lg:max-w-sm` makes it bigger on wide screens.
 - The first `<div>` is the soft blue glow behind the photo. `-inset-5` makes it a bit bigger than the photo, `-z-10` puts it behind, and `blur-2xl` blurs it. It's only decoration, so it's `aria-hidden="true"`.
 - **The photo:**
   - `width={672}` makes Astro save the photo 672 pixels wide. It shows at about 336 pixels, so 672 stays sharp on screens with twice as many pixels.
@@ -198,14 +198,14 @@ After two short paragraphs, the two buttons:
   - `aspect-4/5 object-cover` crops it to 4 by 5, the shape of a portrait photo.
   - `alt` describes the photo for screen readers and for when it can't load.
 - **The two small cards** sit on top of the photo with `absolute`:
-  - "Started at 7" sticks out past the left edge (`-left-8`).
+  - "Started at 7" sits just inside the left edge on phones (`left-3`), and sticks out past it on wide screens (`lg:-left-8`). On a phone, sticking out would push it off the screen and let the page scroll sideways.
   - The `<figcaption>` with my name and where I'm based sits at the bottom. A `<figcaption>` is the caption of its `<figure>`, so screen readers know it belongs to the photo.
   - Both use `card` with `class:list`, which joins the shared classes with each card's own position.
   - `backdrop-blur-xl` blurs the photo behind them, and `bg-[#1d1d1f]/80` is a dark background at 80% in dark mode.
 
 Like my other containers, the numbers, the note, the photo and the small cards have square corners. Only the button is round.
 
-![The hero on a phone, without the portrait](../images/home-hero-phone.png)
+![The hero on a phone, with the portrait under the text](../images/home-hero-phone.png)
 
 ## How I checked
 
