@@ -141,7 +141,7 @@ I gave the header classes so it looks like a real navigation bar (shortened, wit
 - `z-50` puts it above the rest of the page.
 - `bg-surface/80` is my `--color-surface` colour from the `@theme` block in `src/styles/global.css`, at 80% opacity. It is a very light grey in light mode and a dark grey in dark mode. `backdrop-blur-md` blurs whatever scrolls behind it.
 
-Inside the `<nav>` I put my nickname, "Jirrum", on the left. It is the name I am going to use for my website, and clicking it goes back to the home page (`href="/"`). Then I put the links in the middle, and the search button, the "Get in touch" button and the menu button on the right. `justify-between` pushes them apart.
+Inside the `<nav>` I put the name of my website, "Jirrum Space", on the left. "Jirrum" is my nickname. Clicking it goes back to the home page (`href="/"`). Then I put the links in the middle, and the search button, the "Get in touch" button and the menu button on the right. `justify-between` pushes them apart.
 
 The search button is only there for now. It does nothing yet, because I will build the search in a later step and write about it there.
 

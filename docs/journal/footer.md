@@ -87,7 +87,7 @@ Now the footer shows a space before and after each link:
 At the very bottom are my copyright line and my location:
 
 ```astro
-<p>Copyright &copy; {year} Jirrum. All rights reserved.</p>
+<p>Copyright &copy; {year} Jirrum Space. All rights reserved.</p>
 <p>{location}</p>
 ```
 
