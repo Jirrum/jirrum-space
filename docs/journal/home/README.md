@@ -8,7 +8,7 @@ Each section has an `id`, like `<section id="about">`. My header already links t
 
 The Home page is built in five steps, one page each:
 
-1. [**The hero**](1-hero.md): my name, what I do, two buttons, three numbers and my portrait.
+1. [**The hero**](1-hero.md): a headline, what I do, two buttons, three numbers and my portrait.
 2. **About**: who I am, in more detail.
 3. **Projects**: the work I've built.
 4. **Courses**: a short list of my courses, linking to the Courses pages.

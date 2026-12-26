@@ -4,7 +4,7 @@ Step 1 of 5 in [Setting up the Home page](README.md).
 
 ## What I did
 
-The **hero** is the first section of a home page: the big part at the top that says who I am. Mine has my name and job, a short intro, two buttons, three numbers, a note about my courses, and my portrait.
+The **hero** is the first section of a home page: the big part at the top that says who I am. Mine has a short headline and my job, a short intro, two buttons, three numbers, a note about my courses, and my portrait.
 
 ![The hero on a wide screen, with the portrait on the right](../images/home-hero.png)
 
@@ -90,11 +90,13 @@ const card =
 ### The text and the buttons
 
 ```astro
-<h1 class="text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl dark:text-white">Jirrum</h1>
+<h1 class="text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl dark:text-white">
+  The guy who never stops learning.
+</h1>
 <p class="mt-2 text-xl font-medium text-muted sm:text-2xl">Lead System Engineer &amp; AI Specialist</p>
 ```
 
-- My name is the page's only `<h1>`, the main heading. The next sections will use `<h2>`.
+- The headline is the page's only `<h1>`, the main heading. It says what I'm about rather than my name, because my name is already in the header and on the photo. The next sections will use `<h2>`.
 - `&amp;` is how HTML writes `&`, so the browser doesn't read it as the start of a special code.
 
 After two short paragraphs, the two buttons:
@@ -178,8 +180,8 @@ After two short paragraphs, the two buttons:
     class="aspect-4/5 w-full object-cover shadow-2xl ring-1 ring-black/5 dark:ring-white/10"
   />
   <div class:list={['absolute top-10 -left-8', card]}>
-    <p class="text-lg leading-tight font-semibold text-ink dark:text-white">Lifelong learner</p>
-    <p class="mt-0.5 text-[11px] font-medium text-muted">Self-taught</p>
+    <p class="text-lg leading-tight font-semibold text-ink dark:text-white">Self-taught</p>
+    <p class="mt-0.5 text-[11px] font-medium text-muted">Since 2016</p>
   </div>
   <figcaption class:list={['absolute inset-x-4 bottom-4', card]}>
     <p class="text-sm font-semibold text-ink dark:text-white">Jirrum</p>
@@ -196,7 +198,7 @@ After two short paragraphs, the two buttons:
   - `aspect-4/5 object-cover` crops it to 4 by 5, the shape of a portrait photo.
   - `alt` describes the photo for screen readers and for when it can't load.
 - **The two small cards** sit on top of the photo with `absolute`:
-  - "Lifelong learner" sticks out past the left edge (`-left-8`).
+  - "Self-taught" sticks out past the left edge (`-left-8`).
   - The `<figcaption>` with my name sits at the bottom. A `<figcaption>` is the caption of its `<figure>`, so screen readers know it belongs to the photo.
   - Both use `card` with `class:list`, which joins the shared classes with each card's own position.
   - `backdrop-blur-xl` blurs the photo behind them, and `bg-[#1d1d1f]/80` is a dark background at 80% in dark mode.
