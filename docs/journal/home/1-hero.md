@@ -184,8 +184,8 @@ After two short paragraphs, the two buttons:
     <p class="mt-0.5 text-[11px] font-medium text-muted">Since 2016</p>
   </div>
   <figcaption class:list={['absolute inset-x-4 bottom-4', card]}>
-    <p class="text-sm font-semibold text-ink dark:text-white">Jirrum</p>
-    <p class="text-xs text-muted">AI Specialist &amp; System Architect</p>
+    <p class="text-sm font-semibold text-ink dark:text-white">Jerome Edica</p>
+    <p class="text-xs text-muted">Metro Manila, Philippines</p>
   </figcaption>
 </figure>
 ```
@@ -199,7 +199,7 @@ After two short paragraphs, the two buttons:
   - `alt` describes the photo for screen readers and for when it can't load.
 - **The two small cards** sit on top of the photo with `absolute`:
   - "Self-taught" sticks out past the left edge (`-left-8`).
-  - The `<figcaption>` with my name sits at the bottom. A `<figcaption>` is the caption of its `<figure>`, so screen readers know it belongs to the photo.
+  - The `<figcaption>` with my name and where I'm based sits at the bottom. A `<figcaption>` is the caption of its `<figure>`, so screen readers know it belongs to the photo.
   - Both use `card` with `class:list`, which joins the shared classes with each card's own position.
   - `backdrop-blur-xl` blurs the photo behind them, and `bg-[#1d1d1f]/80` is a dark background at 80% in dark mode.
 
