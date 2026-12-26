@@ -180,8 +180,8 @@ After two short paragraphs, the two buttons:
     class="aspect-4/5 w-full object-cover shadow-2xl ring-1 ring-black/5 dark:ring-white/10"
   />
   <div class:list={['absolute top-10 -left-8', card]}>
-    <p class="text-lg leading-tight font-semibold text-ink dark:text-white">Self-taught</p>
-    <p class="mt-0.5 text-[11px] font-medium text-muted">Since 2016</p>
+    <p class="text-lg leading-tight font-semibold text-ink dark:text-white">Started at 7</p>
+    <p class="mt-0.5 text-[11px] font-medium text-muted">When I fell in love with tech</p>
   </div>
   <figcaption class:list={['absolute inset-x-4 bottom-4', card]}>
     <p class="text-sm font-semibold text-ink dark:text-white">Jerome Edica</p>
@@ -198,7 +198,7 @@ After two short paragraphs, the two buttons:
   - `aspect-4/5 object-cover` crops it to 4 by 5, the shape of a portrait photo.
   - `alt` describes the photo for screen readers and for when it can't load.
 - **The two small cards** sit on top of the photo with `absolute`:
-  - "Self-taught" sticks out past the left edge (`-left-8`).
+  - "Started at 7" sticks out past the left edge (`-left-8`).
   - The `<figcaption>` with my name and where I'm based sits at the bottom. A `<figcaption>` is the caption of its `<figure>`, so screen readers know it belongs to the photo.
   - Both use `card` with `class:list`, which joins the shared classes with each card's own position.
   - `backdrop-blur-xl` blurs the photo behind them, and `bg-[#1d1d1f]/80` is a dark background at 80% in dark mode.
