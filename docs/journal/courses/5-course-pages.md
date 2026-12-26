@@ -111,6 +111,7 @@ To give another course an intro, I add a file with its id, like `src/content/cou
 ```astro
 ---
 import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import CourseArt from '../../../components/CourseArt.astro';
 import { getCourses, courseUrl, totalTime, type Course } from '../../../lib/lessons';
@@ -154,7 +155,7 @@ The page uses the same `CourseLayout` as the lessons:
   <a href="/courses/" class="transition-colors hover:text-ink">
     Courses
   </a>
-  <span aria-hidden="true">›</span>
+  <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
   <span class="text-ink">{course.title}</span>
 </nav>
 ```
@@ -186,7 +187,8 @@ It reads "Courses › Start cooking". The course is the open page, so it's plain
       href={courseUrl(first.id)}
       class="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
     >
-      Start course <span aria-hidden="true">→</span>
+      Start course
+      <Icon name="heroicons:arrow-right-16-solid" class="h-4 w-4" aria-hidden="true" />
     </a>
   </div>
 </div>
@@ -196,7 +198,7 @@ It reads "Courses › Start cooking". The course is the open page, so it's plain
 - `overflow-hidden` keeps the picture inside the box's edges.
 - The `<dl>` is the same kind of list as the lesson's recipe card, with three facts. `totalTime()` from step 3 adds up the lessons' minutes, like "1 hr 20 min". This is why `minutes` is a number in the schema.
 - The Start course button goes to the first lesson. It's a solid, round button, the only solid one on the page, so it's clear what to click first. `focus-visible:ring-offset-2` leaves a small gap between the button and its focus ring.
-- The arrow is `aria-hidden="true"`, so screen readers only read "Start course".
+- The arrow is a Heroicon, `arrow-right-16-solid`. It's `aria-hidden="true"`, so screen readers only read "Start course".
 
 **The intro**, if the course has one:
 
@@ -367,5 +369,5 @@ Each card only shows the course, not its lessons. The lessons are on the course 
 - `/courses/web/` shows the intro with "Why adobo?" and the kitchen map. The other four courses have no intro: their built pages have no `lesson-body` part, and go straight from the header box to "What's inside".
 - In the built pages, `/courses/web/` has the description "Build your first web page, from a blank file to something that reacts.", and `/courses/` has the one from `courses-home.md`.
 - "Overview" is highlighted in the sidebar on a course page, and Start course opens lesson 1.
-- The links from step 4 that showed a 404 now work: "← All courses", the breadcrumbs, "Course overview" and "Pick your next course".
+- The links from step 4 that showed a 404 now work: "All courses", the breadcrumbs, "Course overview" and "Pick your next course".
 - "Send me a message" goes to `/#contact`. That part of my home page isn't built yet, so for now the link opens the home page without scrolling anywhere.

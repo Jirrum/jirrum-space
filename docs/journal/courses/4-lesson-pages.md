@@ -71,11 +71,11 @@ const { title, summary, serves, minutes, ingredients } = lesson.data;
 const { Content } = await render(lesson);
 
 const back = previous
-  ? { href: courseUrl(previous.id), label: '← Previous lesson', title: previous.data.title }
-  : { href: courseUrl(course.id), label: '← Course overview', title: course.title };
+  ? { href: courseUrl(previous.id), label: 'Previous lesson', title: previous.data.title }
+  : { href: courseUrl(course.id), label: 'Course overview', title: course.title };
 const forward = next
-  ? { href: courseUrl(next.id), label: 'Next lesson →', title: next.data.title }
-  : { href: '/courses/', label: 'You finished this course →', title: 'Pick your next course' };
+  ? { href: courseUrl(next.id), label: 'Next lesson', title: next.data.title }
+  : { href: '/courses/', label: 'You finished this course', title: 'Pick your next course' };
 
 const card =
   'group block bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
@@ -107,17 +107,17 @@ The page sits inside the `CourseLayout` from step 3:
   <a href="/courses/" class="transition-colors hover:text-ink">
     Courses
   </a>
-  <span aria-hidden="true">›</span>
+  <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
   <a href={courseUrl(course.id)} class="transition-colors hover:text-ink">
     {course.title}
   </a>
-  <span aria-hidden="true">›</span>
+  <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
   <span class="text-ink">Lesson {number}</span>
 </nav>
 ```
 
 - It reads "Courses › Start cooking › Lesson 3". The first two are links, and the last one is plain text because it's the page that's open.
-- `aria-hidden="true"` hides the `›` arrows from screen readers, so they don't read them out.
+- The `›` between the parts is a Heroicon, `chevron-right-16-solid`. `aria-hidden="true"` hides it from screen readers, so they only read the words.
 
 **The heading** shows the course and the place in it, then the title and summary:
 
@@ -283,11 +283,17 @@ At the bottom, two cards lead to the lessons before and after:
 <div class="max-w-2xl">
   <nav aria-label="Lesson navigation" class="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
     <a href={back.href} class={card}>
-      <span class="text-xs font-medium text-muted">{back.label}</span>
+      <span class="flex items-center gap-1 text-xs font-medium text-muted">
+        <Icon name="heroicons:arrow-left-16-solid" class="h-3.5 w-3.5" aria-hidden="true" />
+        {back.label}
+      </span>
       <span class="mt-1 block font-semibold text-ink group-hover:text-accent">{back.title}</span>
     </a>
     <a href={forward.href} class={`${card} text-right`}>
-      <span class="text-xs font-medium text-muted">{forward.label}</span>
+      <span class="flex items-center justify-end gap-1 text-xs font-medium text-muted">
+        {forward.label}
+        <Icon name="heroicons:arrow-right-16-solid" class="h-3.5 w-3.5" aria-hidden="true" />
+      </span>
       <span class="mt-1 block font-semibold text-ink group-hover:text-accent">{forward.title}</span>
     </a>
   </nav>
@@ -300,6 +306,7 @@ At the bottom, two cards lead to the lessons before and after:
 - `group` on the card and `group-hover:text-accent` on the title turn the title blue when I hover anywhere on the card. The card also lifts a little (`hover:-translate-y-0.5`) and gets a shadow (`hover:shadow-md`), over `duration-300`.
 - `focus-visible:ring-2 focus-visible:ring-accent` draws a blue ring around a card when I reach it with the Tab key, the same as the sidebar links.
 - `` `${card} text-right` `` adds `text-right` to the shared classes, so the "next" card lines up on the right.
+- The arrows are Heroicons, `arrow-left-16-solid` and `arrow-right-16-solid`, not text in the labels. `flex items-center gap-1` keeps each one beside its label, and `justify-end` moves the "next" label to the right. The "next" arrow comes after the label, so it points the way the card goes.
 
 ![The end of a lesson, with the previous and next cards](../images/courses-lesson-bottom.png)
 

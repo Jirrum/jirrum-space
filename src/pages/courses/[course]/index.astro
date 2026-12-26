@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import CourseLayout from '../../../layouts/CourseLayout.astro';
 import CourseArt from '../../../components/CourseArt.astro';
 import { getCourses, courseUrl, totalTime, type Course } from '../../../lib/lessons';
@@ -25,7 +26,7 @@ const Intro = intro ? (await render(intro)).Content : null;
     <a href="/courses/" class="transition-colors hover:text-ink">
       Courses
     </a>
-    <span aria-hidden="true">›</span>
+    <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
     <span class="text-ink">{course.title}</span>
   </nav>
 
@@ -51,7 +52,8 @@ const Intro = intro ? (await render(intro)).Content : null;
         href={courseUrl(first.id)}
         class="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none"
       >
-        Start course <span aria-hidden="true">→</span>
+        Start course
+        <Icon name="heroicons:arrow-right-16-solid" class="h-4 w-4" aria-hidden="true" />
       </a>
     </div>
   </div>

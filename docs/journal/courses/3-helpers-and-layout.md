@@ -122,6 +122,7 @@ This is why `minutes` is a number in the schema: it can be added up here.
 
 ```astro
 ---
+import { Icon } from 'astro-icon/components';
 import { courseUrl, pad, type Course } from '../lib/lessons';
 
 interface Props {
@@ -147,8 +148,9 @@ Only **one** course's lessons are listed, not every course. So the list stays sh
 The list itself:
 
 ```astro
-<a href="/courses/" class="block px-3 text-sm text-muted transition-colors hover:text-ink">
-  ← All courses
+<a href="/courses/" class="flex items-center gap-1.5 px-3 text-sm text-muted transition-colors hover:text-ink">
+  <Icon name="heroicons:arrow-left-16-solid" class="h-4 w-4" aria-hidden="true" />
+  All courses
 </a>
 <div>
   <p class="px-3 pb-1.5 text-[11px] font-semibold tracking-wider text-accent uppercase">{course.topic}</p>
@@ -180,6 +182,7 @@ The list itself:
 ```
 
 - At the top: a link back to all courses, then the course's topic in small blue capitals and its title.
+- The back arrow is a Heroicon, `arrow-left-16-solid`. `flex items-center gap-1.5` puts it beside the words, and `aria-hidden="true"` keeps screen readers to "All courses".
 - "Overview" links to the course page, then each lesson follows with its number, like `01`, `02`.
 - `aria-current="page"` tells screen readers which link is the open page. For the other links it's `undefined`, so Astro leaves the attribute out.
 - The open page is known when the site is built, so the highlight is plain HTML. Unlike my Experience sidebar, it needs no JavaScript.

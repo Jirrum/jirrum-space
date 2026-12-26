@@ -27,11 +27,11 @@ const { title, summary, serves, minutes, ingredients } = lesson.data;
 const { Content } = await render(lesson);
 
 const back = previous
-  ? { href: courseUrl(previous.id), label: '← Previous lesson', title: previous.data.title }
-  : { href: courseUrl(course.id), label: '← Course overview', title: course.title };
+  ? { href: courseUrl(previous.id), label: 'Previous lesson', title: previous.data.title }
+  : { href: courseUrl(course.id), label: 'Course overview', title: course.title };
 const forward = next
-  ? { href: courseUrl(next.id), label: 'Next lesson →', title: next.data.title }
-  : { href: '/courses/', label: 'You finished this course →', title: 'Pick your next course' };
+  ? { href: courseUrl(next.id), label: 'Next lesson', title: next.data.title }
+  : { href: '/courses/', label: 'You finished this course', title: 'Pick your next course' };
 
 const card =
   'group block bg-surface p-5 ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
@@ -42,11 +42,11 @@ const card =
     <a href="/courses/" class="transition-colors hover:text-ink">
       Courses
     </a>
-    <span aria-hidden="true">›</span>
+    <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
     <a href={courseUrl(course.id)} class="transition-colors hover:text-ink">
       {course.title}
     </a>
-    <span aria-hidden="true">›</span>
+    <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
     <span class="text-ink">Lesson {number}</span>
   </nav>
 
@@ -107,11 +107,17 @@ const card =
   <div class="max-w-2xl">
     <nav aria-label="Lesson navigation" class="mt-14 grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
       <a href={back.href} class={card}>
-        <span class="text-xs font-medium text-muted">{back.label}</span>
+        <span class="flex items-center gap-1 text-xs font-medium text-muted">
+          <Icon name="heroicons:arrow-left-16-solid" class="h-3.5 w-3.5" aria-hidden="true" />
+          {back.label}
+        </span>
         <span class="mt-1 block font-semibold text-ink group-hover:text-accent">{back.title}</span>
       </a>
       <a href={forward.href} class={`${card} text-right`}>
-        <span class="text-xs font-medium text-muted">{forward.label}</span>
+        <span class="flex items-center justify-end gap-1 text-xs font-medium text-muted">
+          {forward.label}
+          <Icon name="heroicons:arrow-right-16-solid" class="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
         <span class="mt-1 block font-semibold text-ink group-hover:text-accent">{forward.title}</span>
       </a>
     </nav>
