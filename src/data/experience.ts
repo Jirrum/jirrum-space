@@ -10,6 +10,7 @@ import study2023 from '../assets/images/experience/2023.jpg';
 import lab2023 from '../assets/images/experience/2023-lab.jpg';
 import fair2024 from '../assets/images/experience/2024.jpg';
 import friends2024 from '../assets/images/experience/2024-friends.jpg';
+import vision2024 from '../assets/images/experience/2024-vision.jpg';
 import campus2025 from '../assets/images/experience/2025.jpg';
 import desk2025 from '../assets/images/experience/2025-part-2.jpg';
 import meetingRoom2025 from '../assets/images/experience/2025-part-2-meeting-room.jpg';
@@ -208,6 +209,10 @@ export const experience: Entry[] = [
         alt: 'My research team and me holding certificates on stage at a science and technology fair',
       },
       { src: friends2024, alt: 'A selfie with my classmates in our school uniforms and a traffic officer' },
+      {
+        src: vision2024,
+        alt: 'My first computer vision project, using Python and OpenCV to detect me and my phone on camera',
+      },
     ],
     items: [
       { title: 'Messenger Platform Creator', detail: 'Created my own messaging app.' },

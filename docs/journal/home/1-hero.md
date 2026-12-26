@@ -4,7 +4,7 @@ Step 1 of 5 in [Setting up the Home page](README.md).
 
 ## What I did
 
-The **hero** is the first section of a home page: the big part at the top that says who I am. Mine has my name and job, a short intro, two buttons, three numbers, a note for students, and my portrait.
+The **hero** is the first section of a home page: the big part at the top that says who I am. Mine has my name and job, a short intro, two buttons, three numbers, a note about my courses, and my portrait.
 
 ![The hero on a wide screen, with the portrait on the right](../images/home-hero.png)
 
@@ -142,13 +142,13 @@ After two short paragraphs, the two buttons:
 - `justify-end` lines the three numbers up at the top. With `flex-col-reverse`, the column starts at the bottom, so without it a label that fits on one line pushed its number lower than the two-line labels next to it on phones.
 - `divide-x divide-border` draws a thin line between the three parts.
 
-### The note for students
+### The note about my courses
 
 ```astro
 <aside class="mt-8 flex max-w-2xl gap-3 bg-accent-soft p-4 text-sm leading-relaxed text-ink dark:text-white">
   <Icon name="heroicons:information-circle" class="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
   <p>
-    <strong class="font-semibold">Studying this stuff?</strong> Start with the friendly lessons in the{' '}
+    <strong class="font-semibold">Want to learn something new?</strong> Explore my free{' '}
     <a href="/courses/" class="text-accent underline underline-offset-2 hover:text-accent-hover">
       courses
     </a>
@@ -158,7 +158,7 @@ After two short paragraphs, the two buttons:
 ```
 
 - `<aside>` is for content that sits next to the main text, like a tip.
-- `{' '}` keeps the space between "the" and "courses". The link is on its own line, and Astro removes line breaks between tags when it builds the page, which would make "thecourses". It's the same fix I used in my footer.
+- `{' '}` keeps the space between "free" and "courses". The link is on its own line, and Astro removes line breaks between tags when it builds the page, which would make "freecourses". It's the same fix I used in my footer.
 - `shrink-0` stops the icon from getting squeezed when the text wraps.
 
 ### The portrait
