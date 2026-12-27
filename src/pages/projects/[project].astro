@@ -1,0 +1,116 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import { getProjects, projectUrl, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { project: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { name, type, summary, image, year, tools, links } = project.data;
+const { Content } = await render(project);
+
+const others = (await getProjects()).filter((other) => other.id !== project.id);
+const external = (href: string) => href.startsWith('http');
+const label = year ? `${type} · ${year}` : type;
+---
+
+<Base title={name} description={summary}>
+  <article class="mx-auto max-w-4xl px-4 pb-24 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 pt-10 text-xs text-muted lg:pt-16">
+      <a href="/projects/" class="transition-colors hover:text-ink">
+        Projects
+      </a>
+      <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
+      <span class="text-ink">{name}</span>
+    </nav>
+
+    <div class="mt-6 overflow-hidden bg-surface ring-1 ring-border">
+      <div class="aspect-16/10 overflow-hidden bg-black">
+        <Image
+          src={image}
+          alt={`${name}: ${summary}`}
+          widths={[640, 1280, 1600]}
+          sizes="(min-width: 896px) 848px, 100vw"
+          loading="eager"
+          class="h-full w-full object-cover"
+        />
+      </div>
+      <div class="p-6 sm:p-8">
+        <p class="text-xs font-semibold tracking-wider text-accent uppercase">{label}</p>
+        <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{name}</h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>
+
+        {tools.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tools">
+            {tools.map((tool) => (
+              <li class="rounded-full border border-border px-3 py-1 text-xs font-medium text-ink/80">{tool}</li>
+            ))}
+          </ul>
+        )}
+
+        {links.length > 0 && (
+          <div class="mt-8 flex flex-wrap gap-3">
+            {links.map((link, i) => (
+              <a
+                href={link.href}
+                target={external(link.href) ? '_blank' : undefined}
+                rel={external(link.href) ? 'noopener noreferrer' : undefined}
+                class:list={[
+                  'inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:outline-none',
+                  i === 0
+                    ? 'bg-accent text-white hover:bg-accent-hover'
+                    : 'border border-accent text-accent hover:bg-accent-soft',
+                ]}
+              >
+                {link.label}
+                <Icon
+                  name={external(link.href) ? 'heroicons:arrow-up-right-16-solid' : 'heroicons:arrow-right-16-solid'}
+                  class="h-4 w-4"
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+
+    <div class="lesson-body max-w-2xl">
+      <Content />
+    </div>
+
+    <h2 class="mt-14 text-2xl font-semibold tracking-tight text-ink">More projects</h2>
+    <ul class="mt-6 grid gap-5 sm:grid-cols-3">
+      {others.map((other) => (
+        <li>
+          <a
+            href={projectUrl(other.id)}
+            class="group block focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <div class="aspect-16/10 overflow-hidden bg-black ring-1 ring-border">
+              <Image
+                src={other.data.image}
+                alt=""
+                width={480}
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <p class="mt-3 text-[15px] font-semibold tracking-tight text-ink group-hover:text-accent">
+              {other.data.name}
+            </p>
+            <p class="mt-0.5 text-xs text-muted">{other.data.type}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+</Base>

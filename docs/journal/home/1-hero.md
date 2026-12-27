@@ -110,7 +110,7 @@ After two short paragraphs, the two buttons:
     Explore the courses
   </a>
   <a
-    href="#projects"
+    href="/projects/"
     class="inline-flex items-center gap-1 text-sm font-medium text-accent transition-colors hover:text-accent-hover focus-visible:underline focus-visible:outline-none"
   >
     View projects
@@ -121,7 +121,7 @@ After two short paragraphs, the two buttons:
 
 - **Explore the courses** is the main button, so it's solid and round. It goes to my course list.
 - `bg-ink text-bg` swaps the page's two colours: the button gets the text colour as its background, and the page's background colour as its text. My "Get in touch" button uses the same pair. In my dark theme that's a light button with dark text.
-- **View projects** is a plain blue link, so it's clear which one is the main button. It goes to `#projects`, the Projects section in step 3.
+- **View projects** is a plain blue link, so it's clear which one is the main button. It goes to my Projects page, `/projects/`.
 - The arrow is `aria-hidden="true"`, so screen readers only read "View projects".
 - `flex-wrap` lets the second button move to a new line if there isn't room.
 
@@ -216,4 +216,4 @@ Like my other containers, the numbers, the note, the photo and the small cards h
   - The "Explore the courses" text was white on a white button. I switched the button to `bg-ink text-bg`.
   - The note said "thecourses". I added `{' '}`.
   - On phones, the number with a one-line label sat lower than the other two. I added `justify-end`.
-- "Explore the courses" and the "courses" link open the course list. "View projects" goes to `#projects`, which comes in step 3, so for now it stays at the top.
+- "Explore the courses" and the "courses" link open the course list. "View projects" opens the Projects page.

@@ -20,4 +20,19 @@ const courses = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/courses' }),
 });
 
-export const collections = { lessons, courses };
+const projects = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      type: z.string(),
+      summary: z.string(),
+      image: image(),
+      order: z.number().int().positive(),
+      year: z.number().int().optional(),
+      tools: z.array(z.string()).default([]),
+      links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    }),
+});
+
+export const collections = { lessons, courses, projects };

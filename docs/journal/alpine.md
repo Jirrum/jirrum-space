@@ -52,16 +52,16 @@ My menus have `x-cloak` on them. This rule hides them until Alpine has started. 
 I ran `npm run build` and it built with no errors. Then I ran `npm run dev`:
 
 - On a narrow window, the phone menu starts closed and only the hamburger icon shows. Clicking it opens the menu and changes it to an X.
-- On a wide window, the project dropdown opens when I point at "Product" and closes when the mouse leaves the header.
+- On a wide window, the project dropdown opens when I point at "Projects" and closes when the mouse leaves the header.
 - Pressing Escape closes both.
 
 On a wide window, the dropdown is closed when the page loads:
 
 ![The page on a wide window, with the dropdown closed](images/alpine-desktop-closed.png)
 
-When I point at "Product", the dropdown opens with my three projects:
+When I point at "Projects", the dropdown opens with three of my projects:
 
-![The project dropdown open after pointing at Product](images/alpine-desktop-dropdown.png)
+![The project dropdown open after pointing at Projects](images/alpine-desktop-dropdown.png)
 
 On a narrow window, the phone menu is closed and only the hamburger icon shows:
 

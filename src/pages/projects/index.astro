@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getProjects, projectUrl } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Things I’ve built: apps, devices and 3D models.">
+  <section class="mx-auto max-w-6xl px-4 pt-14 pb-24 sm:px-6 lg:px-8 lg:pt-20">
+    <div data-reveal class="max-w-3xl">
+      <p class="text-xs font-semibold tracking-wider text-accent uppercase">Projects</p>
+      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">Things I’ve built</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+        Apps, devices and 3D models. Open one to see what it does and how I made it.
+      </p>
+    </div>
+
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, i) => (
+        <li data-reveal style={`--reveal-delay: ${(i % 3) * 80}ms`}>
+          <a
+            href={projectUrl(project.id)}
+            class="group flex h-full flex-col overflow-hidden bg-surface ring-1 ring-border transition duration-300 hover:-translate-y-0.5 hover:shadow-md hover:ring-ink/15 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none"
+          >
+            <div class="aspect-16/10 overflow-hidden bg-black">
+              <Image
+                src={project.data.image}
+                alt=""
+                widths={[480, 960]}
+                sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 100vw"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="text-lg leading-snug font-semibold tracking-tight text-ink group-hover:text-accent">
+                  {project.data.name}
+                </h2>
+                <span class="shrink-0 rounded-full border border-accent px-2 py-0.5 text-[10px] font-semibold tracking-wide text-accent uppercase">
+                  {project.data.type}
+                </span>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{project.data.summary}</p>
+              {project.data.year && <p class="mt-auto pt-4 text-xs text-muted">{project.data.year}</p>}
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

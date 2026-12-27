@@ -60,7 +60,7 @@ Under the links I wrote one sentence about me, and two links:
 
 - `mailto:` opens the visitor's email app with my address already filled in.
 - `` `mailto:${email}` `` puts my `email` value into the link. The backticks and `${...}` let me mix text and a value.
-- The other link, "see my work", goes to `/#projects`.
+- The other link, "see my work", goes to my Projects page, `/projects/`.
 
 The text and the two links are on separate lines in my code:
 
@@ -70,7 +70,7 @@ More ways to connect:{' '}
   send an email
 </a>{' '}
 or{' '}
-<a href="/#projects" class="...">
+<a href="/projects/" class="...">
   see my work
 </a>
 .

@@ -29,7 +29,7 @@ In `src/data/nav.ts` I wrote the list of links for my menu:
 ```ts
 export const links = [
   { href: '/#about', label: 'About' },
-  { href: '/#projects', label: 'Product', menu: true },
+  { href: '/projects/', label: 'Projects', menu: true },
   { href: '/courses', label: 'Courses' },
   { href: '/skills', label: 'Skills' },
   { href: '/experience', label: 'Experience' },
@@ -45,7 +45,7 @@ I keep the links in their own file so I only change them in one place. The heade
 
 ### My project pictures
 
-I moved three pictures of my own projects into `src/assets/images/projects/` and renamed them in lowercase with dashes:
+I moved pictures of my own projects into `src/assets/images/projects/` and renamed them in lowercase with dashes:
 
 - `social-media-prototype.jpg`
 - `oee-charge-system.jpg`
@@ -64,16 +64,14 @@ In `src/components/Header.astro` I imported everything the header needs at the t
 ```js
 import { Image } from 'astro:assets';
 import { links } from '../data/nav';
-import socialMedia from '../assets/images/projects/social-media-prototype.jpg';
-import oeeCharge from '../assets/images/projects/oee-charge-system.jpg';
-import drone from '../assets/images/projects/edica-drone.jpg';
+import { getProjects, projectUrl } from '../lib/projects';
 
 import { Icon } from 'astro-icon/components';
 ```
 
-I start with the links. I use the icons and the pictures later, in steps 4 and 5.
+I start with the links. I use the icons and my projects later, in steps 4 and 5.
 
-I import the pictures instead of writing their path as text. This way Astro checks that the file exists, and when it builds the site it makes the picture smaller and faster to load. The `<Image />` component from `astro:assets` does that part.
+`getProjects` reads my projects from the projects collection, the same list the Projects page uses. I explain it in [Building the projects pages](projects.md). The `<Image />` component from `astro:assets` makes each picture smaller and faster to load when Astro builds the site.
 
 #### Step 2: Show the links first
 
@@ -149,38 +147,21 @@ The links use `hidden md:flex`: they are hidden on small screens and show from t
 
 #### Step 4: The project dropdown
 
-This is where the pictures come in. When I move the mouse over "Product", I want a dropdown to show my three projects with their pictures. When the mouse leaves, it hides again.
+This is where the pictures come in. When I move the mouse over "Projects", I want a dropdown to show three of my projects with their pictures. When the mouse leaves, it hides again.
 
-First I made a list of my three projects:
+First I got my projects from the projects collection and kept the first three:
 
 ```js
-const projects = [
-  {
-    name: 'Social Media Prototype',
-    type: 'Web app',
-    text: 'A social media platform I built from scratch.',
-    image: socialMedia,
-  },
-  {
-    name: 'OEE Charge System',
-    type: 'IoT',
-    text: 'Switches devices from a web page, by hand or on a schedule.',
-    image: oeeCharge,
-  },
-  {
-    name: 'Edica Project Drone',
-    type: '3D model',
-    text: 'My first drone design: a five-rotor 3D model.',
-    image: drone,
-  },
-];
+const projects = (await getProjects()).slice(0, 3);
 ```
 
-`type` is the kind of project, shown as a small pill, and `text` is one short line about it. The dropdown shows each one with `projects.map(...)`, the same way as the links.
+`getProjects()` gives them sorted by their `order`, and `.slice(0, 3)` keeps the first three. To change which ones show here, I change the `order` in their files.
+
+Each card shows the project's picture, `name`, `type` as a small pill, and `summary`. It links to the project's own page with `projectUrl(project.id)`, and "View all projects" links to `/projects/`. The dropdown shows each one with `projects.map(...)`, the same way as the links.
 
 To open and close it, there are two different things called `menu`:
 
-- **`menu: true` in `nav.ts`** marks which link opens the dropdown. Only "Product" has it, and it never changes.
+- **`menu: true` in `nav.ts`** marks which link opens the dropdown. Only "Projects" has it, and it never changes.
 - **`menu` in `x-data`** is the switch that shows or hides the dropdown. It starts as `false`, so the dropdown is hidden.
 
 ```astro
@@ -195,7 +176,7 @@ To open and close it, there are two different things called `menu`:
 <li x-on:mouseenter={link.menu ? 'menu = true' : 'menu = false'}>
 ```
 
-When the mouse goes over a link, the header checks that link's `menu` from `nav.ts`. If it's "Product", the switch turns on and the dropdown shows. When the mouse goes over any other link, or leaves the header, the switch turns off.
+When the mouse goes over a link, the header checks that link's `menu` from `nav.ts`. If it's "Projects", the switch turns on and the dropdown shows. When the mouse goes over any other link, or leaves the header, the switch turns off.
 
 #### Step 5: The phone menu
 
