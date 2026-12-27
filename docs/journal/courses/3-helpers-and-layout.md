@@ -63,7 +63,7 @@ export type Course = Awaited<ReturnType<typeof getCourses>>[number];
 const courseOf = (lesson: Lesson) => lesson.id.split('/')[0];
 ```
 
-A lesson's id is its folder plus its file name, like `web/bring-it-to-life`. `split('/')` cuts it at the `/`, and `[0]` takes the first part: `web`.
+A lesson's id is its folder plus its file name, like `chatbot/memory`. `split('/')` cuts it at the `/`, and `[0]` takes the first part: `chatbot`.
 
 **Joining courses and lessons:**
 
@@ -84,7 +84,7 @@ export async function getCourses() {
 ```
 
 - `getCollection('lessons')` gives every lesson. It's `async`, so I wait for it with `await`.
-- `ids` is the list of course ids: `web`, `laravel`, `chatbot`, `electronics` and `data`. It's typed as `string[]` on purpose. `courses` is `as const`, so without it TypeScript would only let `includes()` check those five exact words, and the point here is to check any folder name.
+- `ids` is the list of course ids. For now that's only `chatbot`. It's typed as `string[]` on purpose. `courses` is `as const`, so without it TypeScript would only let `includes()` check the exact ids in the list, and the point here is to check any folder name.
 - `stray` is the first lesson whose folder isn't one of them. If there is one, `throw new Error(...)` stops the build and names the lesson, the same way a broken rule does in step 1. This is the folder check that step 1 couldn't do: the schema only sees the front matter, not the folder.
 - `.map()` makes a new list of courses, each with everything it had (`...course`) plus its own `lessons`.
 - `.filter()` keeps only that course's lessons, and `.sort()` puts them in `order`: 1, 2, 3.
@@ -107,7 +107,7 @@ export function totalTime(lessons: Lesson[]) {
 }
 ```
 
-- `courseUrl()` makes an address from an id. A course id (`web`) gives `/courses/web/`, and a lesson id (`web/bring-it-to-life`) gives `/courses/web/bring-it-to-life/`. The ids already look like paths, so one function works for both.
+- `courseUrl()` makes an address from an id. A course id (`chatbot`) gives `/courses/chatbot/`, and a lesson id (`chatbot/memory`) gives `/courses/chatbot/memory/`. The ids already look like paths, so one function works for both.
 - `pad()` turns `1` into `01`, for the numbers in the sidebar. `padStart(2, '0')` adds zeros in front until the text is 2 characters long.
 - `totalTime()` adds up the minutes of a course's lessons:
   - `reduce()` goes through the lessons and keeps a running total, starting at `0`.
@@ -297,7 +297,7 @@ Only one of the two shows at a time: `lg:hidden` hides the dropdown on wide scre
 - `-mx-4` pulls the bar out to the edges of the screen, past the page's padding, and `px-4` puts the padding back inside it.
 - `bg-bg/90 backdrop-blur-md` gives the bar the page's background colour at 90%, and blurs the text that scrolls under it, like my header.
 - `z-30` keeps the bar on top of the lesson as it scrolls, but under my header, which is `z-50`.
-- The button shows "Lessons · " and the open page, like "Lessons · Bring it to life".
+- The button shows "Lessons · " and the open page, like "Lessons · Memory".
 - `x-on:click="navOpen = !navOpen"` opens and closes it. `!` flips `true` and `false`.
 - `aria-expanded` tells screen readers if the list is open. It starts as `"false"` in the HTML, and Alpine keeps it up to date with `x-bind:aria-expanded`. `aria-controls` points to the list it opens, by its `id`.
 - The chevron turns upside down (`rotate-180`) while the list is open.

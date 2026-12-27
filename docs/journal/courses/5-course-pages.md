@@ -6,7 +6,7 @@ Step 5 of 5 in [Setting up the Courses](README.md).
 
 Step 4 made the lessons. This last step makes the two pages that lead to them:
 
-- **a page for each course**, like `/courses/web/`, with the course's picture, its facts, an intro and its lessons.
+- **a page for each course**, like `/courses/chatbot/`, with the course's picture, its facts, an intro and its lessons.
 - **the course list** at `/courses/`, with one card for each course.
 
 First I made the folder and files for this step:
@@ -14,20 +14,27 @@ First I made the folder and files for this step:
 ```bash
 mkdir -p src/content/courses
 touch src/components/CourseArt.astro
-touch src/content/courses/web.md
+touch src/content/courses/chatbot.md
 touch src/content/courses-home.md
 touch "src/pages/courses/[course]/index.astro"
 touch src/pages/courses/index.astro
 ```
 
-`src/content.config.ts` already exists, so I only added a second collection to it.
+`src/content.config.ts` already exists, so I only added a second collection to it. The course banner goes in its own folder, next to my other images:
+
+```bash
+mkdir -p src/assets/images/courses
+```
+
+I saved the Chat with Pixel banner there as `chat-with-pixel.png`, and imported it in `courses.ts` as the course's `image`, as shown in step 1.
 
 ### The course picture
 
-The course cards and the top of each course page both show a picture: a soft colour fade with the course's icon in the middle. It's the same on both, so it's one component, `src/components/CourseArt.astro`:
+The course cards and the top of each course page both show a picture. A course with a banner shows its banner. A course without one shows a soft colour fade with its icon in the middle. It's the same on both pages, so it's one component, `src/components/CourseArt.astro`:
 
 ```astro
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Course } from '../lib/lessons';
 
@@ -47,20 +54,46 @@ const palette = {
   emerald: { art: 'from-emerald-500/25 to-emerald-500/5', icon: 'text-emerald-500 dark:text-emerald-400' },
 };
 const colors = palette[course.color];
+const image = 'image' in course ? course.image : undefined;
 ---
 
-<div class:list={['flex items-center justify-center bg-linear-to-br', colors.art, className]}>
-  <Icon
-    name={course.icon}
-    aria-hidden="true"
-    class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
-  />
-</div>
+{image ? (
+  <div class:list={['overflow-hidden bg-black', className]}>
+    <Image
+      src={image}
+      alt=""
+      widths={[640, 1280, 1600]}
+      sizes="(min-width: 1024px) 810px, 100vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  </div>
+) : (
+  <div class:list={['flex items-center justify-center bg-linear-to-br', colors.art, className]}>
+    <Icon
+      name={course.icon}
+      aria-hidden="true"
+      class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
+    />
+  </div>
+)}
 ```
 
 - `class` sets the picture's height, like `h-32` on a card. `class` is a reserved word in JavaScript, so I rename it to `className` when I take it out of the props.
 - `iconClass` sets the icon's size. If a page doesn't give one, `= 'h-14 w-14'` is used.
-- `palette` writes out every colour's classes in full, the same as my Skills cards, because Tailwind only makes the classes it finds written out. `course.color` comes from `courses.ts`, like `sky` for Start cooking.
+- `'image' in course` checks whether the course has an `image` in `courses.ts`. Only courses with a banner have one, so the check is needed before reading it.
+- `image ? ( ... ) : ( ... )` picks one of the two pictures.
+
+**With a banner:**
+
+- `Image` is Astro's image component, the same one my Experience photos use. It turns my 1.2 MB PNG into small WebP files when the site is built.
+- `widths={[640, 1280, 1600]}` makes three sizes, and `sizes` tells the browser how wide the picture is shown: about 810 pixels on wide screens, and the full width on phones. The browser downloads only the size it needs.
+- `object-cover` fills the box and crops what doesn't fit. The banner is wider than a card's picture box, so a little of its top and bottom is cut. The text sits in the middle, so it always shows.
+- `alt=""` marks the picture as decoration. The course title is right below it, so a screen reader would otherwise read "Chat with Pixel" twice.
+- `overflow-hidden` keeps the picture inside its box when it grows with `group-hover:scale-105` on hover. `bg-black` fills the box while the picture loads, the same colour as the banner.
+
+**Without a banner:**
+
+- `palette` writes out every colour's classes in full, the same as my Skills cards, because Tailwind only makes the classes it finds written out. `course.color` comes from `courses.ts`.
 - `bg-linear-to-br from-sky-500/25 to-sky-500/5` is a fade from the top left to the bottom right, from 25% to 5% of the colour.
 - `dark:text-sky-400` makes the icon a little lighter in dark mode, so it stands out on the dark background.
 - `group-hover:scale-110` makes the icon a little bigger when I hover over the card around it. The card has the class `group`.
@@ -68,7 +101,7 @@ const colors = palette[course.color];
 
 ### A course's intro
 
-Some courses need a few words before their lessons, like "Why adobo?" for Start cooking. That text is long and has headings, so it's Markdown, in a **second collection**. In `src/content.config.ts`:
+Some courses need a few words before their lessons, like what Pixel can do at the end. That text is long and has headings, so it's Markdown, in a **second collection**. In `src/content.config.ts`:
 
 ```ts
 const courses = defineCollection({
@@ -79,34 +112,32 @@ export const collections = { lessons, courses };
 ```
 
 - `pattern: '*.md'` takes every Markdown file in `src/content/courses`. There's no `*/` in front like for the lessons, because these files aren't in folders.
-- The file name is the course id: `web.md` belongs to the `web` course.
+- The file name is the course id: `chatbot.md` belongs to the `chatbot` course.
 - It has **no schema**, because an intro is only text, with no front matter to check.
 - `collections` now lists both, so Astro knows about both.
 
-An intro is **optional**. Only Start cooking has one so far, in `src/content/courses/web.md`. It uses the same boxes as the lessons, like the `:::map` table, so I can write it the same way:
+An intro is **optional**. Chat with Pixel has one, in `src/content/courses/chatbot.md`. It uses the same Markdown and boxes as the lessons, so I can write it the same way:
 
 ```text
-New to building things with code? Good. You don’t need any experience, only curiosity. ...
+New to Python and APIs? Good. You don’t need any experience, only curiosity. ...
 
-## Why adobo?
+## What Pixel can do at the end
 
-Adobo is one of the most loved Filipino dishes, ...
-
-## The kitchen map
-
-:::map[In the kitchen | On the website]
-- The ingredients on the counter | **HTML**: the content and structure of a page
+- Chat with you until you type `/exit`
 - ...
-:::
+
+## How the lessons work
+
+Each lesson adds one thing to Pixel, in its own folder, ...
 ```
 
 To give another course an intro, I add a file with its id, like `src/content/courses/electronics.md`. No code changes.
 
 ### The course page
 
-`src/pages/courses/[course]/index.astro` makes one page for each course. A file called `index.astro` inside the `[course]` folder is the page for the folder itself, so the address is `/courses/web/`, next to the lessons at `/courses/web/bring-it-to-life/`.
+`src/pages/courses/[course]/index.astro` makes one page for each course. A file called `index.astro` inside the `[course]` folder is the page for the folder itself, so the address is `/courses/chatbot/`, next to the lessons at `/courses/chatbot/memory/`.
 
-![The top of the Start cooking course page, with its picture, facts and the Start course button](../images/courses-course-page.png)
+![The top of the Chat with Pixel course page, with its banner, facts and the Start course button](../images/courses-course-page.png)
 
 ```astro
 ---
@@ -144,7 +175,7 @@ The page uses the same `CourseLayout` as the lessons:
 <CourseLayout title={course.title} description={course.text} course={course} current="overview" currentLabel="Overview">
 ```
 
-- `title={course.title}` is the browser tab's title, like "Start cooking".
+- `title={course.title}` is the browser tab's title, like "Chat with Pixel".
 - `description={course.text}` is the course's one-line text from `courses.ts`. It goes into the page's `<meta name="description">`, for search engines.
 - `current="overview"` highlights "Overview" in the sidebar, and `currentLabel="Overview"` shows "Lessons · Overview" in the phone dropdown, as I planned in step 3.
 
@@ -160,7 +191,7 @@ The page uses the same `CourseLayout` as the lessons:
 </nav>
 ```
 
-It reads "Courses › Start cooking". The course is the open page, so it's plain text, not a link. `lg:pt-16` gives it more space at the top on wide screens, where there's no dropdown bar above it.
+It reads "Courses › Chat with Pixel". The course is the open page, so it's plain text, not a link. `lg:pt-16` gives it more space at the top on wide screens, where there's no dropdown bar above it.
 
 **The course header** is one square box with the picture on top and the facts below:
 
@@ -194,9 +225,9 @@ It reads "Courses › Start cooking". The course is the open page, so it's plain
 </div>
 ```
 
-- The picture is bigger here than on a card: `h-40`, and `h-48` from small screens up, with a bigger icon.
+- The picture is bigger here than on a card: `h-40`, and `h-48` from small screens up. A course without a banner also gets a bigger icon.
 - `overflow-hidden` keeps the picture inside the box's edges.
-- The `<dl>` is the same kind of list as the lesson's recipe card, with three facts. `totalTime()` from step 3 adds up the lessons' minutes, like "1 hr 20 min". This is why `minutes` is a number in the schema. `ring-1 ring-border` draws a square border around the three facts, and `divide-x divide-border` draws a line between them, the same way as the numbers in the home page hero. `px-4 py-3` gives each fact room inside its cell.
+- The `<dl>` is the same kind of list as the lesson's "Before you start" card, with three facts. `totalTime()` from step 3 adds up the lessons' minutes, like "2 hr 10 min". This is why `minutes` is a number in the schema. `ring-1 ring-border` draws a square border around the three facts, and `divide-x divide-border` draws a line between them, the same way as the numbers in the home page hero. `px-4 py-3` gives each fact room inside its cell.
 - The Start course button goes to the first lesson. It's a solid, round button, the only solid one on the page, so it's clear what to click first. `focus-visible:ring-offset-2` leaves a small gap between the button and its focus ring.
 - The arrow is a Heroicon, `arrow-right-16-solid`. It's `aria-hidden="true"`, so screen readers only read "Start course".
 
@@ -214,7 +245,7 @@ It reads "Courses › Start cooking". The course is the open page, so it's plain
 
 **The lesson list**:
 
-![The "What's inside" list of the Start cooking course](../images/courses-course-lessons.png)
+![The "What's inside" list of the Chat with Pixel course](../images/courses-course-lessons.png)
 
 ```astro
 <h2 class="mt-14 text-2xl font-semibold tracking-tight text-ink">What’s inside</h2>
@@ -256,7 +287,7 @@ The course list also has a short intro, and a title and lead above the cards. I 
 ---
 title: Learn to build real things.
 lead: Step-by-step courses in software, electronics and more. Each one ends with a project you made yourself.
-description: Step-by-step courses on websites, Laravel, chatbots, electronics and data, each ending with a project you made yourself.
+description: Step-by-step courses in software, AI, electronics and more, each ending with a project you made yourself. Start with Chat with Pixel, an AI chatbot in Python.
 ---
 
 Pick any course that interests you. ...
@@ -264,7 +295,7 @@ Pick any course that interests you. ...
 
 It's only one file, so it isn't a collection. The page imports it directly.
 
-![The course list, with one card for each course](../images/courses-list.png)
+![The course list, with the Chat with Pixel card](../images/courses-list.png)
 
 `src/pages/courses/index.astro`:
 
@@ -362,10 +393,11 @@ Each card only shows the course, not its lessons. The lessons are on the course 
 ## How I checked
 
 - `npm run check` gave 0 errors, 0 warnings and 0 hints.
-- `npm run build` now makes **38 pages**: the 32 from before, plus the course list and the 5 course pages.
-- `/courses/` shows 5 cards with their lesson counts and times, like "4 lessons · 1 hr 20 min · Beginner" for Start cooking. Each card opens its course page.
-- `/courses/web/` shows the intro with "Why adobo?" and the kitchen map. The other four courses have no intro: their built pages have no `lesson-body` part, and go straight from the header box to "What's inside".
-- In the built pages, `/courses/web/` has the description "Build your first web page, from a blank file to something that reacts.", and `/courses/` has the one from `courses-home.md`.
-- "Overview" is highlighted in the sidebar on a course page, and Start course opens lesson 1.
+- `npm run build` now makes **12 pages**: the 10 from before, plus the course list and the course page. The build also made the banner's WebP files, from 7 to 24 KB each instead of the 1.2 MB PNG.
+- `/courses/` shows the Chat with Pixel card with its banner and "7 lessons · 2 hr 10 min · Beginner". The card opens the course page.
+- `/courses/chatbot/` shows the banner, the facts and the intro, with "What Pixel can do at the end" and "How the lessons work".
+- In the built pages, `/courses/chatbot/` has the course's `text` as its description, and `/courses/` has the one from `courses-home.md`.
+- "Overview" is highlighted in the sidebar on the course page, and Start course opens lesson 1.
 - The links from step 4 that showed a 404 now work: "All courses", the breadcrumbs, "Course overview" and "Pick your next course".
+- On a phone, the banner fills the card's width and its text stays readable.
 - "Send me a message" goes to `/#contact`. That part of my home page isn't built yet, so for now the link opens the home page without scrolling anywhere.

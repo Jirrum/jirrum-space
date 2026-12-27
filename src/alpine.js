@@ -44,12 +44,12 @@ export default (Alpine) => {
     },
   }));
 
-  Alpine.data('ingredients', (lesson) => ({
+  Alpine.data('checklist', (lesson) => ({
     total: 0,
     count: 0,
 
     init() {
-      const key = `ingredients:${lesson}`;
+      const key = `checklist:${lesson}`;
       const boxes = [...this.$el.querySelectorAll('input[type="checkbox"]')];
       const name = (box) => box.closest('label').textContent.trim();
       this.total = boxes.length;

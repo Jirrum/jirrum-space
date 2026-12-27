@@ -16,96 +16,82 @@ touch src/content.config.ts
 
 ```text
 src/content/lessons/
-├── web/            4 lessons
-├── laravel/        7 lessons
-├── chatbot/        6 lessons
-├── electronics/    6 lessons
-└── data/           6 lessons
+└── chatbot/        7 lessons
 ```
 
-That's 29 lessons in 5 courses. Each file name is lowercase with dashes, like `bring-it-to-life.md`, because it becomes part of the lesson's address later. **The folder decides the course**: `web/bring-it-to-life.md` belongs to the `web` course. No line inside the file says which course it's in, so a lesson can't sit in one course and claim another.
+That's 7 lessons in my first course, Chat with Pixel. Each file name is lowercase with dashes, like `memory.md`, because it becomes part of the lesson's address later. **The folder decides the course**: `chatbot/memory.md` belongs to the `chatbot` course. No line inside the file says which course it's in, so a lesson can't sit in one course and claim another.
 
 Each lesson starts with **front matter**: facts about the lesson between two `---` lines, written in a format called YAML. The lesson itself comes after it:
 
 ```md
 ---
-title: Bring it to life
-order: 3
-summary: Make your page react to clicks with Alpine.js. This is the heat that makes the pot start to simmer.
-serves: Anyone who finished lesson 2
-minutes: 20
-ingredients:
-  - Your my-adobo-site folder from lesson 2
-  - An internet connection (Alpine loads from the web in this lesson)
-  - Your text editor and web browser
-searchHint: Add clicks and toggles to a page with Alpine.js
-keywords: alpine javascript interaction click button counter toggle x-data beginner
+title: Memory
+order: 4
+summary: Give the chat a memory, so Gemini remembers the whole conversation while the program runs.
+audience: Anyone who finished the previous lesson
+minutes: 15
+needs:
+  - Your gemini-chatbot folder with 02-chat-loop
+  - The virtual environment turned on, with (.venv) showing
 ---
 
-:::analogy
-A pot of adobo sitting on the counter doesn’t change. ...
-:::
+## Why Gemini forgets
 
-## Let’s cook
+Gemini keeps nothing between calls. ...
+
+## Let’s build
 ```
 
 - Every line in the front matter is `name: value`.
 - `title` is the lesson's name: the big heading on its page and its entry in the sidebar.
 - `summary` is one sentence about the lesson, shown under the title and in the course's list of lessons.
-- `serves` says who the lesson is for, like "Anyone who finished lesson 2".
+- `audience` says who the lesson is for, like "Anyone who finished the previous lesson".
 - `order` is the lesson's position inside its course: 1, 2, 3 and so on.
-- `minutes` is a number, not "20 minutes". That way the course card can add up the times of all its lessons later.
-- `ingredients` is a **list**: each line that starts with `- ` is one item.
+- `minutes` is a number, not "15 minutes". That way the course card can add up the times of all its lessons later.
+- `needs` is a **list** of what to have ready before the lesson: each line that starts with `- ` is one item.
 - `searchHint` and `keywords` are for the site search, which comes later. They are optional, so a lesson can leave them out.
 - If a value contains `: `, it must be in quotes. Otherwise YAML reads it as another name and value.
 
-**The lesson body** is plain Markdown (`##` headings, lists, links) plus two special parts:
+**The lesson body** is plain Markdown (`##` headings, lists, tables, links) plus two special parts:
 
-- **Boxes** start with `:::name` and end with `:::`. Every lesson has the first four, in this order. A few lessons also have a second `:::map` or a `:::note`:
+- **Boxes** start with `:::name` and end with `:::`. A lesson uses the ones it needs:
 
-  | Box                                     | What it is                                                                                                                                                        |
-  | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-  | `:::analogy`                            | The cooking comparison at the start                                                                                                                               |
-  | `:::map[Alpine says \| In the kitchen]` | A two-column table: each line `x-text="garlic" \| Show what's in the pot` matches a piece of code with its kitchen meaning. The column names are in the brackets. |
-  | `:::taste`                              | What you should see when it works, and what to check if it doesn't                                                                                                |
-  | `:::own`                                | Ideas to make it your own                                                                                                                                         |
-  | `:::note[Where does the memory live?]`  | An extra note with its own title, only in a few lessons                                                                                                           |
+  | Box                                       | What it is                                                                                                              |
+  | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+  | `:::analogy`                              | A comparison with everyday life, for a tricky idea                                                                      |
+  | `:::map[In everyday life \| In the code]` | A two-column table: each line `left \| right` matches one thing with its meaning. The column names are in the brackets. |
+  | `:::check`                                | What you should see when it works, and what to check if it doesn't                                                      |
+  | `:::own`                                  | Ideas to make it your own                                                                                               |
+  | `:::note[Using macOS or Linux?]`          | An extra note with its own title                                                                                        |
 
-- **Code blocks** have a language and sometimes a file name after the three backticks, like ` ```html index.html `. The file name shows which file the code goes in.
+- **Code blocks** have a language and sometimes a file name after the three backticks, like ` ```python chat.py `. The file name shows which file the code goes in.
 
 Plain Markdown doesn't know these boxes or file names. Step 2 adds a plugin that turns them into styled boxes.
 
 **The list of courses** is in `src/data/courses.ts`:
 
 ```ts
+import chatWithPixel from '../assets/images/courses/chat-with-pixel.png';
+
 export const courses = [
   {
-    id: 'web',
-    topic: 'HTML, Tailwind and Alpine.js',
+    id: 'chatbot',
+    topic: 'Python and Gemini',
     level: 'Beginner',
-    icon: 'heroicons:code-bracket',
-    color: 'sky',
-    title: 'Start cooking',
-    text: 'Build your first web page, from a blank file to something that reacts.',
+    icon: 'heroicons:chat-bubble-left-right',
+    color: 'emerald',
+    image: chatWithPixel,
+    title: 'Chat with Pixel',
+    text: 'Build Pixel, your own AI chatbot in Python, powered by Google’s Gemini: it remembers, has a personality and understands commands.',
   },
-  ...
 ] as const;
 ```
 
-- `id` is the name of the course's folder, so `id: 'web'` goes with `src/content/lessons/web/`.
-- `topic` and `level` are the plain words on the course card, `title` and `text` are its name and description, and `icon` and `color` make its picture.
+- `id` is the name of the course's folder, so `id: 'chatbot'` goes with `src/content/lessons/chatbot/`.
+- `topic` and `level` are the plain words on the course card, and `title` and `text` are its name and description.
+- `image` is the course's banner, imported from `src/assets/images/courses/`. `icon` and `color` make a picture instead, for a course that has no banner. Step 5 shows both.
 - The courses show on the site in the order of this list. To make a course the first card, I move it to the top.
-- These are my five courses, in order:
-
-  | `id`          | Title                         | Topic                        | Colour  |
-  | ------------- | ----------------------------- | ---------------------------- | ------- |
-  | `web`         | Start cooking                 | HTML, Tailwind and Alpine.js | sky     |
-  | `laravel`     | The kitchen behind the scenes | Laravel and PHP              | rose    |
-  | `chatbot`     | Talk to your guests           | Python and Gemini            | violet  |
-  | `electronics` | Cook with electricity         | Arduino                      | amber   |
-  | `data`        | Count the groceries           | Google Sheets                | emerald |
-
-- `as const` tells TypeScript that these values never change, so it knows each one exactly. For example, it knows `color` is exactly `'sky'`, not just some text.
+- `as const` tells TypeScript that these values never change, so it knows each one exactly. For example, it knows `color` is exactly `'emerald'`, not just some text.
 
 **The rules** are in `src/content.config.ts`:
 
@@ -120,9 +106,9 @@ const lessons = defineCollection({
     title: z.string(),
     order: z.number().int().positive(),
     summary: z.string(),
-    serves: z.string(),
+    audience: z.string(),
     minutes: z.number().int().positive(),
-    ingredients: z.array(z.string()).default([]),
+    needs: z.array(z.string()).default([]),
     searchHint: z.string().optional(),
     keywords: z.string().optional(),
   }),
@@ -133,14 +119,14 @@ export const collections = { lessons };
 
 - `defineCollection` describes one collection, `glob` finds its files, and `z` (from a library called **zod**) writes the rules. Astro looks for this file by its name, `content.config.ts`.
 - `pattern: '*/*.md'` means "every `.md` file one folder down", so every lesson must be inside a course folder.
-- Each lesson gets an **id**: its folder plus its file name, like `web/bring-it-to-life`. Later, this is also its address: `/courses/web/bring-it-to-life/`.
+- Each lesson gets an **id**: its folder plus its file name, like `chatbot/memory`. Later, this is also its address: `/courses/chatbot/memory/`.
 - The `schema` is the list of rules for the front matter:
   - `z.string()` means the field must be there, and must be text.
   - `z.number().int().positive()` reads left to right: a number, that is whole, that is above zero. So `order: 2.5` or `order: 0` is an error.
-  - `z.array(z.string())` means a list of text. `.default([])` gives a lesson with no ingredients an empty list, so the pages never have to check for a missing one.
+  - `z.array(z.string())` means a list of text. `.default([])` gives a lesson with no `needs` an empty list, so the pages never have to check for a missing one.
   - `.optional()` means the field may be left out.
 - `export const collections = { lessons };` tells Astro which collections exist. A collection that isn't in this list isn't loaded. Step 5 adds a second one here.
-- From the schema, Astro also writes TypeScript types for each lesson, so the pages in step 4 know that `minutes` is a number and `ingredients` is a list. It updates them when I run `npm run dev`, `npm run check` or `npm run build`.
+- From the schema, Astro also writes TypeScript types for each lesson, so the pages in step 4 know that `minutes` is a number and `needs` is a list. It updates them when I run `npm run dev`, `npm run check` or `npm run build`.
 
 Astro checks every lesson against these rules **before** it builds anything. If a lesson breaks a rule, the build stops and names the file and the field.
 
@@ -148,11 +134,11 @@ Astro checks every lesson against these rules **before** it builds anything. If 
 
 I ran `npm run check`, with 0 errors, and `npm run build`. The build still makes 3 pages, because no page shows the lessons until step 4.
 
-Then I tested the rules. In `web/bring-it-to-life.md`, I changed `minutes: 20` to `minutes: twenty` and ran `npm run check`. It stopped with this error:
+Then I tested the rules. In `chatbot/memory.md`, I changed `minutes: 15` to `minutes: twenty` and ran `npm run check`. It stopped with this error:
 
 ```text
-[InvalidContentEntryDataError] lessons → web/bring-it-to-life data does not match collection schema.
+[InvalidContentEntryDataError] lessons → chatbot/memory data does not match collection schema.
   minutes: Expected type "number", received "string"
 ```
 
-It names the lesson (`web/bring-it-to-life`) and the field (`minutes`), and says what it expected. I changed it back to `20`, and the check passed again.
+It names the lesson (`chatbot/memory`) and the field (`minutes`), and says what it expected. I changed it back to `15`, and the check passed again.

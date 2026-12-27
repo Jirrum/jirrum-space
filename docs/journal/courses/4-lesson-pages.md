@@ -4,7 +4,7 @@ Step 4 of 5 in [Setting up the Courses](README.md).
 
 ## What I did
 
-Steps 1 to 3 made the lessons, the boxes, the helpers and the frame. This step puts them together: **one page for each lesson**, at an address like `/courses/web/bring-it-to-life/`.
+Steps 1 to 3 made the lessons, the boxes, the helpers and the frame. This step puts them together: **one page for each lesson**, at an address like `/courses/chatbot/memory/`.
 
 First I made the folder and file for this step:
 
@@ -15,16 +15,16 @@ touch "src/pages/courses/[course]/[lesson].astro"
 
 The quotes are needed because the shell treats `[` and `]` as special characters. `src/alpine.js` already exists, so I only added two components to it, inside the same function as `scrollSpy`.
 
-![The top of a lesson page: the breadcrumb, the title, and the recipe card with one ingredient ticked](../images/courses-lesson-top.png)
+![The top of a lesson page: the breadcrumb, the title, and the "Before you start" card with one item ticked](../images/courses-lesson-top.png)
 
 ### One file, many pages
 
 A file in `src/pages` normally makes one page. A name in **square brackets** is different: it's a blank that Astro fills in. `[course]/[lesson].astro` means "a page for every course and lesson", and the two brackets make the two parts of the address:
 
-| Part of the file | Filled in with     | Address                          |
-| ---------------- | ------------------ | -------------------------------- |
-| `[course]`       | `web`              | `/courses/web/`                  |
-| `[lesson]`       | `bring-it-to-life` | `/courses/web/bring-it-to-life/` |
+| Part of the file | Filled in with | Address                    |
+| ---------------- | -------------- | -------------------------- |
+| `[course]`       | `chatbot`      | `/courses/chatbot/`        |
+| `[lesson]`       | `memory`       | `/courses/chatbot/memory/` |
 
 Astro has to know every page when it builds the site, so the file tells it the list with `getStaticPaths()`:
 
@@ -48,7 +48,7 @@ export async function getStaticPaths() {
 
 - `getCourses()` is my helper from step 3. It gives the courses, each with its lessons in order. Because the page asks for it, the folder check runs here too.
 - `course.lessons.map()` makes one page for each lesson of a course. `flatMap()` does that for every course and joins the results into one flat list, instead of a list of lists.
-- `params` fills in the brackets. `course.id` is `web`, and `lesson.id.split('/')[1]` takes the second part of `web/bring-it-to-life`, which is `bring-it-to-life`.
+- `params` fills in the brackets. `course.id` is `chatbot`, and `lesson.id.split('/')[1]` takes the second part of `chatbot/memory`, which is `memory`.
 - `props` is what the page gets to work with:
   - `lesson` and `course`: the lesson and the course it's in.
   - `number`: the lesson's place in the course. `i` starts at 0, so `i + 1` makes it start at 1. The lessons are already sorted by `order`, so this matches the numbers in the sidebar.
@@ -67,7 +67,7 @@ interface Props {
 }
 
 const { lesson, course, number, previous, next } = Astro.props;
-const { title, summary, serves, minutes, ingredients } = lesson.data;
+const { title, summary, audience, minutes, needs } = lesson.data;
 const { Content } = await render(lesson);
 
 const back = previous
@@ -116,7 +116,7 @@ The page sits inside the `CourseLayout` from step 3:
 </nav>
 ```
 
-- It reads "Courses › Start cooking › Lesson 3". The first two are links, and the last one is plain text because it's the page that's open.
+- It reads "Courses › Chat with Pixel › Lesson 4". The first two are links, and the last one is plain text because it's the page that's open.
 - The `›` between the parts is a Heroicon, `chevron-right-16-solid`. `aria-hidden="true"` hides it from screen readers, so they only read the words.
 
 **The heading** shows the course and the place in it, then the title and summary:
@@ -131,16 +131,16 @@ The page sits inside the `CourseLayout` from step 3:
 
 `text-balance` spreads a long title evenly over its lines, so the last line isn't a single word.
 
-### The recipe card
+### The "Before you start" card
 
-Every lesson starts with a recipe card: who it's for, how long it takes, the level, and what to have ready. It's square, like my other containers.
+Every lesson starts with a card: who it's for, how long it takes, the level, and what to have ready. It's square, like my other containers.
 
 ```astro
 <div class="mt-8 max-w-2xl bg-surface p-6 ring-1 ring-border sm:p-8">
-  <p class="text-xs font-semibold tracking-wider text-accent uppercase">Recipe card</p>
+  <p class="text-xs font-semibold tracking-wider text-accent uppercase">Before you start</p>
   <dl class="mt-5 grid grid-cols-3 gap-6">
     {[
-      ['Serves', serves],
+      ['For', audience],
       ['Time', `${minutes} minutes`],
       ['Level', course.level],
     ].map(([label, value]) => (
@@ -155,26 +155,26 @@ Every lesson starts with a recipe card: who it's for, how long it takes, the lev
 ```
 
 - `<dl>` is a **description list**: pairs of a name (`<dt>`) and its value (`<dd>`). It fits a card of labels and values.
-- The three pairs are a small list that `.map()` turns into HTML, so the markup is written once. `serves` and `minutes` come from the lesson, and `level` comes from the course.
+- The three pairs are a small list that `.map()` turns into HTML, so the markup is written once. `audience` and `minutes` come from the lesson, and `level` comes from the course.
 - `grid-cols-3` puts the three side by side, even on a phone.
 
-### The ingredients checklist
+### The "You need" checklist
 
-Under the card's facts is the list of ingredients, the things to have ready before the lesson. Each one can be ticked, and the ticks stay after a reload.
+Under the card's facts is the list of what to have ready before the lesson. Each item can be ticked, and the ticks stay after a reload.
 
-![All three ingredients ticked, and the "All set. Let's cook!" message](../images/courses-lesson-all-set.png)
+![Both items ticked, and the "All set. Let's start!" message](../images/courses-lesson-all-set.png)
 
 ```astro
-{ingredients.length > 0 && (
-  <div x-data={`ingredients('${lesson.id}')`}>
+{needs.length > 0 && (
+  <div x-data={`checklist('${lesson.id}')`}>
     <div class="mt-7 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <p class="text-xs font-semibold tracking-wider text-muted uppercase">Ingredients</p>
+      <p class="text-xs font-semibold tracking-wider text-muted uppercase">You need</p>
       <p x-show="count === total" x-cloak class="text-xs font-medium text-accent">
-        All set. Let’s cook!
+        All set. Let’s start!
       </p>
     </div>
     <ul class="mt-3 space-y-2.5">
-      {ingredients.map((item) => (
+      {needs.map((item) => (
         <li>
           <label class="group flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-ink">
             <input type="checkbox" class="peer sr-only" />
@@ -193,25 +193,25 @@ Under the card's facts is the list of ingredients, the things to have ready befo
 )}
 ```
 
-- `ingredients.length > 0 &&` shows the list only if the lesson has ingredients. The schema gives `[]` when a lesson has none.
-- ``x-data={`ingredients('${lesson.id}')`}`` starts my `ingredients` Alpine component and gives it the lesson's id, like `ingredients('web/bring-it-to-life')`. The id keeps each lesson's ticks apart.
-- "All set. Let’s cook!" shows with `x-show` only when every box is ticked (`count === total`). `x-cloak` hides it until Alpine loads, so it doesn't flash on the screen at the start.
-- Each ingredient is a real `<input type="checkbox">` inside a `<label>`, so clicking the text ticks the box, and the keyboard works too. The box itself is hidden with `sr-only`: screen readers still find it, but it's not drawn.
+- `needs.length > 0 &&` shows the list only if the lesson has items in `needs`. The schema gives `[]` when a lesson has none.
+- ``x-data={`checklist('${lesson.id}')`}`` starts my `checklist` Alpine component and gives it the lesson's id, like `checklist('chatbot/memory')`. The id keeps each lesson's ticks apart.
+- "All set. Let’s start!" shows with `x-show` only when every box is ticked (`count === total`). `x-cloak` hides it until Alpine loads, so it doesn't flash on the screen at the start.
+- Each item is a real `<input type="checkbox">` inside a `<label>`, so clicking the text ticks the box, and the keyboard works too. The box itself is hidden with `sr-only`: screen readers still find it, but it's not drawn.
 - What's drawn instead is the round `<span>`. It's `aria-hidden="true"`, because the real checkbox already tells screen readers if it's ticked.
-- The tick inside it is the Heroicons `check-16-solid` icon, through the same `Icon` component as my other icons. The `16-solid` version is drawn for small sizes, so it stays sharp at `h-2.5`. It's filled with `currentColor`, so it takes the text colour. `text-transparent` hides it, and `peer-checked:text-white` shows it in white once the box is ticked. `mt-1` lines the circle up with the first line of text, and `shrink-0` stops a long ingredient from squeezing it.
-- `group` on the label and `group-hover:ring-accent` on the circle turn its ring blue when I hover anywhere on the ingredient.
+- The tick inside it is the Heroicons `check-16-solid` icon, through the same `Icon` component as my other icons. The `16-solid` version is drawn for small sizes, so it stays sharp at `h-2.5`. It's filled with `currentColor`, so it takes the text colour. `text-transparent` hides it, and `peer-checked:text-white` shows it in white once the box is ticked. `mt-1` lines the circle up with the first line of text, and `shrink-0` stops a long item from squeezing it.
+- `group` on the label and `group-hover:ring-accent` on the circle turn its ring blue when I hover anywhere on the item.
 - `peer` marks the checkbox, and `peer-checked:` styles what comes after it when it's ticked: the circle fills in blue, and the text turns grey with a line through it. This is plain CSS, with no JavaScript.
 - `peer-focus-visible:ring-2` draws a ring around the circle when I reach the box with the Tab key, because the real box is hidden.
 
 **The component** is in `src/alpine.js`:
 
 ```js
-Alpine.data('ingredients', (lesson) => ({
+Alpine.data('checklist', (lesson) => ({
   total: 0,
   count: 0,
 
   init() {
-    const key = `ingredients:${lesson}`;
+    const key = `checklist:${lesson}`;
     const boxes = [...this.$el.querySelectorAll('input[type="checkbox"]')];
     const name = (box) => box.closest('label').textContent.trim();
     this.total = boxes.length;
@@ -234,11 +234,11 @@ Alpine.data('ingredients', (lesson) => ({
 }));
 ```
 
-- `total` is how many ingredients there are, and `count` is how many are ticked. The "All set" message above compares the two.
+- `total` is how many items there are, and `count` is how many are ticked. The "All set" message above compares the two.
 - `init()` runs once, when Alpine starts the component.
-- `key` is the name the ticks are saved under, like `ingredients:web/bring-it-to-life`.
+- `key` is the name the ticks are saved under, like `checklist:chatbot/memory`.
 - `boxes` is every checkbox in the list. `querySelectorAll()` gives a special list, and `[...]` turns it into a normal one, so `filter()` works on it.
-- `name()` gets an ingredient's text from its label. The ticks are saved **by name, not by place**, so if I add or reorder ingredients later, the old ticks still land on the right ones.
+- `name()` gets an item's text from its label. The ticks are saved **by name, not by place**, so if I add or reorder items later, the old ticks still land on the right ones.
 - `localStorage` is a small store in the browser that keeps text after the page closes. It only stores text, so `JSON.stringify()` turns the list of names into text and `JSON.parse()` turns it back.
   - `?? []` gives an empty list the first time, when nothing is saved yet.
   - `try { } catch {}` stops an error from breaking the page. Some browsers block `localStorage`, for example in private mode. Then the ticks just aren't saved.
@@ -255,7 +255,7 @@ Alpine.data('ingredients', (lesson) => ({
 
 `<Content />` is the lesson's Markdown as HTML, with the boxes and code boxes from step 2. The `lesson-body` class gives plain headings, paragraphs and links their style, from the rules I added to `global.css` in step 2. `max-w-2xl` keeps the lines short enough to read easily.
 
-![A lesson's kitchen box, steps, code boxes and table, all square](../images/courses-lesson-boxes.png)
+![A lesson's code boxes, tick list, "Check it works" box and table, all square](../images/courses-lesson-boxes.png)
 
 **The Copy button.** Step 2's plugin gave each code box `x-data="copyCode"` and a Copy button, except the `text` boxes for output. The component it needs is in `src/alpine.js`:
 
@@ -317,16 +317,16 @@ On phones, the lesson list from step 3 sits in the dropdown above the lesson:
 ## How I checked
 
 - `npm run check` gave 0 errors, 0 warnings and 0 hints.
-- `npm run build` now makes **32 pages**: the 3 from before, plus the 29 lessons.
-- **The folder check from step 3.** I added a test lesson at `src/content/lessons/cooking/test.md`. `cooking` isn't a course, so the build stopped with:
+- `npm run build` now makes **10 pages**: the 3 from before, plus the 7 lessons.
+- **The folder check from step 3.** I added a test lesson at `src/content/lessons/test/test.md`. `test` isn't a course, so the build stopped with:
 
   ```
-  Lesson "cooking/test" is in a folder that isn't a course. Use one of: web, laravel, chatbot, electronics, data.
+  Lesson "test/test" is in a folder that isn't a course. Use one of: chatbot.
   ```
 
   Then I removed the test lesson.
 
-- **The ingredients.** On `/courses/web/bring-it-to-life/`, I ticked one ingredient and reloaded the page. It was still ticked, and `localStorage` held `["Your my-adobo-site folder from lesson 2"]`. When I ticked all three, "All set. Let’s cook!" showed. Then I cleared `localStorage` again.
+- **The checklist.** On `/courses/chatbot/memory/`, I ticked one item and reloaded the page. It was still ticked, and `localStorage` held `["Your gemini-chatbot folder with 02-chat-loop"]`. When I ticked both, "All set. Let’s start!" showed. Then I cleared `localStorage` again.
 - **The boxes were rounded at first.** After I made the boxes square in step 2, the lesson pages still showed rounded corners. Astro had saved the lessons' HTML from before, so it didn't run my plugin again. Deleting the saved copies fixed it:
 
   ```bash

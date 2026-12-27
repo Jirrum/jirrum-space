@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Course } from '../lib/lessons';
 
@@ -18,12 +19,25 @@ const palette = {
   emerald: { art: 'from-emerald-500/25 to-emerald-500/5', icon: 'text-emerald-500 dark:text-emerald-400' },
 };
 const colors = palette[course.color];
+const image = 'image' in course ? course.image : undefined;
 ---
 
-<div class:list={['flex items-center justify-center bg-linear-to-br', colors.art, className]}>
-  <Icon
-    name={course.icon}
-    aria-hidden="true"
-    class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
-  />
-</div>
+{image ? (
+  <div class:list={['overflow-hidden bg-black', className]}>
+    <Image
+      src={image}
+      alt=""
+      widths={[640, 1280, 1600]}
+      sizes="(min-width: 1024px) 810px, 100vw"
+      class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+    />
+  </div>
+) : (
+  <div class:list={['flex items-center justify-center bg-linear-to-br', colors.art, className]}>
+    <Icon
+      name={course.icon}
+      aria-hidden="true"
+      class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
+    />
+  </div>
+)}

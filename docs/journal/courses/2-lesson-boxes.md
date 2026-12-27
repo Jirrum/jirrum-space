@@ -4,7 +4,7 @@ Step 2 of 5 in [Setting up the Courses](README.md).
 
 ## What I did
 
-Markdown alone shows `:::analogy` as plain text, and code blocks as plain grey text with no file name. This step adds a **plugin**: code that changes how Markdown turns into HTML.
+Markdown alone shows `:::check` as plain text, and code blocks as plain grey text with no file name. This step adds a **plugin**: code that changes how Markdown turns into HTML.
 
 **The Markdown engine.** Astro 7 uses an engine called **Sätteri** to turn Markdown into HTML. I installed its package:
 
@@ -46,11 +46,11 @@ export default defineConfig({
 
 | In the lesson                 | Becomes                                                   |
 | ----------------------------- | --------------------------------------------------------- |
-| ` ```html index.html `        | A dark code box labelled `index.html`, with a Copy button |
+| ` ```python chat.py `         | A dark code box labelled `chat.py`, with a Copy button    |
 | ` ```text `                   | The same dark box, labelled "output", with no Copy button |
-| `` `x-data` ``                | A small grey code chip                                    |
-| `:::analogy`                  | An amber "In the kitchen" box                             |
-| `:::taste`                    | A green "Taste test" box                                  |
+| `` `chat.send_message` ``     | A small grey code chip                                    |
+| `:::analogy`                  | An amber "Think of it like this" box                      |
+| `:::check`                    | A green "Check it works" box                              |
 | `:::own`                      | A blue "Make it your own" box                             |
 | `:::note[Title]`              | A blue box with its title in bold                         |
 | `:::map[Left \| Right]`       | A two-column table                                        |
@@ -76,12 +76,12 @@ const text = (value) => ({ type: 'text', value });
 ```js
 const boxes = {
   analogy: {
-    label: 'In the kitchen',
+    label: 'Think of it like this',
     box: 'ring-1 ring-amber-300/70 dark:ring-amber-300/25',
     text: 'text-amber-700 dark:text-amber-300',
   },
-  taste: {
-    label: 'Taste test',
+  check: {
+    label: 'Check it works',
     box: 'ring-1 ring-emerald-300/70 dark:ring-emerald-300/25',
     text: 'text-emerald-700 dark:text-emerald-300',
   },
@@ -90,15 +90,15 @@ const boxes = {
 ```
 
 - `box(node)` looks up the box by its name and builds an `<aside>` with the label on top and the lesson's text below.
-- A title in brackets replaces the label: `:::analogy[A pinch of salt]`. `takeLabel()` finds it, because Sätteri gives the title to the box as its first paragraph, marked `directiveLabel`.
+- A title in brackets replaces the label: `:::check[Try it with your name]`. `takeLabel()` finds it, because Sätteri gives the title to the box as its first paragraph, marked `directiveLabel`.
 - `:::note` must have a title. Without one, the build stops with "`:::note` needs a title".
-- A name that isn't in the list stops the build too: "Unknown box :::owner. Use analogy, taste, own, note or map."
+- A name that isn't in the list stops the build too: "Unknown box :::owner. Use analogy, check, own, note or map."
 - `inner` is a list of classes shared by every box, for the paragraphs and lists inside it. `*:` styles every direct child, and `[&>ul]:` styles every list directly inside.
 
 **The map.** `map(node)` builds the two-column table:
 
 - `splitRow()` splits a line at its first `|`: everything before is the left cell, everything after is the right cell.
-- The headings come from the title, like `:::map[Alpine says | In the kitchen]`, and each line of the list becomes one row.
+- The headings come from the title, like `:::map[In everyday life | In the code]`, and each line of the list becomes one row.
 - On small screens the two cells stack (`grid-cols-1`), and from the `sm` size up they sit side by side (`sm:grid-cols-2`).
 - A map without headings, without a list, or with a line that has no `|` stops the build and says what's missing.
 
@@ -156,8 +156,18 @@ const copyable = lang !== 'text';
 const label = node.meta || (copyable ? lang : 'output') || 'code';
 ```
 
-- `node.lang` is the word right after the backticks, like `html`, and `node.meta` is anything after it, like `index.html`.
+- `node.lang` is the word right after the backticks, like `python`, and `node.meta` is anything after it, like `chat.py`.
 - The label is the file name if there is one, otherwise the language. A `text` block is for output, so it's labelled "output" and gets no Copy button.
+- The code itself goes in as `hChildren`, not as a normal child:
+
+  ```js
+  el('pre', '...', [
+    { type: 'box', data: { hName: 'code', hChildren: [{ type: 'text', value: node.value }] }, children: [] },
+  ]),
+  ```
+
+  `hChildren` is HTML that goes into the element as it is. A normal text child is trimmed: the spaces at the start of each line are removed, which breaks Python, because Python uses those spaces to know which lines belong inside a loop or a function. With `hChildren`, every space stays.
+
 - The Copy button has `x-on:click="copy()"`, and the box has `x-data="copyCode"`. That Alpine component comes in step 4, so the buttons don't work before then.
 - `aria-live="polite"` makes screen readers announce "Copied!" when the text changes.
 
@@ -183,10 +193,10 @@ export const lessonBoxes = defineMdastPlugin({
 
 - Each function is named after the kind of node it handles, and Sätteri calls it for every node of that kind.
 - `ctx.replaceNode(node, newNode)` swaps the node for the new HTML.
-- `inlineCode` handles code inside a sentence, like `x-data`. It becomes a small chip: `rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border`. `text-[0.9em]` makes it a little smaller than the text around it, because code letters look bigger. It keeps `rounded-md`, like the Copy button, because it sits inside a line of text.
+- `inlineCode` handles code inside a sentence, like `chat.send_message`. It becomes a small chip: `rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border`. `text-[0.9em]` makes it a little smaller than the text around it, because code letters look bigger. It keeps `rounded-md`, like the Copy button, because it sits inside a line of text.
 - A `containerDirective` is a `:::` box with text inside. `leafDirective` (`::name`) and `textDirective` (`:name`) are the ones `restore()` turns back into text.
 
-**The lesson text styles.** The plugin's boxes bring their own classes, but plain Markdown (headings, paragraphs, quotes and links) needs styles too. They go at the end of `global.css`:
+**The lesson text styles.** The plugin's boxes bring their own classes, but plain Markdown (headings, paragraphs, quotes, tables and links) needs styles too. They go at the end of `global.css`:
 
 ```css
 .lesson-body > h2 {
@@ -201,6 +211,15 @@ export const lessonBoxes = defineMdastPlugin({
 .lesson-body > blockquote {
   @apply mt-8 border-l-2 border-accent pl-5 text-xl leading-relaxed font-medium text-ink;
 }
+.lesson-body > table {
+  @apply mt-6 w-full text-left text-[15px] leading-relaxed ring-1 ring-border;
+}
+.lesson-body th {
+  @apply bg-surface px-4 py-3 text-xs font-semibold tracking-wider text-muted uppercase;
+}
+.lesson-body td {
+  @apply border-t border-border px-4 py-3 align-top text-ink/80;
+}
 .lesson-body a {
   @apply font-medium text-accent hover:underline;
 }
@@ -212,6 +231,7 @@ export const lessonBoxes = defineMdastPlugin({
 - `.lesson-body` is the class the lesson page will put around the lesson's text in step 4.
 - `>` means "directly inside", so these rules style the lesson's own headings and paragraphs, but not the ones inside a box, which has its own classes.
 - `@apply` uses Tailwind classes inside CSS, because Markdown can't put classes on its own headings.
+- A table gets a square border, a grey header row with small capitals, and a line between rows, the same look as the `:::map` table. `align-top` keeps the cells of a row lined up at the top when one cell wraps onto more lines.
 
 **Clearing the cache.** Astro saves the HTML it made from each lesson. After I change the plugin, I clear that saved copy, or I might still see the old output:
 
@@ -223,10 +243,10 @@ I stop the dev server first, and start it again after.
 
 ## How I checked
 
-`npm run build` still passed with no new warnings. The boxes don't show anywhere yet, because no page shows a lesson until step 4. To check that the plugin runs, I changed `:::own` to `:::owner` in the same lesson and built again. The plugin stopped the build:
+`npm run build` still passed with no new warnings. The boxes don't show anywhere yet, because no page shows a lesson until step 4. To check that the plugin runs, I changed `:::check` to `:::owner` in `chatbot/memory.md` and built again. The plugin stopped the build:
 
 ```text
-Error rendering web/bring-it-to-life.md: Unknown box :::owner. Use analogy, taste, own, note or map.
+Error rendering chatbot/memory.md: Unknown box :::owner. Use analogy, check, own, note or map.
 ```
 
-I changed it back to `:::own`, and the build passed.
+I changed it back to `:::check`, and the build passed.

@@ -210,7 +210,7 @@ Like my other containers, the numbers, the note, the photo and the small cards h
 ## How I checked
 
 - `npm run check` gave 0 errors, 0 warnings and 0 hints.
-- `npm run build` still makes 38 pages. The home page was already one of them.
+- `npm run build` still makes 12 pages. The home page was already one of them.
 - The built home page shows **29** next to "Free lessons", the same number as the lessons on `/courses/`.
 - I looked at the page on a wide screen and on a phone. That found three problems, which I fixed:
   - The "Explore the courses" text was white on a white button. I switched the button to `bg-ink text-bg`.

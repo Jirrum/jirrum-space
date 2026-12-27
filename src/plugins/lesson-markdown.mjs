@@ -6,12 +6,12 @@ const inner =
 
 const boxes = {
   analogy: {
-    label: 'In the kitchen',
+    label: 'Think of it like this',
     box: 'ring-1 ring-amber-300/70 dark:ring-amber-300/25',
     text: 'text-amber-700 dark:text-amber-300',
   },
-  taste: {
-    label: 'Taste test',
+  check: {
+    label: 'Check it works',
     box: 'ring-1 ring-emerald-300/70 dark:ring-emerald-300/25',
     text: 'text-emerald-700 dark:text-emerald-300',
   },
@@ -111,7 +111,7 @@ function splitRow(nodes) {
 function map(node) {
   const [label, body] = takeLabel(node);
   const headings = splitRow(label ?? []);
-  if (!headings) throw new Error('Write the map headings like :::map[In the kitchen | On the website]');
+  if (!headings) throw new Error('Write the map headings like :::map[In everyday life | In the code]');
   const list = body.find((c) => c.type === 'list');
   if (!list) throw new Error(':::map needs a list of "left | right" lines');
 
@@ -145,7 +145,7 @@ function box(node) {
     ]);
   }
   const style = boxes[node.name];
-  if (!style) throw new Error(`Unknown box :::${node.name}. Use analogy, taste, own, note or map.`);
+  if (!style) throw new Error(`Unknown box :::${node.name}. Use analogy, check, own, note or map.`);
   return el('aside', `mt-8 p-6 ${style.box} ${inner}`, [
     el('p', `mt-0! text-xs! font-semibold tracking-wider uppercase ${style.text}`, label ?? [text(style.label)]),
     ...body,
@@ -186,7 +186,7 @@ function codeBlock(node) {
       header,
     ),
     el('pre', 'overflow-x-auto px-4 py-4 text-[13px] leading-relaxed text-white/90', [
-      el('code', '', [text(node.value)]),
+      { type: 'box', data: { hName: 'code', hChildren: [{ type: 'text', value: node.value }] }, children: [] },
     ]),
   ]);
   if (copyable) wrapper.data.hProperties['x-data'] = 'copyCode';

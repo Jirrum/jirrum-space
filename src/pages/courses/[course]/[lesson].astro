@@ -23,7 +23,7 @@ interface Props {
 }
 
 const { lesson, course, number, previous, next } = Astro.props;
-const { title, summary, serves, minutes, ingredients } = lesson.data;
+const { title, summary, audience, minutes, needs } = lesson.data;
 const { Content } = await render(lesson);
 
 const back = previous
@@ -59,10 +59,10 @@ const card =
   </div>
 
   <div class="mt-8 max-w-2xl bg-surface p-6 ring-1 ring-border sm:p-8">
-    <p class="text-xs font-semibold tracking-wider text-accent uppercase">Recipe card</p>
+    <p class="text-xs font-semibold tracking-wider text-accent uppercase">Before you start</p>
     <dl class="mt-5 grid grid-cols-3 gap-6">
       {[
-        ['Serves', serves],
+        ['For', audience],
         ['Time', `${minutes} minutes`],
         ['Level', course.level],
       ].map(([label, value]) => (
@@ -72,16 +72,16 @@ const card =
         </div>
       ))}
     </dl>
-    {ingredients.length > 0 && (
-      <div x-data={`ingredients('${lesson.id}')`}>
+    {needs.length > 0 && (
+      <div x-data={`checklist('${lesson.id}')`}>
         <div class="mt-7 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <p class="text-xs font-semibold tracking-wider text-muted uppercase">Ingredients</p>
+          <p class="text-xs font-semibold tracking-wider text-muted uppercase">You need</p>
           <p x-show="count === total" x-cloak class="text-xs font-medium text-accent">
-            All set. Let’s cook!
+            All set. Let’s start!
           </p>
         </div>
         <ul class="mt-3 space-y-2.5">
-          {ingredients.map((item) => (
+          {needs.map((item) => (
             <li>
               <label class="group flex cursor-pointer items-start gap-3 text-[15px] leading-relaxed text-ink">
                 <input type="checkbox" class="peer sr-only" />

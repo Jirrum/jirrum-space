@@ -12,7 +12,7 @@ The Courses section is built in five steps, one page each:
 4. [**The lesson pages**](4-lesson-pages.md): one page for each lesson.
 5. [**The course pages and the course list**](5-course-pages.md): one page for each course, and the list of all courses.
 
-Visitors will see a list of courses at `/courses/`, a page for each course like `/courses/web/`, and the lessons like `/courses/web/bring-it-to-life/`.
+Visitors will see a list of courses at `/courses/`, a page for each course like `/courses/chatbot/`, and the lessons like `/courses/chatbot/memory/`.
 
 ## How it all connects
 
@@ -47,4 +47,4 @@ flowchart TD
     coursepage -->|"a lesson opens"| page
 ```
 
-A lesson that breaks the rules stops the build, and so does a lesson in a folder that isn't a course id, checked by `getCourses()`. The plugin turns every lesson's boxes and code into HTML. The lesson pages bring it all together: each one gets its lesson from `getCourses()`, sits inside the layout, shows the plugin's HTML, and uses Alpine for the ingredients checklist and the Copy buttons. The course pages and the course list ask `getCourses()` too, so every page agrees on which courses and lessons there are. A visitor goes from the list, to a course, to its lessons.
+A lesson that breaks the rules stops the build, and so does a lesson in a folder that isn't a course id, checked by `getCourses()`. The plugin turns every lesson's boxes and code into HTML. The lesson pages bring it all together: each one gets its lesson from `getCourses()`, sits inside the layout, shows the plugin's HTML, and uses Alpine for the "You need" checklist and the Copy buttons. The course pages and the course list ask `getCourses()` too, so every page agrees on which courses and lessons there are. A visitor goes from the list, to a course, to its lessons.
