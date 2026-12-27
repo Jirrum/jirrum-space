@@ -171,13 +171,13 @@ It reads "Courses › Start cooking". The course is the open page, so it's plain
     <p class="text-xs font-semibold tracking-wider text-accent uppercase">{course.topic}</p>
     <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{course.title}</h1>
     <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{course.text}</p>
-    <dl class="mt-6 grid max-w-md grid-cols-3 gap-6">
+    <dl class="mt-6 grid max-w-md grid-cols-3 divide-x divide-border ring-1 ring-border">
       {[
         ['Lessons', course.lessons.length],
         ['Time', totalTime(course.lessons)],
         ['Level', course.level],
       ].map(([label, value]) => (
-        <div>
+        <div class="px-4 py-3">
           <dt class="text-xs text-muted">{label}</dt>
           <dd class="mt-1 text-[15px] font-semibold text-ink">{value}</dd>
         </div>
@@ -196,7 +196,7 @@ It reads "Courses › Start cooking". The course is the open page, so it's plain
 
 - The picture is bigger here than on a card: `h-40`, and `h-48` from small screens up, with a bigger icon.
 - `overflow-hidden` keeps the picture inside the box's edges.
-- The `<dl>` is the same kind of list as the lesson's recipe card, with three facts. `totalTime()` from step 3 adds up the lessons' minutes, like "1 hr 20 min". This is why `minutes` is a number in the schema.
+- The `<dl>` is the same kind of list as the lesson's recipe card, with three facts. `totalTime()` from step 3 adds up the lessons' minutes, like "1 hr 20 min". This is why `minutes` is a number in the schema. `ring-1 ring-border` draws a square border around the three facts, and `divide-x divide-border` draws a line between them, the same way as the numbers in the home page hero. `px-4 py-3` gives each fact room inside its cell.
 - The Start course button goes to the first lesson. It's a solid, round button, the only solid one on the page, so it's clear what to click first. `focus-visible:ring-offset-2` leaves a small gap between the button and its focus ring.
 - The arrow is a Heroicon, `arrow-right-16-solid`. It's `aria-hidden="true"`, so screen readers only read "Start course".
 
