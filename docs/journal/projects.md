@@ -63,7 +63,7 @@ type: Web app
 summary: A social media platform I built from scratch.
 image: ../../assets/images/projects/social-media-prototype.jpg
 order: 1
-year: 2022
+year: 2025
 ---
 
 ## What it is
@@ -117,7 +117,7 @@ export const projectUrl = (id: string) => `/projects/${id}/`;
 {project.data.year && <p class="mt-auto pt-4 text-xs text-muted">{project.data.year}</p>}
 ```
 
-`&&` shows the year only if there is one. The drone has no year, so its card ends after the summary.
+`&&` shows the year only if there is one. A project without a year has a card that ends after the summary.
 
 ## Step 5: One page per project
 
@@ -134,13 +134,29 @@ The square brackets in `[project].astro` mean the name comes from `params`. `get
 
 The top of the page shows the type and year, the name, the summary, the tools and the links, then the text from the Markdown file with `<Content />`, then "More projects" with the others.
 
+On a big screen the picture and the text sit side by side, so the name shows right away instead of below a tall picture:
+
+```astro
+<div class="mt-6 overflow-hidden bg-surface ring-1 ring-border lg:grid lg:grid-cols-2">
+  <div class="aspect-16/10 overflow-hidden bg-black lg:aspect-4/3">
+    <Image ... />
+  </div>
+  <div class="p-6 sm:p-8 lg:flex lg:flex-col lg:justify-center lg:p-10">...</div>
+</div>
+```
+
+- `lg:grid lg:grid-cols-2` makes two equal columns from the `lg` size (1024px wide) and up. On smaller screens there's no grid, so the picture stays on top and the text below it.
+- `aspect-16/10` is a wide frame on phones. `lg:aspect-4/3` makes it taller on a big screen, which crops less of my photos, since most of them are taller than they are wide.
+- `lg:flex lg:flex-col lg:justify-center` puts the text in the middle of its column, from top to bottom.
+- The page is `max-w-6xl` wide, the same as my other pages, so there's less empty space on the sides.
+
 ### The optional parts
 
 ```astro
 const label = year ? `${type} · ${year}` : type;
 ```
 
-`label` is the small blue line above the name. With a year it reads like **IoT · 2024**. Without one, the `?` and `:` pick only the type, like **3D model**, so there's never an empty year.
+`label` is the small blue line above the name. With a year it reads like **IoT · 2024**. Without one, the `?` and `:` pick only the type, like **IoT**, so there's never an empty year.
 
 ```astro
 {tools.length > 0 && (
@@ -176,9 +192,9 @@ const label = year ? `${type} · ${year}` : type;
 - `external(link.href)` checks whether the link starts with `http`, meaning another website. Those open in a new tab (`target="_blank"`) with an arrow pointing up and out. Links inside my site, like `/courses/`, stay in the same tab and get a straight arrow.
 - `rel="noopener noreferrer"` stops the new tab from reaching back into my page. It’s the safe default for `target="_blank"`.
 
-The drone’s page has no year, tools or links, so those parts don’t show:
+The Social Media Prototype has no tools or links, so its page shows neither:
 
-![The Edica Project Drone page, with only the type](images/projects-no-links.png)
+![The Social Media Prototype page, with no tools or links](images/projects-no-links.png)
 
 ## Step 6: The header and the other links
 

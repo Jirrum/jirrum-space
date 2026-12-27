@@ -24,7 +24,7 @@ const label = year ? `${type} · ${year}` : type;
 ---
 
 <Base title={name} description={summary}>
-  <article class="mx-auto max-w-4xl px-4 pb-24 sm:px-6 lg:px-8">
+  <article class="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 pt-10 text-xs text-muted lg:pt-16">
       <a href="/projects/" class="transition-colors hover:text-ink">
         Projects
@@ -33,18 +33,18 @@ const label = year ? `${type} · ${year}` : type;
       <span class="text-ink">{name}</span>
     </nav>
 
-    <div class="mt-6 overflow-hidden bg-surface ring-1 ring-border">
-      <div class="aspect-16/10 overflow-hidden bg-black">
+    <div class="mt-6 overflow-hidden bg-surface ring-1 ring-border lg:grid lg:grid-cols-2">
+      <div class="aspect-16/10 overflow-hidden bg-black lg:aspect-4/3">
         <Image
           src={image}
           alt={`${name}: ${summary}`}
           widths={[640, 1280, 1600]}
-          sizes="(min-width: 896px) 848px, 100vw"
+          sizes="(min-width: 1152px) 544px, (min-width: 1024px) 50vw, 100vw"
           loading="eager"
           class="h-full w-full object-cover"
         />
       </div>
-      <div class="p-6 sm:p-8">
+      <div class="p-6 sm:p-8 lg:flex lg:flex-col lg:justify-center lg:p-10">
         <p class="text-xs font-semibold tracking-wider text-accent uppercase">{label}</p>
         <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl">{name}</h1>
         <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>

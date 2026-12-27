@@ -166,7 +166,6 @@ export const experience: Entry[] = [
     ],
     items: [
       { title: 'System Architect', detail: 'Created my own web-based OS architecture.' },
-      { title: 'Social Media Developer', detail: 'Built my own social media platform from scratch.' },
       {
         title: 'College Mentor',
         detail: 'Taught IT students to develop their own systems before graduating high school, as a side hustle.',
@@ -270,6 +269,7 @@ export const experience: Entry[] = [
       { title: 'Data Analyst Student', detail: 'Diving into the world of data.' },
       { title: 'Data Science Student', detail: 'Exploring AI and data-driven development.' },
       { title: 'Computer Vision Creator', detail: 'Built my own AI-powered computer vision system.' },
+      { title: 'Social Media Developer', detail: 'Built my own social media platform from scratch.' },
       {
         title: 'AI Roboticist',
         detail: 'Created my first robot with',
