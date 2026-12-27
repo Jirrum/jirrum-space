@@ -424,8 +424,11 @@ A chapter with two photos lists both:
 
 ```ts
 images: [
-  { src: study2023, alt: 'My study desk at night, with a data science course on the monitor and a physics book' },
-  { src: lab2023, alt: 'My laptop running my code in the school computer lab' },
+  { src: campus2025, alt: 'Me standing on a lawn between tall glass office buildings' },
+  {
+    src: dataScience2025,
+    alt: 'My study desk at night, with a data science course on the monitor and a physics book',
+  },
 ],
 ```
 

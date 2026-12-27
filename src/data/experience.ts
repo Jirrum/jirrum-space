@@ -1,17 +1,39 @@
 import type { ImageMetadata } from 'astro';
 import certificate2016 from '../assets/images/experience/2016-2021.png';
 import trading2019 from '../assets/images/experience/2019.jpg';
+import building2019 from '../assets/images/experience/2019-3d-building.jpg';
+import buildingMesh2019 from '../assets/images/experience/2019-3d-building-mesh.jpg';
+import buildingSide2019 from '../assets/images/experience/2019-3d-building-side.jpg';
+import buildingWireframe2019 from '../assets/images/experience/2019-3d-building-wireframe.jpg';
+import ring2019 from '../assets/images/experience/2019-3d-ring.jpg';
 import website2020 from '../assets/images/experience/2020.jpg';
 import game2020 from '../assets/images/experience/2020-game.jpg';
 import honors2021 from '../assets/images/experience/2021.jpg';
 import freelance2021 from '../assets/images/experience/2021-freelance.jpg';
+import blender2021 from '../assets/images/experience/2021-blender.jpg';
+import physics2021 from '../assets/images/experience/2021-physics.jpg';
+import books2021 from '../assets/images/experience/2021-books.jpg';
 import os2022 from '../assets/images/experience/2022.jpg';
-import study2023 from '../assets/images/experience/2023.jpg';
+import assessment2022 from '../assets/images/experience/2022-post-assessment.jpg';
 import lab2023 from '../assets/images/experience/2023-lab.jpg';
-import fair2024 from '../assets/images/experience/2024.jpg';
+import fair2023 from '../assets/images/experience/2023-science-fair.jpg';
 import friends2024 from '../assets/images/experience/2024-friends.jpg';
 import vision2024 from '../assets/images/experience/2024-vision.jpg';
+import detection2024 from '../assets/images/experience/2024-object-detection.jpg';
+import oee2024 from '../assets/images/experience/2024-oee.jpg';
+import messenger2024 from '../assets/images/experience/2024-messenger.jpg';
+import messengerServer2024 from '../assets/images/experience/2024-messenger-server.jpg';
+import highHonors2024 from '../assets/images/experience/2024-high-honors.jpg';
+import reportCard2024 from '../assets/images/experience/2024-report-card.jpg';
+import presenter2024 from '../assets/images/experience/2024-presenter-certificate.jpg';
+import training2024 from '../assets/images/experience/2024-in-service-training.jpg';
+import newspaper2024 from '../assets/images/experience/2024-newspaper.jpg';
+import poster2024 from '../assets/images/experience/2024-research-poster.jpg';
 import campus2025 from '../assets/images/experience/2025.jpg';
+import dataScience2025 from '../assets/images/experience/2025-data-science.jpg';
+import hydroxen2025 from '../assets/images/experience/2025-hydroxen.jpg';
+import faceTracker2025 from '../assets/images/experience/2025-mask-tracker.jpg';
+import officeGroup2025 from '../assets/images/experience/2025-office-group.jpg';
 import desk2025 from '../assets/images/experience/2025-part-2.jpg';
 import meetingRoom2025 from '../assets/images/experience/2025-part-2-meeting-room.jpg';
 import lobby2025 from '../assets/images/experience/2025-part-2-lobby.jpg';
@@ -20,7 +42,8 @@ import aiEvent2026 from '../assets/images/experience/2025-2026-ai-event.jpg';
 import meetup2026 from '../assets/images/experience/2025-2026-meetup.jpg';
 import talk2026 from '../assets/images/experience/2025-2026-talk.jpg';
 import jci2026 from '../assets/images/experience/2025-2026-jci.jpg';
-import office2026 from '../assets/images/experience/2025-2026-office.jpg';
+import buildings2026 from '../assets/images/experience/2025-2026-buildings.jpg';
+import designDesk2026 from '../assets/images/experience/2025-2026-design-desk.jpg';
 
 export type Item = {
   title: string;
@@ -99,7 +122,17 @@ export const experience: Entry[] = [
     label: '2019',
     year: '2019',
     age: 15,
-    images: [{ src: trading2019, alt: 'A crypto trading dashboard on my laptop, showing my balance and deposits' }],
+    images: [
+      { src: trading2019, alt: 'A crypto trading dashboard on my laptop, showing my balance and deposits' },
+      { src: building2019, alt: 'A 3D model of a building I made in Blender, standing on a patch of grass' },
+      {
+        src: buildingMesh2019,
+        alt: 'A close-up of the building model’s walls, showing their faces and edges in Blender',
+      },
+      { src: buildingSide2019, alt: 'The building model from the side, with three spiral parts on its roof' },
+      { src: buildingWireframe2019, alt: 'The building model in wireframe view, showing every edge' },
+      { src: ring2019, alt: 'A 3D render of a gold ring with a pink gem, reflected on a glossy table' },
+    ],
     items: [
       { title: 'Cybersecurity Analyst', detail: 'Helped protect victims from stolen accounts.' },
       { title: 'Crypto Trader', detail: 'Learned trading using cryptocurrency.' },
@@ -143,6 +176,15 @@ export const experience: Entry[] = [
         src: freelance2021,
         alt: 'My freelance ad offering student prices for essays, design, web development and writing',
       },
+      { src: blender2021, alt: 'A pink-lit 3D room I was modeling in Blender, with its material settings open' },
+      {
+        src: physics2021,
+        alt: 'My handwritten physics problem on how long a falling object takes, next to my drawing pens',
+      },
+      {
+        src: books2021,
+        alt: 'My books and school folders on my bed, including a Korean writing workbook and self-help books',
+      },
     ],
     items: [
       { title: 'Freelancer', detail: 'Worked both locally and internationally.' },
@@ -163,6 +205,10 @@ export const experience: Entry[] = [
         src: os2022,
         alt: 'The web-based operating system I built, with open windows, app icons and a control center',
       },
+      {
+        src: assessment2022,
+        alt: 'My post-assessment website for a senior high school, with its code open next to the login page',
+      },
     ],
     items: [
       { title: 'System Architect', detail: 'Created my own web-based OS architecture.' },
@@ -182,7 +228,10 @@ export const experience: Entry[] = [
     year: '2023',
     age: 19,
     images: [
-      { src: study2023, alt: 'My study desk at night, with a data science course on the monitor and a physics book' },
+      {
+        src: fair2023,
+        alt: 'My research team and me holding certificates on stage at a science and technology fair',
+      },
       { src: lab2023, alt: 'My laptop running my code in the school computer lab' },
     ],
     items: [
@@ -203,14 +252,26 @@ export const experience: Entry[] = [
     year: '2024',
     age: 20,
     images: [
-      {
-        src: fair2024,
-        alt: 'My research team and me holding certificates on stage at a science and technology fair',
-      },
       { src: friends2024, alt: 'A selfie with my classmates in our school uniforms and a traffic officer' },
       {
         src: vision2024,
         alt: 'My first computer vision project, using Python and OpenCV to detect me and my phone on camera',
+      },
+      {
+        src: detection2024,
+        alt: 'My desk at night, with my Python object detection code using YOLOv5 on the monitor',
+      },
+      {
+        src: oee2024,
+        alt: 'My OEE Charge System in its clear case, with the screen showing “OEE SYSTEM, CHARGING ON”',
+      },
+      {
+        src: messenger2024,
+        alt: 'My messaging app in the browser, with messages and people joining and leaving the chat',
+      },
+      {
+        src: messengerServer2024,
+        alt: 'My messaging app’s server running, logging people as they connect and the messages they send',
       },
     ],
     items: [
@@ -237,12 +298,24 @@ export const experience: Entry[] = [
     age: 20,
     part: 'Part II',
     edition: 'Senior High Edition',
+    images: [
+      { src: highHonors2024, alt: 'My certificate for high honors in the first semester of school year 2023–2024' },
+      { src: reportCard2024, alt: 'My senior high report card with my grades, and a Best Speaker ribbon on top' },
+      {
+        src: presenter2024,
+        alt: 'My certificate for presenting AIdea, an AI assistant in Messenger, at a training for teachers',
+      },
+      { src: training2024, alt: 'The stage of the in-service training for teachers where I presented' },
+      { src: newspaper2024, alt: 'An article about AIdea, my Messenger chatbot, in our school newspaper' },
+      { src: poster2024, alt: 'Our research poster for AIdea, an AI assistant in Messenger, at a science fair' },
+    ],
     items: [
       { title: 'Graduated with High Honors under the STEM strand.' },
       {
         title: 'Hall of Fame Researcher',
         detail: 'Our research set a benchmark and was chosen as Research of the Year',
       },
+      { title: 'Became part of the National Science Expo team.' },
     ],
     scores: [
       { subject: 'Work Immersion', percent: 99 },
@@ -263,7 +336,22 @@ export const experience: Entry[] = [
     label: '2025',
     year: '2025',
     age: 21,
-    images: [{ src: campus2025, alt: 'Me standing on a lawn between tall glass office buildings' }],
+    images: [
+      { src: campus2025, alt: 'Me standing on a lawn between tall glass office buildings' },
+      {
+        src: dataScience2025,
+        alt: 'My study desk at night, with a data science course on the monitor and a physics book',
+      },
+      {
+        src: hydroxen2025,
+        alt: 'My device Hydroxen v1.0 showing a hazard warning on its LCD screen, with its LEDs lit in the dark',
+      },
+      {
+        src: faceTracker2025,
+        alt: 'My face tracker putting an Iron Man mask on my face and a glowing power effect on my open hand, with its code beside it',
+      },
+      { src: officeGroup2025, alt: 'A big group photo with my colleagues at our desks in a decorated office' },
+    ],
     items: [
       { title: 'First Formal International Work', detail: 'Started professional journey as Remote Int. W.' },
       { title: 'Data Analyst Student', detail: 'Diving into the world of data.' },
@@ -327,7 +415,11 @@ export const experience: Entry[] = [
       { src: meetup2026, alt: 'The entrance to the Qwen Meetup Manila, with an Alibaba Cloud banner' },
       { src: talk2026, alt: "A speaker's slide at an event, showing where they have been featured" },
       { src: jci2026, alt: 'My JCI Manila name tag, notebook, bag, program and a copy of CEO at 22' },
-      { src: office2026, alt: 'A mirror selfie at the office, with coworkers at their desks behind me' },
+      {
+        src: designDesk2026,
+        alt: 'My desk with a Year of the Dog poster in Photoshop on the monitor and a 3D poster scene in Blender on my laptop',
+      },
+      { src: buildings2026, alt: 'Tall buildings lit up in gold at night, around a glass building and a lawn' },
     ],
     items: [
       { title: 'Passed the Final Interview with the CEO and Vice President' },
