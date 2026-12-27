@@ -95,6 +95,7 @@ export const courses = [
 - `topic` and `level` are the plain words on the course card, and `title` and `text` are its name and description.
 - `image` is the course's banner, imported from `src/assets/images/courses/`. `icon` and `color` make a picture instead, for a course that has no banner. Step 5 shows both.
 - The courses show on the site in the order of this list. To make a course the first card, I move it to the top.
+- Two more lists in the same file hold courses that aren't built yet: `upcoming` for the next one, and `later` for the ones after it. Step 5 shows them as a "Coming next" card and a "Later on the roadmap" list.
 - `as const` tells TypeScript that these values never change, so it knows each one exactly. For example, it knows `color` is exactly `'emerald'`, not just some text.
 
 **The rules** are in `src/content.config.ts`:

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import CourseArt from '../../components/CourseArt.astro';
 import { Content as Intro, frontmatter } from '../../content/courses-home.md';
 import { getCourses, courseUrl, totalTime } from '../../lib/lessons';
+import { upcoming, later } from '../../data/courses';
 
 const courses = await getCourses();
 ---
@@ -44,7 +45,39 @@ const courses = await getCourses();
           </a>
         </li>
       ))}
+      {upcoming.map((course, i) => (
+        <li data-reveal style={`--reveal-delay: ${((courses.length + i) % 3) * 80}ms`}>
+          <div class="flex h-full flex-col overflow-hidden bg-surface ring-1 ring-border">
+            <CourseArt course={course} class="h-32 opacity-60" />
+            <div class="flex flex-1 flex-col p-5">
+              <p class="text-xs font-medium text-muted">{course.topic}</p>
+              <h2 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink/70">{course.title}</h2>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{course.text}</p>
+              <p class="mt-auto pt-4">
+                <span class="inline-block rounded-full border border-accent px-3 py-1 text-xs font-medium text-accent">
+                  Coming next
+                </span>
+              </p>
+            </div>
+          </div>
+        </li>
+      ))}
     </ul>
+
+    <div class="mt-14 max-w-3xl">
+      <h2 class="text-2xl font-semibold tracking-tight text-ink">Later on the roadmap</h2>
+      <p class="mt-2 text-[15px] leading-relaxed text-muted">
+        After Chat with your documents, in this order. Plans can change as I build them.
+      </p>
+      <ol class="mt-6 divide-y divide-border ring-1 ring-border">
+        {later.map((course) => (
+          <li class="px-5 py-4">
+            <p class="font-semibold text-ink">{course.title}</p>
+            <p class="mt-0.5 text-sm leading-relaxed text-muted">{course.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
 
     <div class="lesson-body max-w-3xl">
       <h2>More courses</h2>

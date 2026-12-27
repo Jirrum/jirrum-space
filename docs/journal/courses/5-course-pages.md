@@ -35,16 +35,8 @@ The course cards and the top of each course page both show a picture. A course w
 ```astro
 ---
 import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { Icon } from 'astro-icon/components';
-import type { Course } from '../lib/lessons';
-
-interface Props {
-  course: Course;
-  class?: string;
-  iconClass?: string;
-}
-
-const { course, class: className, iconClass = 'h-14 w-14' } = Astro.props;
 
 const palette = {
   sky: { art: 'from-sky-500/25 to-sky-500/5', icon: 'text-sky-500 dark:text-sky-400' },
@@ -53,8 +45,16 @@ const palette = {
   amber: { art: 'from-amber-500/25 to-amber-500/5', icon: 'text-amber-500 dark:text-amber-400' },
   emerald: { art: 'from-emerald-500/25 to-emerald-500/5', icon: 'text-emerald-500 dark:text-emerald-400' },
 };
+
+interface Props {
+  course: { icon?: string; color: keyof typeof palette; image?: ImageMetadata };
+  class?: string;
+  iconClass?: string;
+}
+
+const { course, class: className, iconClass = 'h-14 w-14' } = Astro.props;
 const colors = palette[course.color];
-const image = 'image' in course ? course.image : undefined;
+const image = course.image;
 ---
 
 {image ? (
@@ -69,18 +69,22 @@ const image = 'image' in course ? course.image : undefined;
   </div>
 ) : (
   <div class:list={['flex items-center justify-center bg-linear-to-br', colors.art, className]}>
-    <Icon
-      name={course.icon}
-      aria-hidden="true"
-      class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
-    />
+    {course.icon && (
+      <Icon
+        name={course.icon}
+        aria-hidden="true"
+        class:list={['transition-transform duration-300 group-hover:scale-110', colors.icon, iconClass]}
+      />
+    )}
   </div>
 )}
 ```
 
 - `class` sets the picture's height, like `h-32` on a card. `class` is a reserved word in JavaScript, so I rename it to `className` when I take it out of the props.
 - `iconClass` sets the icon's size. If a page doesn't give one, `= 'h-14 w-14'` is used.
-- `'image' in course` checks whether the course has an `image` in `courses.ts`. Only courses with a banner have one, so the check is needed before reading it.
+- `course` only needs three things: a `color` from the palette, an optional `icon` and an optional `image`. `keyof typeof palette` means "one of the palette's names", so a colour that isn't in the palette is an error. Asking only for these three, instead of a whole course with its lessons, lets the "Coming next" card below use this component too.
+- `palette` comes before `Props`, because `Props` uses its names.
+- `course.image` is the course's banner, or `undefined` for a course without one. `ImageMetadata` is the type Astro gives an imported image.
 - `image ? ( ... ) : ( ... )` picks one of the two pictures.
 
 **With a banner:**
@@ -97,6 +101,7 @@ const image = 'image' in course ? course.image : undefined;
 - `bg-linear-to-br from-sky-500/25 to-sky-500/5` is a fade from the top left to the bottom right, from 25% to 5% of the colour.
 - `dark:text-sky-400` makes the icon a little lighter in dark mode, so it stands out on the dark background.
 - `group-hover:scale-110` makes the icon a little bigger when I hover over the card around it. The card has the class `group`.
+- `course.icon &&` shows the icon only if the course has one. Without it, the picture is just the colour fade.
 - The icon is `aria-hidden="true"`, because it's only decoration. The course title next to it already says what the course is.
 
 ### A course's intro
@@ -295,7 +300,7 @@ Pick any course that interests you. ...
 
 It's only one file, so it isn't a collection. The page imports it directly.
 
-![The course list, with the Chat with Pixel card](../images/courses-list.png)
+![The course list, with the Chat with Pixel card and the Coming next card](../images/courses-list.png)
 
 `src/pages/courses/index.astro`:
 
@@ -305,6 +310,7 @@ import Base from '../../layouts/Base.astro';
 import CourseArt from '../../components/CourseArt.astro';
 import { Content as Intro, frontmatter } from '../../content/courses-home.md';
 import { getCourses, courseUrl, totalTime } from '../../lib/lessons';
+import { upcoming, later } from '../../data/courses';
 
 const courses = await getCourses();
 ---
@@ -376,6 +382,91 @@ const courses = await getCourses();
 
 Each card only shows the course, not its lessons. The lessons are on the course page. So the list stays one screen of cards, however many lessons I add.
 
+**The "Coming next" card.** My next course isn't built yet, but the list shows it, so visitors know what's coming. It's in a second list in `src/data/courses.ts`:
+
+```ts
+export const upcoming = [
+  {
+    id: 'documents',
+    topic: 'Python and Gemini',
+    color: 'sky',
+    title: 'Chat with your documents',
+    text: 'Build a bot that answers questions from your own PDFs and notes, and learn how AI finds the right page before it replies.',
+  },
+] as const;
+```
+
+- It has no lessons, level, image or icon yet, so its picture is only the sky-blue fade. `id` is the folder name the course will get, so when it's ready I move it into `courses` and add its lessons in `src/content/lessons/documents/`.
+- It's a separate list, so `getCourses()` never sees it, and no page is made for it.
+
+The cards come right after the real ones, inside the same `<ul>`:
+
+```astro
+{upcoming.map((course, i) => (
+  <li data-reveal style={`--reveal-delay: ${((courses.length + i) % 3) * 80}ms`}>
+    <div class="flex h-full flex-col overflow-hidden bg-surface ring-1 ring-border">
+      <CourseArt course={course} class="h-32 opacity-60" />
+      <div class="flex flex-1 flex-col p-5">
+        <p class="text-xs font-medium text-muted">{course.topic}</p>
+        <h2 class="mt-1 text-lg leading-snug font-semibold tracking-tight text-ink/70">{course.title}</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">{course.text}</p>
+        <p class="mt-auto pt-4">
+          <span class="inline-block rounded-full border border-accent px-3 py-1 text-xs font-medium text-accent">
+            Coming next
+          </span>
+        </p>
+      </div>
+    </div>
+  </li>
+))}
+```
+
+- It's a `<div>`, not a link, because there's no page to open yet. It has no hover effect, so it doesn't look clickable.
+- `opacity-60` dims the picture and `text-ink/70` the title, so it looks quieter than a course you can start.
+- "Coming next" is an outlined pill, like my other tags, at the bottom where a real card has its lesson count.
+- `(courses.length + i) % 3` continues the fade-in delays after the real cards, so the row still fades in from left to right.
+
+**Later on the roadmap.** The courses after that are a plain list, not cards. Five more cards would make the page mostly courses that don't exist yet, while a short list shows the learning path without looking like empty boxes. The list is a third one in `src/data/courses.ts`:
+
+```ts
+export const later = [
+  {
+    title: 'AI agent with tools',
+    text: 'A bot that can use tools, like a calculator or your files, to get things done.',
+  },
+  { title: 'Data with Python', text: 'Clean up a real dataset and turn it into charts.' },
+  { title: 'Your first ML model', text: 'Train a model that predicts something, like prices or spam.' },
+  { title: 'Neural networks with PyTorch', text: 'Build an image classifier and learn how deep learning works.' },
+  { title: 'Ship it', text: 'Put a model or bot online, so other people can use it.' },
+] as const;
+```
+
+It only needs a title and one line each. When a course moves up to "Coming next", I move it into `upcoming` and give it an id, a topic and a colour.
+
+The list sits under the cards:
+
+```astro
+<div class="mt-14 max-w-3xl">
+  <h2 class="text-2xl font-semibold tracking-tight text-ink">Later on the roadmap</h2>
+  <p class="mt-2 text-[15px] leading-relaxed text-muted">
+    After Chat with your documents, in this order. Plans can change as I build them.
+  </p>
+  <ol class="mt-6 divide-y divide-border ring-1 ring-border">
+    {later.map((course) => (
+      <li class="px-5 py-4">
+        <p class="font-semibold text-ink">{course.title}</p>
+        <p class="mt-0.5 text-sm leading-relaxed text-muted">{course.text}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+```
+
+- `<ol>` because the order matters: it's the order I'll build them in. The list shows no numbers, because the cards above have none either.
+- `ring-1 ring-border` draws one square border around the list, and `divide-y divide-border` draws a line between the courses, the same lines as the course facts.
+- The list is outside `lesson-body`, so it uses its own classes, like the cards.
+- "Plans can change" is there on purpose: the list is a plan, not a promise.
+
 **At the end**, a short note in `lesson-body`, so the link has the lesson link style:
 
 ```astro
@@ -395,6 +486,8 @@ Each card only shows the course, not its lessons. The lessons are on the course 
 - `npm run check` gave 0 errors, 0 warnings and 0 hints.
 - `npm run build` now makes **12 pages**: the 10 from before, plus the course list and the course page. The build also made the banner's WebP files, from 7 to 24 KB each instead of the 1.2 MB PNG.
 - `/courses/` shows the Chat with Pixel card with its banner and "7 lessons · 2 hr 10 min · Beginner". The card opens the course page.
+- Next to it, the "Chat with your documents" card is dimmed, shows "Coming next", and isn't a link. The build still makes 12 pages, so no page was made for it.
+- Under the cards, "Later on the roadmap" lists the five courses after it, in order.
 - `/courses/chatbot/` shows the banner, the facts and the intro, with "What Pixel can do at the end" and "How the lessons work".
 - In the built pages, `/courses/chatbot/` has the course's `text` as its description, and `/courses/` has the one from `courses-home.md`.
 - "Overview" is highlighted in the sidebar on the course page, and Start course opens lesson 1.
