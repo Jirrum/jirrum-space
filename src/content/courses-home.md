@@ -1,7 +1,7 @@
 ---
-title: Learn to build, one recipe at a time
-lead: "Friendly, step-by-step lessons for anyone starting out. Each one is a recipe: what you need, the steps in order, and a way to taste-test your result."
-description: Beginner-friendly lessons on websites, Laravel, chatbots, electronics and data, explained with cooking comparisons.
+title: Learn to build real things.
+lead: Step-by-step courses in software, electronics and more. Each one ends with a project you made yourself.
+description: Step-by-step courses on websites, Laravel, chatbots, electronics and data, each ending with a project you made yourself.
 ---
 
-Start with the first course if you’re brand new. Inside a course, go in order: each lesson builds on the one before it, and you’ll end up with something real that you made yourself.
+Pick any course that interests you. Inside a course, follow the lessons in order, because each one builds on the one before it.

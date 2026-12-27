@@ -254,15 +254,13 @@ The course list also has a short intro, and a title and lead above the cards. I 
 
 ```text
 ---
-title: Learn to build, one recipe at a time
-lead: "Friendly, step-by-step lessons for anyone starting out. Each one is a recipe: what you need, the steps in order, and a way to taste-test your result."
-description: Beginner-friendly lessons on websites, Laravel, chatbots, electronics and data, explained with cooking comparisons.
+title: Learn to build real things.
+lead: Step-by-step courses in software, electronics and more. Each one ends with a project you made yourself.
+description: Step-by-step courses on websites, Laravel, chatbots, electronics and data, each ending with a project you made yourself.
 ---
 
-Start with the first course if you’re brand new. ...
+Pick any course that interests you. ...
 ```
-
-- The `lead` is in quotes because it contains `: `. Without them, YAML would read `Each one is a recipe` as a name and the rest as its value, the same rule as in the lessons.
 
 It's only one file, so it isn't a collection. The page imports it directly.
 
@@ -351,7 +349,7 @@ Each card only shows the course, not its lessons. The lessons are on the course 
 
 ```astro
 <div class="lesson-body max-w-3xl">
-  <h2>More recipes</h2>
+  <h2>More courses</h2>
   <p>
     New lessons get added over time. Is there a topic you’d like to see? <a href="/#contact">Send me a message</a>.
   </p>
