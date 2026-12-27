@@ -52,7 +52,11 @@ Gemini keeps nothing between calls. ...
 - `searchHint` and `keywords` are for the site search, which comes later. They are optional, so a lesson can leave them out.
 - If a value contains `: `, it must be in quotes. Otherwise YAML reads it as another name and value.
 
-**The lesson body** is plain Markdown (`##` headings, lists, tables, links) plus two special parts:
+**The lesson body** is plain Markdown (`##` headings, lists, tables, links, pictures) plus two special parts.
+
+A picture is written `![what it shows](path)`. The pictures live in `src/assets/images/courses/`, with one folder per course, so a lesson points to them with a path like `../../../assets/images/courses/chatbot/python-add-to-path.png`. Astro then turns them into small WebP files, the same as my other images. The text in the brackets is the **alt text**: what a screen reader says instead of the picture. Only the "Get ready" lesson has pictures, for the screens students click through for the first time.
+
+The two special parts:
 
 - **Boxes** start with `:::name` and end with `:::`. A lesson uses the ones it needs:
 

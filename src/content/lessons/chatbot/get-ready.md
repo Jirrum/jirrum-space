@@ -20,7 +20,9 @@ You need three free tools:
 - **Git**, which on Windows comes with **Git Bash**, the terminal you type the commands in
 - **Python**, the programming language
 
-Install them in that order. My journal shows every screen of the installers, with the boxes to tick: [Installing the tools](https://github.com/Jirrum/gemini-chatbot/blob/main/docs/journal/installing-the-tools.md). On Windows, make sure **Add python.exe to PATH** is checked in the Python installer.
+Install them in that order. My journal shows every screen of the installers, with the boxes to tick: [Installing the tools](https://github.com/Jirrum/gemini-chatbot/blob/main/docs/journal/installing-the-tools.md). On Windows, make sure **Add python.exe to PATH** is checked in the Python installer:
+
+![The Python installer, with the Add python.exe to PATH box checked at the bottom](../../../assets/images/courses/chatbot/python-add-to-path.png)
 
 Then open VS Code, open a terminal with **Terminal → New Terminal**, choose **Git Bash** as the terminal, and check all three:
 
@@ -55,6 +57,8 @@ The first line creates the environment in a folder called `.venv`. The second tu
 
 If VS Code offers to create an environment for you, close that message: you just made one.
 
+![The VS Code message offering to create a virtual environment, with its Create button](../../../assets/images/courses/chatbot/vscode-create-environment-popup.png)
+
 ### 4. Install the two libraries
 
 ```bash terminal
@@ -66,7 +70,9 @@ pip install google-genai python-dotenv
 
 ### 5. Tell VS Code to use the environment
 
-Press **Ctrl+Shift+P**, type **Python: Select Interpreter**, and pick the one that shows `.venv`. If it isn’t in the list, choose **Enter interpreter path → Find**, and pick `.venv\Scripts\python`.
+Press **Ctrl+Shift+P**, type **Python: Select Interpreter**, and pick the one that shows `.venv`. If it isn’t in the list, choose **Enter interpreter path → Find**, and pick `.venv\Scripts\python`:
+
+![The file picker open at gemini-chatbot, .venv, Scripts, with the python file selected](../../../assets/images/courses/chatbot/vscode-find-venv-python.png)
 
 Without this, VS Code underlines your imports in yellow, because it looks for the libraries in the wrong place.
 
@@ -76,7 +82,13 @@ An **API key** is a password that lets your program use Gemini.
 
 1. Go to [Google AI Studio](https://aistudio.google.com) and sign in with your Google account.
 2. Open **Get API key**, then **Create API key**.
-3. Copy the key.
+3. Give the key a name, like `gemini-chatbot`, keep the default project, and click **Create key**:
+
+![The Create a new key window in Google AI Studio, with the name gemini-chatbot and the Create key button](../../../assets/images/courses/chatbot/ai-studio-create-key.png)
+
+Then open the key to see its details, and click **Copy key**:
+
+![The API key details window, with the key blurred and the Copy key button at the bottom right](../../../assets/images/courses/chatbot/ai-studio-key-details.png)
 
 ### 7. Keep the key in a `.env` file
 

@@ -196,7 +196,7 @@ export const lessonBoxes = defineMdastPlugin({
 - `inlineCode` handles code inside a sentence, like `chat.send_message`. It becomes a small chip: `rounded-md bg-surface px-1.5 py-0.5 font-mono text-[0.9em] text-ink ring-1 ring-border`. `text-[0.9em]` makes it a little smaller than the text around it, because code letters look bigger. It keeps `rounded-md`, like the Copy button, because it sits inside a line of text.
 - A `containerDirective` is a `:::` box with text inside. `leafDirective` (`::name`) and `textDirective` (`:name`) are the ones `restore()` turns back into text.
 
-**The lesson text styles.** The plugin's boxes bring their own classes, but plain Markdown (headings, paragraphs, quotes, tables and links) needs styles too. They go at the end of `global.css`:
+**The lesson text styles.** The plugin's boxes bring their own classes, but plain Markdown (headings, paragraphs, quotes, tables, pictures and links) needs styles too. They go at the end of `global.css`:
 
 ```css
 .lesson-body > h2 {
@@ -220,6 +220,9 @@ export const lessonBoxes = defineMdastPlugin({
 .lesson-body td {
   @apply border-t border-border px-4 py-3 align-top text-ink/80;
 }
+.lesson-body img {
+  @apply h-auto max-w-full ring-1 ring-border;
+}
 .lesson-body a {
   @apply font-medium text-accent hover:underline;
 }
@@ -232,6 +235,7 @@ export const lessonBoxes = defineMdastPlugin({
 - `>` means "directly inside", so these rules style the lesson's own headings and paragraphs, but not the ones inside a box, which has its own classes.
 - `@apply` uses Tailwind classes inside CSS, because Markdown can't put classes on its own headings.
 - A table gets a square border, a grey header row with small capitals, and a line between rows, the same look as the `:::map` table. `align-top` keeps the cells of a row lined up at the top when one cell wraps onto more lines.
+- A picture is never wider than the text (`max-w-full`), keeps its shape when it shrinks (`h-auto`), and gets a thin border (`ring-1 ring-border`), so a dark screenshot doesn't melt into the dark page.
 
 **Clearing the cache.** Astro saves the HTML it made from each lesson. After I change the plugin, I clear that saved copy, or I might still see the old output:
 
