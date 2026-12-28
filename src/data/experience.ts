@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import certificate2016 from '../assets/images/experience/2016-2021.png';
+import jackets2016 from '../assets/images/experience/2016-2021-la-salle-jackets.jpg';
 import trading2019 from '../assets/images/experience/2019.jpg';
 import building2019 from '../assets/images/experience/2019-3d-building.jpg';
 import buildingMesh2019 from '../assets/images/experience/2019-3d-building-mesh.jpg';
@@ -8,21 +9,31 @@ import buildingWireframe2019 from '../assets/images/experience/2019-3d-building-
 import ring2019 from '../assets/images/experience/2019-3d-ring.jpg';
 import website2020 from '../assets/images/experience/2020.jpg';
 import game2020 from '../assets/images/experience/2020-game.jpg';
+import design2020 from '../assets/images/experience/2020-landing-page-design.jpg';
 import honors2021 from '../assets/images/experience/2021.jpg';
 import freelance2021 from '../assets/images/experience/2021-freelance.jpg';
 import blender2021 from '../assets/images/experience/2021-blender.jpg';
 import physics2021 from '../assets/images/experience/2021-physics.jpg';
 import books2021 from '../assets/images/experience/2021-books.jpg';
+import pages2021 from '../assets/images/experience/2021-handwritten-pages.jpg';
+import figma2021 from '../assets/images/experience/2021-figma-design.jpg';
 import os2022 from '../assets/images/experience/2022.jpg';
 import assessment2022 from '../assets/images/experience/2022-post-assessment.jpg';
+import streaming2022 from '../assets/images/experience/2022-streaming-clone.jpg';
+import yenTech2022 from '../assets/images/experience/2022-yen-tech.jpg';
 import lab2023 from '../assets/images/experience/2023-lab.jpg';
 import fair2023 from '../assets/images/experience/2023-science-fair.jpg';
+import shop2023 from '../assets/images/experience/2023-shop-place.jpg';
 import friends2024 from '../assets/images/experience/2024-friends.jpg';
 import vision2024 from '../assets/images/experience/2024-vision.jpg';
 import detection2024 from '../assets/images/experience/2024-object-detection.jpg';
 import oee2024 from '../assets/images/experience/2024-oee.jpg';
 import messenger2024 from '../assets/images/experience/2024-messenger.jpg';
 import messengerServer2024 from '../assets/images/experience/2024-messenger-server.jpg';
+import network2024 from '../assets/images/experience/2024-packet-tracer.jpg';
+import messengerDev2024 from '../assets/images/experience/2024-messenger-dev.jpg';
+import irSensor2024 from '../assets/images/experience/2024-ir-sensor-device.jpg';
+import aidea2024 from '../assets/images/experience/2024-aidea.jpg';
 import highHonors2024 from '../assets/images/experience/2024-high-honors.jpg';
 import reportCard2024 from '../assets/images/experience/2024-report-card.jpg';
 import presenter2024 from '../assets/images/experience/2024-presenter-certificate.jpg';
@@ -34,6 +45,8 @@ import dataScience2025 from '../assets/images/experience/2025-data-science.jpg';
 import hydroxen2025 from '../assets/images/experience/2025-hydroxen.jpg';
 import faceTracker2025 from '../assets/images/experience/2025-mask-tracker.jpg';
 import officeGroup2025 from '../assets/images/experience/2025-office-group.jpg';
+import passwordPost2025 from '../assets/images/experience/2025-password-leak-post.jpg';
+import training2025 from '../assets/images/experience/2025-training-passed.jpg';
 import desk2025 from '../assets/images/experience/2025-part-2.jpg';
 import meetingRoom2025 from '../assets/images/experience/2025-part-2-meeting-room.jpg';
 import lobby2025 from '../assets/images/experience/2025-part-2-lobby.jpg';
@@ -44,6 +57,8 @@ import talk2026 from '../assets/images/experience/2025-2026-talk.jpg';
 import jci2026 from '../assets/images/experience/2025-2026-jci.jpg';
 import buildings2026 from '../assets/images/experience/2025-2026-buildings.jpg';
 import designDesk2026 from '../assets/images/experience/2025-2026-design-desk.jpg';
+import flight2026 from '../assets/images/experience/2025-2026-runway.jpg';
+import cafe2026 from '../assets/images/experience/2025-2026-cafe-coding.jpg';
 
 export type Item = {
   title: string;
@@ -80,7 +95,10 @@ export const experience: Entry[] = [
     label: '2016 – 2021',
     year: '2016 – 2021',
     age: [12, 17],
-    images: [{ src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' }],
+    images: [
+      { src: certificate2016, alt: 'My certificate of work experience from 2016 to 2021' },
+      { src: jackets2016, alt: 'Four green and white De La Salle jackets laid out on a bed' },
+    ],
     items: [
       { title: '5 Years of Corporate Experience' },
       { title: 'Youngest Voluntary Employee' },
@@ -153,6 +171,10 @@ export const experience: Entry[] = [
     images: [
       { src: website2020, alt: 'My first website on a monitor and a phone, with its code on a laptop' },
       { src: game2020, alt: 'The start screen of my cube game, with a score and a Play now button' },
+      {
+        src: design2020,
+        alt: 'A landing page I designed for a car brand, with a red convertible, car thumbnails and its color palette',
+      },
     ],
     items: [
       { title: 'Game Developer', detail: 'Built a simple game from scratch.' },
@@ -185,6 +207,11 @@ export const experience: Entry[] = [
         src: books2021,
         alt: 'My books and school folders on my bed, including a Korean writing workbook and self-help books',
       },
+      { src: pages2021, alt: 'Pages of my handwriting on yellow pad paper, laid out across a dining table' },
+      {
+        src: figma2021,
+        alt: 'A landing page I designed in Figma for an electric car brand, on my monitor',
+      },
     ],
     items: [
       { title: 'Freelancer', detail: 'Worked both locally and internationally.' },
@@ -209,6 +236,11 @@ export const experience: Entry[] = [
         src: assessment2022,
         alt: 'My post-assessment website for a senior high school, with its code open next to the login page',
       },
+      {
+        src: streaming2022,
+        alt: 'A streaming site clone I built with SvelteKit, running in the browser next to its code',
+      },
+      { src: yenTech2022, alt: 'Yen Tech, a landing page I designed for a tech store, with a phone and a laptop' },
     ],
     items: [
       { title: 'System Architect', detail: 'Created my own web-based OS architecture.' },
@@ -233,6 +265,7 @@ export const experience: Entry[] = [
         alt: 'My research team and me holding certificates on stage at a science and technology fair',
       },
       { src: lab2023, alt: 'My laptop running my code in the school computer lab' },
+      { src: shop2023, alt: 'Shop Place, an online tech store I built, with a watch deal and a row of gadgets' },
     ],
     items: [
       { title: 'Psychology Student', detail: 'Studied human behavior to excel across fields.' },
@@ -272,6 +305,22 @@ export const experience: Entry[] = [
       {
         src: messengerServer2024,
         alt: 'My messaging app’s server running, logging people as they connect and the messages they send',
+      },
+      {
+        src: messengerDev2024,
+        alt: 'My messaging app’s code and server log on my monitor, with the chat open beside it',
+      },
+      {
+        src: network2024,
+        alt: 'A small network I built in Cisco Packet Tracer, with a router, two switches and five laptops pinging each other',
+      },
+      {
+        src: irSensor2024,
+        alt: 'An infrared sensor, a battery and a switch wired onto the lid of a can, a device I was building',
+      },
+      {
+        src: aidea2024,
+        alt: 'Aidea V2, the AI chatbot our Grade 12 STEM group made, with example prompts to start a chat',
       },
     ],
     items: [
@@ -351,6 +400,14 @@ export const experience: Entry[] = [
         alt: 'My face tracker putting an Iron Man mask on my face and a glowing power effect on my open hand, with its code beside it',
       },
       { src: officeGroup2025, alt: 'A big group photo with my colleagues at our desks in a decorated office' },
+      {
+        src: passwordPost2025,
+        alt: 'My post warning that 16 billion passwords leaked, showing how to check your account with Google’s dark web report',
+      },
+      {
+        src: training2025,
+        alt: 'An email on my phone with the subject “Congratulations on Passing your training!”',
+      },
     ],
     items: [
       { title: 'First Formal International Work', detail: 'Started professional journey as Remote Int. W.' },
@@ -420,6 +477,14 @@ export const experience: Entry[] = [
         alt: 'My desk with a Year of the Dog poster in Photoshop on the monitor and a 3D poster scene in Blender on my laptop',
       },
       { src: buildings2026, alt: 'Tall buildings lit up in gold at night, around a glass building and a lawn' },
+      {
+        src: flight2026,
+        alt: 'A plane waiting on the runway under a cloudy sky, with passengers boarding up the stairs',
+      },
+      {
+        src: cafe2026,
+        alt: 'My laptop with Laravel code open at a café, next to fries, a waffle and an iced coffee',
+      },
     ],
     items: [
       { title: 'Passed the Final Interview with the CEO and Vice President' },
