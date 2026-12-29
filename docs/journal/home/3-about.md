@@ -1,6 +1,6 @@
 # About
 
-Step 3 of 6 in [Setting up the Home page](README.md).
+Step 3 of 4 in [Setting up the Home page](README.md).
 
 ## What I did
 

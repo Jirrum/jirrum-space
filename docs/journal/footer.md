@@ -18,11 +18,12 @@ First the links. I am going to show them in my footer too, as a small menu. This
 import { links } from '../data/nav';
 ```
 
-Next I added the year, my email and my location:
+Next I added the year, my email and my location. My email lives in `src/data/contact.ts`, because my home page's [Contact section](home/4-contact.md) uses it too:
 
 ```js
+import { email } from '../data/contact';
+
 const year = new Date().getFullYear();
-const email = 'edicascietech@gmail.com';
 const location = 'Metro Manila, Philippines';
 ```
 
