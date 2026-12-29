@@ -6,7 +6,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { lessonCode, lessonBoxes } from './src/plugins/lesson-markdown.mjs';
 
 export default defineConfig({
-  site: 'https://jirrum-space.vercel.app',
+  site: 'https://www.jeromeedica.com',
   integrations: [alpinejs({ entrypoint: '/src/alpine' }), icon()],
   markdown: {
     syntaxHighlight: false,
