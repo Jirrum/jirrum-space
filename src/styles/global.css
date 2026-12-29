@@ -14,6 +14,14 @@
   --color-accent: oklch(59.5% 0.196 254);
   --color-accent-hover: oklch(52% 0.19 254);
   --color-accent-soft: oklch(94% 0.03 254);
+
+  --animate-marquee: marquee 50s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 [data-theme='dark'] {

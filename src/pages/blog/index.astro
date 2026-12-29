@@ -59,7 +59,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
         </div>
         <div class="p-6 sm:p-8 lg:flex lg:flex-col lg:justify-center lg:p-10">
           <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
-            <span class="rounded-full bg-accent-soft px-2.5 py-1 font-semibold tracking-wide text-accent uppercase">
+            <span class="rounded-full bg-accent-soft px-2.5 py-1 font-semibold tracking-wide text-accent-hover uppercase">
               Latest
             </span>
             <span>{formatDate(latest.data.date)}</span>

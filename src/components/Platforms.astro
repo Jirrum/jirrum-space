@@ -1,0 +1,40 @@
+---
+import { Icon } from 'astro-icon/components';
+import { platforms } from '../data/platforms';
+
+const copies = [false, true];
+---
+
+<section aria-labelledby="platforms-title" class="border-y border-border">
+  <div class="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
+    <h2 id="platforms-title" class="shrink-0 text-sm font-semibold text-ink">
+      Platforms I build with
+    </h2>
+    <div class="group overflow-hidden mask-x-from-90% mask-x-to-100% motion-reduce:mask-none">
+      <div class="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none">
+        {copies.map((copy) => (
+          <ul
+            class:list={[
+              'flex shrink-0 items-center gap-x-10 pr-10 motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-y-4 motion-reduce:pr-0',
+              copy && 'motion-reduce:hidden',
+            ]}
+            aria-hidden={copy ? 'true' : undefined}
+          >
+            {platforms.map((platform) => (
+              <li class="flex items-center gap-2.5 text-sm font-semibold tracking-tight whitespace-nowrap text-muted">
+                {platform.path ? (
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d={platform.path} />
+                  </svg>
+                ) : (
+                  <Icon name={platform.icon!} class="h-5 w-5" aria-hidden="true" />
+                )}
+                {platform.name}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

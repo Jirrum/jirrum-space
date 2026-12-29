@@ -1,6 +1,6 @@
 # The hero
 
-Step 1 of 5 in [Setting up the Home page](README.md).
+Step 1 of 6 in [Setting up the Home page](README.md).
 
 ## What I did
 
@@ -19,7 +19,7 @@ Then I put my portrait in the new folder, as `src/assets/images/about/portrait.j
 
 ### The home page
 
-`src/pages/index.astro` puts the sections in order. For now there's only one:
+`src/pages/index.astro` puts the sections in order. In this step it only has the hero:
 
 ```astro
 ---
@@ -74,7 +74,7 @@ const card =
 
 ```astro
 <section id="introduction" class="scroll-mt-14">
-  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-20 lg:px-8 lg:py-24">
+  <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-16 pb-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-20 lg:px-8 lg:pt-24 lg:pb-16">
     <div>the text, buttons, numbers and note</div>
     <figure>the portrait</figure>
   </div>
@@ -84,6 +84,7 @@ const card =
 - `id="introduction"` lets a link jump to this section with `/#introduction`.
 - `scroll-mt-14` leaves space at the top when a link jumps here, so my sticky header doesn't cover the heading.
 - `max-w-6xl` and the `px-` classes give the hero the same width and side space as the header.
+- `pt-` is the space on top and `pb-` the space at the bottom. The bottom is smaller, because the [logo band](2-platforms.md) under the hero has its own border to separate them.
 - On wide screens, `lg:grid-cols-[minmax(0,1fr)_21rem]` makes two columns: the text takes the space that's left, and the portrait gets `21rem`. `minmax(0,1fr)` lets the text column get narrower than its longest word, so nothing pushes the page wider.
 - On phones and tablets there's one column.
 
