@@ -316,7 +316,7 @@ export const experience: Entry[] = [
       },
       {
         src: irSensor2024,
-        alt: 'An infrared sensor, a battery and a switch wired onto the lid of a can, a device I was building',
+        alt: 'My Automatic Disinfectant Spray: an infrared sensor, a battery and a switch wired onto the lid of a can',
       },
       {
         src: aidea2024,

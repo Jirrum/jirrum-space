@@ -1,0 +1,40 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  cover?: ImageMetadata;
+  alt?: string;
+  widths: number[];
+  sizes: string;
+  eager?: boolean;
+  zoom?: boolean;
+}
+
+const { cover, alt = '', widths, sizes, eager = false, zoom = false } = Astro.props;
+const motion = zoom && 'transition-transform duration-300 group-hover:scale-105';
+---
+
+{cover ? (
+  <Image
+    src={cover}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'}
+    class:list={['h-full w-full object-cover', motion]}
+  />
+) : (
+  <div
+    class:list={[
+      'relative flex h-full w-full items-center justify-center overflow-hidden bg-linear-to-br from-accent via-indigo-500 to-fuchsia-500',
+      motion,
+    ]}
+    aria-hidden="true"
+  >
+    <span class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-white/15" />
+    <span class="absolute -bottom-12 -left-12 h-28 w-28 rounded-full bg-white/10" />
+    <Icon name="heroicons:document-text" class="h-10 w-10 text-white" />
+  </div>
+)}

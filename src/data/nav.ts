@@ -4,5 +4,5 @@ export const links = [
   { href: '/courses', label: 'Courses' },
   { href: '/skills', label: 'Skills' },
   { href: '/experience', label: 'Experience' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/blog/', label: 'Blog' },
 ];

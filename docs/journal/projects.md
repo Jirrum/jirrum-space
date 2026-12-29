@@ -21,6 +21,25 @@ src/content/projects/
 
 The file name becomes the page address: `edica-drone.md` is `/projects/edica-drone/`.
 
+First I made the folders and files I need for the projects:
+
+```bash
+mkdir -p src/content/projects
+mkdir -p src/pages/projects
+touch src/lib/projects.ts
+touch src/pages/projects/index.astro
+touch "src/pages/projects/[project].astro"
+touch src/content/projects/social-media-prototype.md
+touch src/content/projects/oee-charge-system.md
+touch src/content/projects/edica-drone.md
+```
+
+- `src/content/projects/` holds the projects, one Markdown file each.
+- `src/pages/projects/` holds the list page and the page for each project.
+- The pictures go in `src/assets/images/projects/`, which I already made for the header.
+
+`src/content.config.ts` and `src/data/nav.ts` already exist, so I only added to them.
+
 ## Step 1: The projects collection
 
 In `src/content.config.ts` I added a third collection next to `lessons` and `courses`:

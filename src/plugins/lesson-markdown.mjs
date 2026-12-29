@@ -216,6 +216,7 @@ export const lessonCode = defineMdastPlugin({
 export const lessonBoxes = defineMdastPlugin({
   name: 'lesson-boxes',
   list(node, ctx) {
+    if (ctx.fileURL?.pathname.includes('/content/blog/')) return;
     if (ctx.parent(node)?.type === 'root') ctx.replaceNode(node, lessonList(node));
   },
   containerDirective(node, ctx) {

@@ -95,3 +95,20 @@
 .lesson-body strong {
   @apply font-semibold text-ink;
 }
+
+.post-body > ul,
+.post-body > ol {
+  @apply mt-4 space-y-2 pl-6 text-[17px] leading-8 text-ink/80;
+}
+.post-body > ul {
+  @apply list-disc;
+}
+.post-body > ol {
+  @apply list-decimal;
+}
+.post-body > :first-child {
+  @apply mt-0;
+}
+.post-body li::marker {
+  @apply text-muted;
+}

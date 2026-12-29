@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import Base from '../../layouts/Base.astro';
+import PostCover from '../../components/PostCover.astro';
+import portrait from '../../assets/images/about/portrait.jpg';
+import { author, formatDate, getPosts, postUrl, readingMinutes, type Post } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { post: post.id },
+    props: { post, others: posts.filter((other) => other.id !== post.id).slice(0, 5) },
+  }));
+}
+
+interface Props {
+  post: Post;
+  others: Post[];
+}
+
+const { post, others } = Astro.props;
+const { title, summary, date, tags, cover, coverAlt, draft } = post.data;
+const { Content, headings } = await render(post);
+const sections = headings.filter((heading) => heading.depth === 2);
+const first = sections[0]?.slug ?? '';
+const spy = `{
+  active: ${JSON.stringify(first)},
+  init() {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && (this.active = entry.target.id)),
+      { rootMargin: '0px 0px -70% 0px' },
+    );
+    document.querySelectorAll('.post-body > h2[id]').forEach((heading) => observer.observe(heading));
+  },
+}`;
+const heading = 'text-xs font-semibold tracking-wider text-ink uppercase';
+---
+
+<Base title={title} description={summary}>
+  <article class="mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 pt-10 text-xs text-muted lg:pt-16">
+      <a href="/blog/" class="transition-colors hover:text-ink">
+        Blog
+      </a>
+      <Icon name="heroicons:chevron-right-16-solid" class="h-3 w-3" aria-hidden="true" />
+      <span class="text-ink">{title}</span>
+    </nav>
+
+    <header class="mt-6 max-w-3xl">
+      {draft && (
+        <p class="mb-5 text-xs font-semibold text-accent">
+          Draft: only you can see this while running the site locally
+        </p>
+      )}
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted">
+        {tags.map((tag) => (
+          <span class="rounded-full bg-accent-soft px-2.5 py-1 font-semibold tracking-wide text-accent uppercase">
+            {tag}
+          </span>
+        ))}
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{readingMinutes(post)} min read</span>
+      </p>
+      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl">{title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-muted">{summary}</p>
+      <div class="mt-7 flex items-center gap-3">
+        <Image src={portrait} alt="" width={80} class="h-10 w-10 rounded-full object-cover" />
+        <div>
+          <p class="text-sm font-semibold text-ink">{author.name}</p>
+          <p class="text-xs text-muted">{author.role}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="mt-10 aspect-16/9 overflow-hidden lg:aspect-21/9">
+      <PostCover
+        cover={cover}
+        alt={coverAlt}
+        widths={[640, 1280, 1600]}
+        sizes="(min-width: 1152px) 1088px, 100vw"
+        eager
+      />
+    </div>
+
+    <div class="mt-12 lg:grid lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between lg:gap-12">
+      <div class="lesson-body post-body">
+        <Content />
+      </div>
+
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 space-y-10">
+          {sections.length > 0 && (
+            <nav aria-label="In this article" x-data={spy}>
+              <p class={heading}>In this article</p>
+              <ul class="mt-4 border-l border-border text-sm">
+                {sections.map((section) => (
+                  <li>
+                    <a
+                      href={`#${section.slug}`}
+                      x-bind:class={`active === ${JSON.stringify(section.slug)} ? 'border-accent text-accent' : 'border-transparent text-muted hover:text-ink'`}
+                      class="-ml-px block border-l-2 py-1.5 pl-4 leading-snug transition-colors"
+                    >
+                      {section.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+
+          {others.length > 0 && (
+            <nav aria-label="Keep reading">
+              <p class={heading}>Keep reading</p>
+              <ul class="mt-4 space-y-3 text-sm">
+                {others.map((other) => (
+                  <li>
+                    <a href={postUrl(other.id)} class="leading-snug text-muted transition-colors hover:text-ink">
+                      {other.data.title}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href="/blog/"
+                    class="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover"
+                  >
+                    All posts
+                    <Icon name="heroicons:arrow-up-right-16-solid" class="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+              </ul>
+            </nav>
+          )}
+        </div>
+      </aside>
+    </div>
+
+    <nav aria-label="More posts" class="mt-14 border-t border-border pt-8 lg:hidden">
+      <p class={heading}>Keep reading</p>
+      <ul class="mt-4 space-y-3 text-[15px]">
+        {others.map((other) => (
+          <li>
+            <a href={postUrl(other.id)} class="font-medium text-ink hover:text-accent">
+              {other.data.title}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a href="/blog/" class="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover">
+            All posts
+            <Icon name="heroicons:arrow-right-16-solid" class="h-4 w-4" aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </article>
+</Base>
