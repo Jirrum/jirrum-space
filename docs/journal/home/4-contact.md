@@ -65,12 +65,13 @@ Two blurred circles sit behind the content:
 
 ```astro
 <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-  <div class="absolute -top-16 -left-10 h-56 w-56 rounded-full bg-accent/20 blur-3xl"></div>
-  <div class="absolute -right-10 -bottom-20 h-64 w-64 rounded-full bg-fuchsia-400/15 blur-3xl"></div>
+  <div class="absolute -top-16 -left-10 h-56 w-56 rounded-full bg-accent/20 blur-3xl dark:bg-accent/35"></div>
+  <div class="absolute -right-10 -bottom-20 h-64 w-64 rounded-full bg-fuchsia-400/15 blur-3xl dark:bg-fuchsia-400/25"></div>
 </div>
 ```
 
 - `blur-3xl` blurs each circle so much it turns into a soft glow: blue in the top left, pink in the bottom right.
+- `dark:bg-accent/35` and `dark:bg-fuchsia-400/25` make the glow stronger in dark mode. The same colours that look bright on a light panel almost disappear on a dark one, so dark mode needs more of them.
 - Negative positions like `-top-16` push the circles partly outside the panel. `overflow-hidden` on the panel cuts off what sticks out.
 - `-z-10` puts the glow behind the text. It only works because the panel has `relative z-0`. Without `z-0`, the glow would go behind the whole page and you wouldn't see it.
 - `pointer-events-none` lets clicks pass through the glow, and `aria-hidden="true"` hides it from screen readers, because it's only decoration.
