@@ -17,6 +17,7 @@ import physics2021 from '../assets/images/experience/2021-physics.jpg';
 import books2021 from '../assets/images/experience/2021-books.jpg';
 import pages2021 from '../assets/images/experience/2021-handwritten-pages.jpg';
 import figma2021 from '../assets/images/experience/2021-figma-design.jpg';
+import carLanding2021 from '../assets/images/experience/2021-car-landing.jpg';
 import os2022 from '../assets/images/experience/2022.jpg';
 import assessment2022 from '../assets/images/experience/2022-post-assessment.jpg';
 import streaming2022 from '../assets/images/experience/2022-streaming-clone.jpg';
@@ -34,6 +35,7 @@ import network2024 from '../assets/images/experience/2024-packet-tracer.jpg';
 import messengerDev2024 from '../assets/images/experience/2024-messenger-dev.jpg';
 import irSensor2024 from '../assets/images/experience/2024-ir-sensor-device.jpg';
 import aidea2024 from '../assets/images/experience/2024-aidea.jpg';
+import jirrumSocial2024 from '../assets/images/experience/2024-jirrum-social.jpg';
 import highHonors2024 from '../assets/images/experience/2024-high-honors.jpg';
 import reportCard2024 from '../assets/images/experience/2024-report-card.jpg';
 import presenter2024 from '../assets/images/experience/2024-presenter-certificate.jpg';
@@ -44,6 +46,7 @@ import campus2025 from '../assets/images/experience/2025.jpg';
 import dataScience2025 from '../assets/images/experience/2025-data-science.jpg';
 import hydroxen2025 from '../assets/images/experience/2025-hydroxen.jpg';
 import faceTracker2025 from '../assets/images/experience/2025-mask-tracker.jpg';
+import blenderMugs2025 from '../assets/images/experience/2025-blender-mugs.jpg';
 import officeGroup2025 from '../assets/images/experience/2025-office-group.jpg';
 import passwordPost2025 from '../assets/images/experience/2025-password-leak-post.jpg';
 import training2025 from '../assets/images/experience/2025-training-passed.jpg';
@@ -212,6 +215,10 @@ export const experience: Entry[] = [
         src: figma2021,
         alt: 'A landing page I designed in Figma for an electric car brand, on my monitor',
       },
+      {
+        src: carLanding2021,
+        alt: 'A sports car landing page I designed in Figma, with a red convertible, three colour options and my colour palette beside it',
+      },
     ],
     items: [
       { title: 'Freelancer', detail: 'Worked both locally and internationally.' },
@@ -322,6 +329,10 @@ export const experience: Entry[] = [
         src: aidea2024,
         alt: 'Aidea V2, the AI chatbot our Grade 12 STEM group made, with example prompts to start a chat',
       },
+      {
+        src: jirrumSocial2024,
+        alt: 'Jirrum Social, the social media app I designed, shown on a laptop and two phones with the line “Let’s change the world”',
+      },
     ],
     items: [
       { title: 'Messenger Platform Creator', detail: 'Created my own messaging app.' },
@@ -398,6 +409,10 @@ export const experience: Entry[] = [
       {
         src: faceTracker2025,
         alt: 'My face tracker putting an Iron Man mask on my face and a glowing power effect on my open hand, with its code beside it',
+      },
+      {
+        src: blenderMugs2025,
+        alt: 'My 3D scene in Blender: three white Hall of Codes mugs on a table, one floating and one tipping over, lit by a pair of work lights',
       },
       { src: officeGroup2025, alt: 'A big group photo with my colleagues at our desks in a decorated office' },
       {
