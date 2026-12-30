@@ -51,6 +51,8 @@ I'm so grateful to be one of your biggest supporters, and I can't wait to see ho
 
 I made the post to congratulate you, not because I want to become famous… but because I'm so proud of you. I'm so happy that you commented on my post. I still can't believe… my post reached you.
 
+![Xian's comment on my post: “hala ano to” (“oh my, what is this”) followed by a lot of laughing](../../assets/images/blog/xian/comment.png)
+
 I'm hoping to have a conversation with you soon… I'm still too shy to introduce myself to you. I just want to say that I will leave the world of social media for 12 months to fulfill a promise to myself: to become a much better person… You are the reason why I want to climb higher, so one day I can reach the top and inspire a lot of people, just like you…
 
 I'm sorry I didn't ask permission to use your picture. Don't worry, I'm not doing this for fun or for engagement… Seeing you is so memorable to me.
