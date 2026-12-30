@@ -171,26 +171,41 @@ My photo with a caption, a short intro and four blue pills, then my languages an
 
 ### Now playing
 
-My Spotify playlist, embedded with an `iframe`:
+My Spotify playlist. It doesn't load until a visitor presses play. Spotify sets cookies as soon as its player loads, so this way only people who want the music get them:
 
 ```astro
-<div class="mt-5 overflow-hidden rounded-xl">
-  <iframe
-    src={playlist}
-    title="My Spotify playlist"
-    width="100%"
-    height="352"
-    loading="lazy"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-    class="block border-0 scheme-normal"
-  ></iframe>
+<div x-data="{ open: false }" class="mt-5 overflow-hidden rounded-xl">
+  <div x-show="!open" class="relative flex h-88 flex-col items-center justify-center gap-5 ... bg-[#121212] ...">
+    <Icon name="heroicons:musical-note" class="relative h-10 w-10 text-white/80" aria-hidden="true" />
+    <div class="relative">
+      <p class="text-lg font-semibold">My work playlist</p>
+      <p class="mt-1 text-xs text-white/60">Spotify loads only when you press play.</p>
+    </div>
+    <button type="button" x-on:click="open = true" class="... rounded-full bg-[#1ed760] ... text-black ...">
+      <Icon name="heroicons:play-solid" class="h-4 w-4" aria-hidden="true" />
+      Play my playlist
+    </button>
+  </div>
+  <template x-if="open">
+    <iframe
+      src={playlist}
+      title="My Spotify playlist"
+      width="100%"
+      height="352"
+      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      class="block border-0 scheme-normal"
+    ></iframe>
+  </template>
 </div>
 ```
 
-- An `iframe` shows another website inside my page. Spotify gives this code when I click **Share → Embed playlist**.
-- `title` tells screen readers what's inside the frame.
-- `loading="lazy"` only loads the player when someone scrolls near it, so the page opens faster.
-- `rounded-xl` matches the round corners Spotify draws on its player. This frame is the only round container in the section, because the player is round inside and I can't change that.
+- First a placeholder card: a music icon, a title and a green **Play my playlist** button. `h-88` is 352 pixels, the same height as the player, so nothing jumps when it opens.
+- `#121212` is the dark grey of Spotify's player, and `#1ed760` is Spotify's green, so the card looks like what replaces it.
+- `x-data="{ open: false }"` starts with the player closed. The button sets `open` to `true`.
+- `x-show="!open"` hides the card once it's open.
+- `<template x-if="open">` is different from `x-show`. `x-show` only hides something that's already on the page. `x-if` doesn't put the `iframe` on the page at all until `open` is `true`. That's what keeps Spotify from loading early.
+- An `iframe` shows another website inside my page. Spotify gives this code when I click **Share → Embed playlist**. `title` tells screen readers what's inside the frame.
+- `rounded-xl` matches the round corners Spotify draws on its player. This is the only round container in the section, because the player is round inside and I can't change that.
 - `scheme-normal` is explained in the mistakes below.
 
 ### By the numbers
@@ -205,6 +220,8 @@ The same `<dl>` pattern as the numbers in my hero, with the four `numbers` from 
 
 **"Multi-passionate" spilled out of its card on my Android phone.** On a phone the first two Impact cards sit side by side, so each one is only about 160 pixels wide. At `text-2xl`, "passionate" alone was wider than that. On my Windows laptop it looked fine, because the browser's phone view uses a different font than a real Android phone. The cards now use smaller text and padding on phones, `text-xl sm:text-2xl` and `p-4 sm:p-5`, and go back to the bigger size from `sm` up. Always check on a real phone too.
 
+**Lighthouse gave Best Practices only 77.** Lighthouse is the page test in Chrome DevTools. It found 2 third-party cookies and some warnings in the Issues panel, and all of them came from the Spotify player. "Third-party" means a cookie from another site, here `spotify.com`, set inside my page. At first the player had `loading="lazy"`, but that only waits until you scroll near it, and Lighthouse scrolls the whole page. Loading the player only after a click fixed it.
+
 **A thin white line around the Spotify player's corners.** My site tells the browser it's in dark mode (the `color-scheme` setting), but Spotify's page doesn't. When the two don't match, the browser paints a white background behind the player instead of leaving it see-through, and that white shows at the round corners. `scheme-normal` sets the player's `color-scheme` back to normal, so the two match and the white is gone. Any player I embed, like YouTube, can have the same problem on a dark site.
 
 ## How I checked
@@ -212,5 +229,5 @@ The same `<dl>` pattern as the numbers in my hero, with the four `numbers` from 
 - `npm run check` gave 0 errors, 0 warnings and 0 hints, and `npm run build` built the home page.
 - The header's About link scrolls to this section.
 - I checked the page in light and dark mode, on a wide screen and on a phone. On a phone every part stacks in one column.
-- The playlist loads and shows all five songs.
+- Before a click, the page has no Spotify cookies. After I press **Play my playlist**, the player loads and shows all five songs.
 - With reduced motion turned on, the panel shows right away instead of fading in.
