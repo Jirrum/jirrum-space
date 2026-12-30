@@ -23,10 +23,10 @@ site: 'https://www.jeromeedica.com',
 
 I put two new files in `public`, next to my `favicon.ico` and `favicon.svg`:
 
-- `og.png`: the preview picture, 1200 × 630 pixels, the size Facebook and Messenger use. I designed it myself: my portrait in a white frame, "Now Live", a short line about my site, my topics and my domain, on a bright blue-purple background, with my logo faint in the top-right corner.
+- `og.png`: the preview picture, 1200 × 630 pixels, the size Facebook and Messenger use. I designed it myself: my portrait in a white frame, "Now Live", a short line about my site, my topics and my domain, on the same blue as my logo (`#0065d2`), with my logo faint in the top-right corner.
 - `apple-touch-icon.png`: my logo at 180 × 180, for when someone saves my site to an iPhone home screen.
 
-![The link preview picture: my portrait, "Now Live", my topics and jeromeedica.com on a blue-purple background, with my logo faint behind them](../../public/og.png)
+![The link preview picture: my portrait, "Now Live", my topics and jeromeedica.com on my logo blue, with my logo faint behind them](../../public/og.png)
 
 Then I listed the icons in `<head>`:
 
