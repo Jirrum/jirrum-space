@@ -1,5 +1,5 @@
 export const intro =
-  'Self-taught engineer building elegant systems at the intersection of software, AI, and hardware: from facial recognition platforms to API gateways, across Laravel, robotics, and aerospace.';
+  'Self-taught engineer turning problems into systems across software, AI and hardware, from IoT and web apps to drones, and teaching what I learn in free courses.';
 
 export const focus = ['Full Stack', 'AI', 'Robotics', 'Aerospace'];
 
