@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import type { Entry } from '../data/experience';
 
@@ -10,6 +10,14 @@ interface Props {
 const { entry } = Astro.props;
 const ageText =
   typeof entry.age === 'number' ? `${entry.age} years old` : `${entry.age[0]} to ${entry.age[1]} years old`;
+const photos = Array.isArray(entry.images)
+  ? await Promise.all(
+      entry.images.map(async (image) => ({
+        ...image,
+        full: (await getImage({ src: image.src, width: Math.min(image.src.width, 1600) })).src,
+      })),
+    )
+  : [];
 ---
 
 <section id={entry.id} class="relative scroll-mt-28 lg:scroll-mt-19">
@@ -48,46 +56,30 @@ const ageText =
         <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
       </div>
     ) : (
-      entry.images && (
+      photos.length > 0 && (
         <div class="mt-5 flex flex-wrap gap-3">
-          {entry.images.map((image) => (
-            <div x-data>
-              <button
-                type="button"
-                x-on:click="$refs.dialog.showModal()"
-                class="relative block cursor-zoom-in transition-opacity hover:opacity-80"
+          {photos.map((image) => (
+            <button
+              type="button"
+              data-photo={image.full}
+              data-alt={image.alt}
+              class="relative block cursor-zoom-in transition-opacity hover:opacity-80"
+            >
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={448}
+                class="h-32 w-56 object-cover object-top ring-1 ring-border"
+              />
+              <span
+                class="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-medium text-white"
+                aria-hidden="true"
               >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={448}
-                  class="h-32 w-56 object-cover object-top ring-1 ring-border"
-                />
-                <span
-                  class="absolute right-2 bottom-2 flex items-center gap-1 rounded-full bg-black/70 px-2 py-0.5 text-xs font-medium text-white"
-                  aria-hidden="true"
-                >
-                  <Icon name="heroicons:magnifying-glass-plus" class="h-3.5 w-3.5" aria-hidden="true" />
-                  View
-                </span>
-                <span class="sr-only">Open the photo</span>
-              </button>
-              <dialog
-                x-ref="dialog"
-                x-on:click="if ($event.target === $el) $el.close()"
-                class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
-              >
-                <Image src={image.src} alt={image.alt} class="max-h-[90dvh] w-auto max-w-[90vw]" />
-                <button
-                  type="button"
-                  x-on:click="$refs.dialog.close()"
-                  class="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-black/80"
-                >
-                  <Icon name="heroicons:x-mark" class="h-5 w-5" aria-hidden="true" />
-                  <span class="sr-only">Close the photo</span>
-                </button>
-              </dialog>
-            </div>
+                <Icon name="heroicons:magnifying-glass-plus" class="h-3.5 w-3.5" aria-hidden="true" />
+                View
+              </span>
+              <span class="sr-only">Open the photo</span>
+            </button>
           ))}
         </div>
       )

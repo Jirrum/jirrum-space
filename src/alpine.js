@@ -71,6 +71,21 @@ export default (Alpine) => {
     },
   }));
 
+  Alpine.data('photoViewer', () => ({
+    src: '',
+    alt: '',
+
+    init() {
+      document.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-photo]');
+        if (!button) return;
+        this.src = button.dataset.photo;
+        this.alt = button.dataset.alt;
+        this.$root.showModal();
+      });
+    },
+  }));
+
   Alpine.data('search', () => ({
     open: false,
     query: '',

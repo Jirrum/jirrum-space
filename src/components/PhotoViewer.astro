@@ -1,0 +1,22 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<dialog
+  x-data="photoViewer"
+  x-on:click="if ($event.target === $el) $el.close()"
+  x-on:close="src = ''"
+  class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+>
+  <template x-if="src">
+    <img x-bind:src="src" x-bind:alt="alt" class="max-h-[90dvh] w-auto max-w-[90vw]" />
+  </template>
+  <button
+    type="button"
+    x-on:click="$root.close()"
+    class="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-black/80"
+  >
+    <Icon name="heroicons:x-mark" class="h-5 w-5" aria-hidden="true" />
+    <span class="sr-only">Close the photo</span>
+  </button>
+</dialog>

@@ -397,7 +397,7 @@ Without that, the highlight would jump through every year the page scrolls past 
 
 ### Step 6: Photos on the cards
 
-A chapter can have one or more photos, like a certificate, shown as small thumbnails side by side under its items. Clicking one opens that photo big in a pop-up.
+A chapter can have one or more photos, like a certificate, shown as small thumbnails side by side under its items. Clicking one opens that photo big in a pop-up. The whole page shares **one** pop-up, which I explain at the end of this step.
 
 **The files.** My photos go in their own folder:
 
@@ -440,9 +440,28 @@ images: [
 **The card.** `TimelineItem.astro` imports two new things at the top:
 
 ```js
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 ```
+
+Under them, I make the big version of each photo for the pop-up:
+
+```js
+const photos = Array.isArray(entry.images)
+  ? await Promise.all(
+      entry.images.map(async (image) => ({
+        ...image,
+        full: (await getImage({ src: image.src, width: Math.min(image.src.width, 1600) })).src,
+      })),
+    )
+  : [];
+```
+
+- `Array.isArray` checks that `images` is a list, not `'pending'` or missing. Otherwise `photos` is an empty list.
+- `getImage` asks Astro for a compressed copy of the photo and gives back its address, `.src`.
+- `Math.min(image.src.width, 1600)` keeps a photo's own width, but never more than 1600 pixels. The pop-up is at most 90% of the screen, so a bigger file would only be slower to load.
+- `...image` keeps `src` and `alt`, and `full` is added next to them.
+- `Promise.all` waits until every photo is ready.
 
 The photos go after the list of items and above the scores. The card checks which kind of `images` the chapter has:
 
@@ -453,10 +472,10 @@ The photos go after the list of items and above the scores. The card checks whic
     <p class="text-xs text-muted">Jirrum is preparing a photo for this chapter.</p>
   </div>
 ) : (
-  entry.images && (
+  photos.length > 0 && (
     <div class="mt-5 flex flex-wrap gap-3">
-      {entry.images.map((image) => (
-        <div x-data>...</div>
+      {photos.map((image) => (
+        <button ...>...</button>
       ))}
     </div>
   )
@@ -465,17 +484,16 @@ The photos go after the list of items and above the scores. The card checks whic
 
 - `condition ? A : B` means "if the condition is true, show A, otherwise B".
 - `'pending'` shows a dashed box with a Heroicon and a short note, the same size as a photo (`h-32 w-56`).
-- Otherwise, `entry.images &&` shows the photos only when the chapter has some. Chapters with no `images` show nothing.
-- `entry.images.map((image) => ...)` makes one thumbnail for each photo in the list, and calls the current one `image`.
+- Otherwise, `photos.length > 0 &&` shows the photos only when the chapter has some. Chapters with no `images` show nothing.
+- `photos.map((image) => ...)` makes one thumbnail for each photo in the list, and calls the current one `image`.
 - `flex flex-wrap gap-3` puts the thumbnails side by side with a small gap. When there isn't room, the next one moves to a new line. On a wide window three fit in a row, and on a phone each one gets its own line.
-- Each photo gets its own `<div x-data>`, so each thumbnail has its own pop-up.
-
-**The thumbnail** is a button inside that `<div>`, so I can click it to see the photo bigger:
+  **The thumbnail** is a button, so I can click it to see the photo bigger:
 
 ```astro
 <button
   type="button"
-  x-on:click="$refs.dialog.showModal()"
+  data-photo={image.full}
+  data-alt={image.alt}
   class="relative block cursor-zoom-in transition-opacity hover:opacity-80"
 >
   <Image src={image.src} alt={image.alt} width={448} class="h-32 w-56 object-cover object-top ring-1 ring-border" />
@@ -490,26 +508,29 @@ The photos go after the list of items and above the scores. The card checks whic
 </button>
 ```
 
+- `data-photo` holds the address of the big photo, and `data-alt` its description. The button doesn't open anything by itself. The pop-up reads these two values when it sees the click.
 - `<Image />` comes from `astro:assets`. Astro resizes and compresses the photo when it builds the site, and the browser only loads it when I scroll near it.
 - The thumbnail is a wide box, `h-32 w-56` (128 × 224px). `object-cover` fills the box without stretching the photo, and `object-top` keeps its top part. On my certificate that's the logo and the title, which are big enough to read even this small. The pop-up still shows the whole page.
 - `width={448}` makes the file twice the width it shows on the page, so it stays sharp on high-resolution screens.
 - The "View" label tells visitors the photo opens, also on phones, where there's no hover. It sits in the corner with `absolute right-2 bottom-2`, which works because the button is `relative`. Its dark background (`bg-black/70`) keeps the white text readable on a white photo.
 - Screen readers skip "View" (`aria-hidden="true"`) and read "Open the photo" from the `sr-only` text instead, so they don't hear both.
 - `cursor-zoom-in` shows a magnifying glass cursor on a computer.
-- `x-data` with no value turns the `<div>` into a small Alpine component, so `$refs` works inside it. `$refs` only looks inside its own component, so each button opens the pop-up next to it, never another photo's.
 
-**The pop-up** is a `<dialog>`, an HTML element made for pop-ups. The browser already handles the hard parts, like Escape and keyboard focus, so I don't write that code myself:
+**The pop-up** lives in its own file, `src/components/PhotoViewer.astro`, and `experience.astro` puts it once at the bottom of the page with `<PhotoViewer />`. It's a `<dialog>`, an HTML element made for pop-ups. The browser already handles the hard parts, like Escape and keyboard focus, so I don't write that code myself:
 
 ```astro
 <dialog
-  x-ref="dialog"
+  x-data="photoViewer"
   x-on:click="if ($event.target === $el) $el.close()"
+  x-on:close="src = ''"
   class="m-auto bg-transparent p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
 >
-  <Image src={image.src} alt={image.alt} class="max-h-[90dvh] w-auto max-w-[90vw]" />
+  <template x-if="src">
+    <img x-bind:src="src" x-bind:alt="alt" class="max-h-[90dvh] w-auto max-w-[90vw]" />
+  </template>
   <button
     type="button"
-    x-on:click="$refs.dialog.close()"
+    x-on:click="$root.close()"
     class="absolute top-3 right-3 rounded-full bg-black/60 p-1.5 text-white transition-colors hover:bg-black/80"
   >
     <Icon name="heroicons:x-mark" class="h-5 w-5" aria-hidden="true" />
@@ -518,12 +539,32 @@ The photos go after the list of items and above the scores. The card checks whic
 </dialog>
 ```
 
-- `x-ref="dialog"` gives it a name, so the thumbnail can find it with `$refs.dialog`.
-- `showModal()` opens it on top of the whole page. The browser also closes it when I press Escape, and keeps the keyboard focus inside it while it's open.
 - `x-on:click` closes it when I click the dark area around the photo. That area is the `<dialog>` itself (`$el`), so a click on the photo or the button doesn't close it.
+- `x-on:close` empties `src` whenever the pop-up closes, by Escape, the ✕ or a click outside. Then `<template x-if="src">` removes the photo, so the next one never flashes the old photo first.
+- `$root` is the `<dialog>`, so the ✕ button closes it.
 - `backdrop:` styles the area behind the pop-up: dark (`bg-black/80`) and blurred.
-- The big `<Image />` has no `height`, so it keeps the photo's full size. `max-h-[90dvh]` and `max-w-[90vw]` keep it inside the screen.
+- `max-h-[90dvh]` and `max-w-[90vw]` keep the photo inside the screen.
 - `m-auto` centres the pop-up. Tailwind removes the browser's default margin, so I add it back.
+
+**The logic** is `Alpine.data('photoViewer', ...)` in `src/alpine.js`:
+
+```js
+init() {
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-photo]');
+    if (!button) return;
+    this.src = button.dataset.photo;
+    this.alt = button.dataset.alt;
+    this.$root.showModal();
+  });
+},
+```
+
+- It listens to **every** click on the page, once. `closest('[data-photo]')` checks if the click was on a thumbnail, or inside one, like on its "View" label. Any other click is ignored.
+- `dataset.photo` and `dataset.alt` read the button's `data-photo` and `data-alt`.
+- `showModal()` opens the pop-up on top of the whole page. The browser closes it when I press Escape, keeps the keyboard focus inside it, and puts the focus back on the thumbnail when it closes.
+
+**Why one pop-up.** At first, every thumbnail had its own `<div x-data>` with its own `<dialog>` and a second, big `<Image />` inside. With more than 60 photos, that was 60 Alpine components to start and over 1,600 elements on the page. Lighthouse on a phone gave the page about 71 for Performance, with a Total Blocking Time of 710 ms, because the browser was busy starting all of them. With one shared pop-up, the page has about 1,200 elements and only one photo component, and my local Lighthouse runs went from 85 to between 93 and 98.
 
 ## How I checked
 
@@ -535,7 +576,7 @@ I ran `npm run build` and `npm run check`, with no errors. Then I ran `npm run d
 - On a wide window, the sidebar highlights the year I'm reading as I scroll, and clicking a year jumps to it.
 - On a phone-sized window, the sidebar is hidden and the cards take the full width.
 - My 2016 – 2021 card shows the top of my certificate with a "View" label, and the cards with `'pending'`, like 2017, show the dashed box.
-- Clicking the certificate opens it big. The ✕ button, Escape and a click outside the photo all close it.
+- Clicking the certificate opens it big. The ✕ button, Escape and a click outside the photo all close it, and the focus goes back to the thumbnail.
 - My 2023 card shows two photos side by side on a wide window and one under the other on a phone. Each "View" opens its own photo.
 - My 2025 – 2026 card has six photos, so on a wide window they make two rows of three.
 - The cards fade in as I scroll down.
