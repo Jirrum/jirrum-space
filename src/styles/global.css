@@ -11,9 +11,10 @@
   --color-muted: oklch(51% 0.014 264);
   --color-border: oklch(92% 0.006 264);
   --color-surface: oklch(98% 0.002 264);
-  --color-accent: oklch(59.5% 0.196 254);
-  --color-accent-hover: oklch(52% 0.19 254);
+  --color-accent: oklch(54% 0.196 254);
+  --color-accent-hover: oklch(47% 0.18 254);
   --color-accent-soft: oklch(94% 0.03 254);
+  --color-accent-fill: oklch(52% 0.19 254);
 
   --animate-marquee: marquee 50s linear infinite;
 

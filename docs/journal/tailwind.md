@@ -80,6 +80,7 @@ Normally `dark:` classes follow the computer's dark mode setting. This line chan
 
 - `--color-bg` gives me `bg-bg`, `text-bg`, `border-bg` and so on.
 - `--color-ink` is the main text colour, `--color-muted` the softer text, `--color-accent` the blue for links and buttons.
+- `--color-accent-fill` is a darker blue, only for filled backgrounds with white text on top, like my JS square and the active filter pill. My normal blue is too light behind small white text. See [Getting a perfect Lighthouse score](lighthouse.md).
 - `--font-sans` sets the default font. `--font-apple` gives me a `font-apple` class.
 
 The colours use `oklch(lightness chroma hue)`. The first number is how light the colour is, so making a darker or lighter version is just changing that number.

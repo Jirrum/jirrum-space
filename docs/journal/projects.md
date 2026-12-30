@@ -194,7 +194,7 @@ const label = year ? `${type} · ${year}` : type;
         class:list={[
           '...',
           i === 0
-            ? 'bg-accent text-white hover:bg-accent-hover'
+            ? 'bg-accent-fill text-white hover:bg-accent-fill/90'
             : 'border border-accent text-accent hover:bg-accent-soft',
         ]}
       >

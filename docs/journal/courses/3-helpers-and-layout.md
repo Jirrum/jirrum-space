@@ -134,7 +134,7 @@ const { course, current } = Astro.props;
 
 const link =
   'block px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none';
-const on = 'bg-accent-soft font-medium text-accent';
+const on = 'bg-accent-soft font-medium text-accent-hover';
 const off = 'text-muted hover:text-ink';
 ---
 ```
@@ -172,7 +172,7 @@ The list itself:
           aria-current={current === lesson.id ? 'page' : undefined}
           class:list={[link, current === lesson.id ? on : off]}
         >
-          <span class="mr-2 font-mono text-xs opacity-60">{pad(lesson.data.order)}</span>
+          <span class="mr-2 font-mono text-xs">{pad(lesson.data.order)}</span>
           {lesson.data.title}
         </a>
       </li>

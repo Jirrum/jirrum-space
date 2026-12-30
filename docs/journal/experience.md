@@ -288,7 +288,7 @@ On a small screen, the sidebar is hidden (`hidden lg:block`) and the timeline ta
           <a
             href={`#${e.id}`}
             x-on:click={`select('${e.id}')`}
-            x-bind:class={`active === '${e.id}' ? 'bg-accent-soft font-medium text-accent' : 'text-muted hover:text-ink'`}
+            x-bind:class={`active === '${e.id}' ? 'bg-accent-soft font-medium text-accent-hover' : 'text-muted hover:text-ink'`}
             x-bind:aria-current={`active === '${e.id}' ? 'true' : null`}
             class="block px-3 py-1.5 text-sm transition-colors"
           >
