@@ -16,12 +16,22 @@ const projects = (await getProjects()).slice(0, 3);
 >
   <nav class="mx-auto flex h-11 max-w-6xl items-center justify-between px-4 text-xs text-ink sm:px-6 lg:px-8">
     <a href="/" class="flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight">
-      <span
-        class="flex h-6 w-6 items-center justify-center bg-accent-fill text-[11px] font-bold tracking-tight text-white"
-        aria-hidden="true"
-      >
-        JS
-      </span>
+      <svg viewBox="0 0 64 64" class="h-6 w-6 shrink-0" aria-hidden="true">
+        <rect width="64" height="64" class="fill-accent-fill" />
+        <ellipse
+          cx="32"
+          cy="32"
+          rx="27"
+          ry="11"
+          fill="none"
+          stroke="#fff"
+          stroke-opacity=".35"
+          stroke-width="2.5"
+          transform="rotate(-30 32 32)"
+        />
+        <path d="M42 14V38A11 11 0 0 1 20 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+        <circle cx="55.4" cy="18.5" r="3.5" fill="#fff" />
+      </svg>
       Jirrum Space
     </a>
 

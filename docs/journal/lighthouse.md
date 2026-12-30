@@ -24,7 +24,7 @@ I didn't want to darken my main blue. It's used for links and labels on dark bac
 
 Then I used it everywhere white text sits on blue:
 
-- The JS square in `Header.astro`: `bg-accent-fill text-white`.
+- The square behind my logo in `Header.astro`: `fill-accent-fill`, with the white J on top.
 - The active filter pill in `src/pages/blog/index.astro`: `'bg-accent-fill text-white'`.
 - The **Lifelong learner** card in `About.astro`. Its small text went from `text-white/80` and `text-white/85` to `text-white/90`, because see-through white is less white. At 80% it was only 4.1:1.
 - The **Start course** button and a project's main link. Their hover is `hover:bg-accent-fill/90`. My old hover, `bg-accent-hover`, turns lighter in dark mode, so white text on it would fail again.

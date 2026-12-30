@@ -4,7 +4,7 @@
 
 Two things were missing from my site:
 
-- **Google still showed the Astro icon** next to my site, even though my tab icon was my blue JS square.
+- **Google still showed the Astro icon** next to my site, even though my tab icon was my own logo.
 - **Links had no preview.** When I sent `jeromeedica.com` in Messenger, it showed only the address, with no picture or title.
 
 Both are fixed in `<head>` in `src/layouts/Base.astro`, the layout every page uses, so every page gets them at once.
@@ -24,9 +24,9 @@ site: 'https://www.jeromeedica.com',
 I put two new files in `public`, next to my `favicon.ico` and `favicon.svg`:
 
 - `og.png`: the preview picture, 1200 × 630 pixels, the size Facebook and Messenger use.
-- `apple-touch-icon.png`: my JS square at 180 × 180, for when someone saves my site to an iPhone home screen.
+- `apple-touch-icon.png`: my logo at 180 × 180, for when someone saves my site to an iPhone home screen.
 
-![The link preview picture: my JS mark, my headline, my job title, my domain and my portrait](../../public/og.png)
+![The link preview picture: my logo, my headline, my job title, my domain and my portrait](../../public/og.png)
 
 Then I listed the icons in `<head>`:
 

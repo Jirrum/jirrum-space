@@ -139,7 +139,37 @@ I gave the header classes so it looks like a real navigation bar (shortened, wit
 - `z-50` puts it above the rest of the page.
 - `bg-surface/80` is my `--color-surface` colour from the `@theme` block in `src/styles/global.css`, at 80% opacity. It is a very light grey in light mode and a dark grey in dark mode. `backdrop-blur-md` blurs whatever scrolls behind it.
 
-Inside the `<nav>` I put the name of my website, "Jirrum Space", on the left, after a small blue square with "JS" in it. The same square is the icon on the browser tab (`public/favicon.svg`). "Jirrum" is my nickname. The square is `aria-hidden="true"`, so screen readers only read the name. Clicking it goes back to the home page (`href="/"`). Then I put the links in the middle, and the search button, the "Get in touch" button and the menu button on the right. `justify-between` pushes them apart.
+Inside the `<nav>` I put the name of my website, "Jirrum Space", on the left, after my logo: a blue square with a white **J** and a planet orbiting it, where the planet is also the dot of the "j". The same logo is the icon on the browser tab (`public/favicon.svg`). "Jirrum" is my nickname. The logo is `aria-hidden="true"`, so screen readers only read the name. Clicking it goes back to the home page (`href="/"`). Then I put the links in the middle, and the search button, the "Get in touch" button and the menu button on the right. `justify-between` pushes them apart.
+
+My logo is an SVG drawn right in the header, not a picture file:
+
+```astro
+<svg viewBox="0 0 64 64" class="h-6 w-6 shrink-0" aria-hidden="true">
+  <rect width="64" height="64" class="fill-accent-fill" />
+  <ellipse
+    cx="32"
+    cy="32"
+    rx="27"
+    ry="11"
+    fill="none"
+    stroke="#fff"
+    stroke-opacity=".35"
+    stroke-width="2.5"
+    transform="rotate(-30 32 32)"
+  />
+  <path d="M42 14V38A11 11 0 0 1 20 38" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" />
+  <circle cx="55.4" cy="18.5" r="3.5" fill="#fff" />
+</svg>
+```
+
+- `viewBox="0 0 64 64"` means I draw on a 64 × 64 grid. `h-6 w-6` then shrinks it to 24 pixels, and it stays sharp at any size.
+- `rect` is the blue square. `fill-accent-fill` uses my darker blue, so white on it is easy to read.
+- `ellipse` is the orbit, tilted with `rotate(-30 32 32)`. It's see-through white (`stroke-opacity=".35"`), so it stays behind the J.
+- `path` draws the J with one thick line: `M42 14` starts at the top, `V38` goes straight down, and `A11 11 0 0 1 20 38` curves to the left to make the hook. `stroke-linecap="round"` rounds both ends.
+- `circle` is the planet. It sits on the orbit, right where the dot of a lowercase "j" would be.
+- The letter is drawn with lines, not typed with a font, so it looks the same on every device.
+
+`public/favicon.svg` is the same drawing with the colour written as `#0065d2`, because a favicon can't use my Tailwind classes. I made `favicon.ico` (16, 32 and 48 pixels) and `apple-touch-icon.png` (180 pixels) from it.
 
 The search button is only there for now. It does nothing yet, because I will build the search in a later step and write about it there.
 
