@@ -203,6 +203,8 @@ The same `<dl>` pattern as the numbers in my hero, with the four `numbers` from 
 
 **The blue pills were hard to read in light mode.** They first used `text-accent` on `bg-accent-soft`. I checked the contrast, which is how different the text and background colours are. Small text needs at least 4.5 to be easy to read, and these were only 3.42 in light mode. I switched the text to `text-accent-hover`, the second blue in my theme. It's darker in light mode and lighter in dark mode, so it reads better in both: 4.64 and 5.69. My blog's tag pills and "Latest" pill had the same problem, so I changed them too.
 
+**"Multi-passionate" spilled out of its card on my Android phone.** On a phone the first two Impact cards sit side by side, so each one is only about 160 pixels wide. At `text-2xl`, "passionate" alone was wider than that. On my Windows laptop it looked fine, because the browser's phone view uses a different font than a real Android phone. The cards now use smaller text and padding on phones, `text-xl sm:text-2xl` and `p-4 sm:p-5`, and go back to the bigger size from `sm` up. Always check on a real phone too.
+
 **A thin white line around the Spotify player's corners.** My site tells the browser it's in dark mode (the `color-scheme` setting), but Spotify's page doesn't. When the two don't match, the browser paints a white background behind the player instead of leaving it see-through, and that white shows at the round corners. `scheme-normal` sets the player's `color-scheme` back to normal, so the two match and the white is gone. Any player I embed, like YouTube, can have the same problem on a dark site.
 
 ## How I checked

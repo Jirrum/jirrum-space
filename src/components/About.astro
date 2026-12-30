@@ -42,7 +42,7 @@ const chip = 'rounded-full border border-border px-3 py-1 text-xs text-ink';
         </h2>
 
         <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <div class:list={['flex flex-col justify-between gap-6 p-5', glass]}>
+          <div class:list={['flex flex-col justify-between gap-6 p-4 sm:p-5', glass]}>
             <ul class="flex flex-wrap gap-1.5">
               {focus.map((item) => (
                 <li class="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-ink ring-1 ring-border dark:bg-white/10 dark:ring-white/10">
@@ -51,15 +51,15 @@ const chip = 'rounded-full border border-border px-3 py-1 text-xs text-ink';
               ))}
             </ul>
             <div>
-              <p class="text-2xl font-semibold text-ink">Multi-passionate</p>
+              <p class="text-xl font-semibold text-ink sm:text-2xl">Multi-passionate</p>
               <p class="mt-0.5 text-xs text-muted">Many passions, one belief: anything is possible.</p>
             </div>
           </div>
 
-          <div class="flex flex-col justify-between gap-6 bg-accent p-5 text-white shadow-sm">
+          <div class="flex flex-col justify-between gap-6 bg-accent p-4 sm:p-5 text-white shadow-sm">
             <p class="text-xs font-medium tracking-wide text-white/80 uppercase">Self-taught</p>
             <div>
-              <p class="text-2xl leading-tight font-semibold">Lifelong learner</p>
+              <p class="text-xl leading-tight font-semibold sm:text-2xl">Lifelong learner</p>
               <p class="mt-1 text-xs text-white/85">Project-driven learning, from first principles to production.</p>
             </div>
           </div>
@@ -74,7 +74,7 @@ const chip = 'rounded-full border border-border px-3 py-1 text-xs text-ink';
             />
             <div class="absolute inset-0 bg-black/55"></div>
             <div class="absolute inset-0 bg-linear-to-t from-black/70 to-transparent"></div>
-            <div class="relative flex h-full flex-col justify-between gap-6 p-5 text-white">
+            <div class="relative flex h-full flex-col justify-between gap-6 p-4 text-white sm:p-5">
               <p class="text-xs font-medium tracking-wide text-white/70 uppercase">Science fairs</p>
               <div>
                 <p class="text-3xl font-semibold">2×</p>
@@ -85,7 +85,7 @@ const chip = 'rounded-full border border-border px-3 py-1 text-xs text-ink';
             </div>
           </div>
 
-          <div class:list={['col-span-2 flex flex-col justify-between gap-6 p-5 sm:col-span-1', glass]}>
+          <div class:list={['col-span-2 flex flex-col justify-between gap-6 p-4 sm:col-span-1 sm:p-5', glass]}>
             <p class="text-xs font-medium tracking-wide text-muted uppercase">Hall of Fame</p>
             <div>
               <p class="text-3xl font-semibold text-ink">#1</p>
