@@ -171,7 +171,7 @@ My logo is an SVG drawn right in the header, not a picture file:
 
 `public/favicon.svg` is the same drawing with the colour written as `#0065d2`, because a favicon can't use my Tailwind classes. I made `favicon.ico` (16, 32 and 48 pixels) and `apple-touch-icon.png` (180 pixels) from it.
 
-The search button is only there for now. It does nothing yet, because I will build the search in a later step and write about it there.
+The search button opens my site search. It sends an `open-search` event with `$dispatch`, and the search box listens for it. I wrote how the search works in [search.md](search.md).
 
 The links use `hidden md:flex`: they are hidden on small screens and show from the `md` size (768px wide) and up.
 

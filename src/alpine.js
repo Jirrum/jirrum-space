@@ -71,6 +71,61 @@ export default (Alpine) => {
     },
   }));
 
+  Alpine.data('search', () => ({
+    open: false,
+    query: '',
+    active: 0,
+    items: [],
+
+    init() {
+      this.items = JSON.parse(this.$refs.index.textContent);
+      this.$watch('query', () => (this.active = 0));
+    },
+
+    get results() {
+      const words = this.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      if (!words.length) return this.items.filter((item) => item.start);
+      const score = (item) => {
+        const title = item.title.toLowerCase();
+        if (title.startsWith(words[0])) return 2;
+        return words.some((word) => title.includes(word)) ? 1 : 0;
+      };
+      return this.items
+        .filter((item) => words.every((word) => item.find.includes(word)))
+        .map((item) => ({ item, rank: score(item) }))
+        .sort((a, b) => b.rank - a.rank)
+        .map(({ item }) => item);
+    },
+
+    show() {
+      this.open = true;
+      this.query = '';
+      this.active = 0;
+      document.documentElement.style.overflow = 'hidden';
+      this.$nextTick(() => this.$refs.input.focus());
+    },
+
+    hide() {
+      this.open = false;
+      document.documentElement.style.overflow = '';
+    },
+
+    move(step) {
+      const total = this.results.length;
+      if (!total) return;
+      this.active = (this.active + step + total) % total;
+      this.$nextTick(() =>
+        document.getElementById(`search-option-${this.active}`)?.scrollIntoView({ block: 'nearest' }),
+      );
+    },
+
+    go(item) {
+      if (!item) return;
+      this.hide();
+      window.location.href = item.href;
+    },
+  }));
+
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {

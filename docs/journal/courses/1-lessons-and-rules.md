@@ -49,7 +49,7 @@ Gemini keeps nothing between calls. ...
 - `order` is the lesson's position inside its course: 1, 2, 3 and so on.
 - `minutes` is a number, not "15 minutes". That way the course card can add up the times of all its lessons later.
 - `needs` is a **list** of what to have ready before the lesson: each line that starts with `- ` is one item.
-- `searchHint` and `keywords` are for the site search, which comes later. They are optional, so a lesson can leave them out.
+- `searchHint` and `keywords` are for the [site search](../search.md). `searchHint` replaces the summary under the lesson's name in the results, and `keywords` are extra words that find the lesson. They are optional, so a lesson can leave them out.
 - If a value contains `: `, it must be in quotes. Otherwise YAML reads it as another name and value.
 
 **The lesson body** is plain Markdown (`##` headings, lists, tables, links, pictures) plus two special parts.

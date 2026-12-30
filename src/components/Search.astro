@@ -1,0 +1,102 @@
+---
+import { Icon } from 'astro-icon/components';
+import { getSearchItems } from '../lib/search';
+
+const items = JSON.stringify(await getSearchItems()).replace(/</g, '\\u003c');
+---
+
+<div
+  x-data="search"
+  x-on:open-search.window="show()"
+  x-on:keydown.ctrl.k.window.prevent="open ? hide() : show()"
+  x-on:keydown.meta.k.window.prevent="open ? hide() : show()"
+>
+  <script is:inline type="application/json" x-ref="index" set:html={items} />
+  <div
+    x-show="open"
+    x-cloak
+    x-transition:enter="transition duration-150 ease-out"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition duration-100 ease-in"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    x-on:click.self="hide()"
+    x-on:keydown.escape.window="hide()"
+    class="fixed inset-0 z-60 flex items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm"
+  >
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search"
+      class="flex max-h-[70vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl"
+    >
+      <div class="flex items-center gap-3 border-b border-border px-4">
+        <Icon name="heroicons:magnifying-glass" class="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+        <input
+          x-ref="input"
+          x-model="query"
+          x-on:keydown.down.prevent="move(1)"
+          x-on:keydown.up.prevent="move(-1)"
+          x-on:keydown.enter.prevent="go(results[active])"
+          type="search"
+          role="combobox"
+          aria-label="Search the site"
+          aria-controls="search-results"
+          aria-expanded="true"
+          aria-autocomplete="list"
+          x-bind:aria-activedescendant="results.length ? `search-option-${active}` : null"
+          placeholder="Search sections, posts, courses and projects"
+          autocomplete="off"
+          spellcheck="false"
+          class="h-14 w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+        />
+        <button
+          type="button"
+          x-on:click="hide()"
+          class="shrink-0 rounded-md border border-border px-1.5 py-0.5 text-[10px] font-medium text-muted transition-colors hover:text-ink"
+        >
+          Esc
+        </button>
+      </div>
+
+      <ul id="search-results" role="listbox" aria-label="Results" class="flex-1 overflow-y-auto p-2">
+        <template x-for="(item, i) in results" x-bind:key="item.href">
+          <li
+            x-bind:id="`search-option-${i}`"
+            role="option"
+            x-bind:aria-selected="(i === active).toString()"
+            x-on:mousemove="active = i"
+            x-on:click="go(item)"
+            x-bind:class="i === active ? 'bg-accent-soft' : ''"
+            class="flex cursor-pointer items-center justify-between gap-4 rounded-xl px-3 py-2.5"
+          >
+            <div class="min-w-0">
+              <p x-text="item.title" class="truncate text-sm font-semibold text-ink"></p>
+              <p x-text="item.text" class="truncate text-xs text-muted"></p>
+            </div>
+            <span
+              x-text="item.type"
+              class="shrink-0 text-[10px] font-semibold tracking-wider text-muted uppercase"
+            ></span>
+          </li>
+        </template>
+        <li x-show="!results.length" class="px-3 py-10 text-center text-sm text-muted">
+          No results for “<span x-text="query"></span>”
+        </li>
+      </ul>
+
+      <div class="hidden items-center gap-5 border-t border-border px-4 py-2.5 text-[11px] text-muted sm:flex">
+        <span class="flex items-center gap-1">
+          <Icon name="heroicons:arrows-up-down" class="h-3.5 w-3.5" aria-hidden="true" />
+          Navigate
+        </span>
+        <span class="flex items-center gap-1">
+          <Icon name="heroicons:arrow-uturn-left" class="h-3.5 w-3.5" aria-hidden="true" />
+          Open
+        </span>
+        <span>Esc Close</span>
+      </div>
+    </div>
+  </div>
+</div>
